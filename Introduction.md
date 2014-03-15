@@ -5,7 +5,9 @@ Stylet is a minimal, but powerful, MVVM framework inspired by [Caliburn.Micro](h
 
 A brief feature list is shown below:
 
-#### A View-Model-First approach
+#### A ViewModel-First approach
+
+The classic MVVM structure, where a view knows how to instantiate its ViewModel, and ViewModels typically don't communicate directly, is known as View-first. However, reversing this pattern - instantiating the ViewModels yourself and having the Views automatically attached - provides many advantages, allowing you to compose your ViewModels in a way which should feel very familiar. This ViewModel-first approach is the only one supported by Stylet.
 
 #### Actions
 
@@ -15,3 +17,10 @@ Actions also work with events, allowing you to do things like `<Button MouseEnte
 
 #### Screens and Conductors
 
+#### The Event Aggregator
+
+Stylet's Event Aggregator is very similar to Caliburn.Micro's, and allows subscribers to receive messages from publishes without either having knowledge of, or retaining, the other. This is particularly useful for messaging between ViewModels, although it has plenty of other uses.
+
+#### The WindowManager
+
+With a ViewModel-first approach, you display windows and dialogs by referencing the ViewModel to display, and the View gets attached automatically. The WindowManager allows this to be done with ease.

@@ -1,6 +1,3 @@
-Quick Start
-===========
-
 Want to get up and running as quickly as possible? This is the right place!
 
 First, you'll need a root View and a ViewModel. The View has to be a Window, but there are no other restrictions.

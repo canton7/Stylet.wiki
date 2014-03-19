@@ -129,6 +129,6 @@ class ViewModel
 </UserControl>
 ```
 
-Here, InnerViewModel.DoSomething will be invoked when the button is clicked.
+Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Also, because the View.ActionTarget is inherited, any children of the Button will also have their View.ActionTarget set to the InnewViewModel.
 
 If the View.ActionTarget is ever null, all buttons which have that View.ActionTarget are disabled. Similarly, if the View.ActionTarget is changed to something which does not define a method which is needed by one of the actions, an exception is thrown immediately.

@@ -1,4 +1,9 @@
-The EventAggregator is a decentralised, weakly-binding, publish/subscribe-based event manager. Subscribers interesting in a particular event can tell the IEventAggregatorof their interest, and will be notified whenever a publisher publishes that particular event to the IEventAggregator.
+The EventAggregator is a decentralised, weakly-binding, publish/subscribe-based event manager.
+
+Publishers and Subscribers
+--------------------------
+
+Subscribers interesting in a particular event can tell the IEventAggregatorof their interest, and will be notified whenever a publisher publishes that particular event to the IEventAggregator.
 
 Events are classes - do whatever you want with them. For example:
 
@@ -46,6 +51,19 @@ class Publisher
 }
 ```
 
+Unsubscribing and weak binding
+------------------------------
+
 Because the IEventAggregator is weakly binding, subscribers don't need to unsubscribe themselves - the IEventAggregator won't retain them. It is however possible for a subscriber to unsubscribe itself if it wants - call `IEventAggregator.Unsubscribe(this)`;
 
+Publishing synchronously and asynchronously
+-------------------------------------------
+
 The default `IEventAggregator.Publish` method publishes the event synchronously. You can also call `PublishOnUIThread` to dispatch asynchronously to the UI thread, or `PublishWithDispatcher` and pass any action you want to act as the dispatcher (this can be useful if writing your own methods on IEventAggregator).
+
+Using your own IoC container
+----------------------------
+
+If you're using StyletIoC with the default `Bootstrapper<TRootViewModel>`, you don't need to worry about this - the EventAggregator is set up correctly by default.
+
+If you're using another IoC container, however, you need to make sure that the EventAggregator is registered as a singleton service - there must be only one instance of the EventAggregator created, ever, and this once instance must be returned every time it is requested.

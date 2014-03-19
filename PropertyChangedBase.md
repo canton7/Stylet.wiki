@@ -70,3 +70,23 @@ class MyClass : PropertyChangedBase
    }
 }
 ```
+
+Use with Fody.PropertyChanged
+-----------------------------
+[Fody.PropertyChanged](https://github.com/Fody/PropertyChanged) is a fantastic package, which injects code at compile-time to automatically inject code to raise PropertyChanged notifications for your properties, allowing you to write very concise code. It will also figure out dependencies between your properties and raise notifications appropriately for example:
+
+```csharp
+class MyClass : PropertyChangedBase
+{
+   public string FirstName { get; private set; }
+   public string LastName { get; private set; }
+   public string FullName { get { return String.Format("{0} {1}", this.FirstName, this.LastName); } }
+
+   public void SomeMethod()
+   {
+      // PropertyChanged notifications are automatically raised for both FirstName and FullName
+      this.FirstName = "Fred";
+   }
+```
+
+PropertyChangedBase also takes care to integrate with Fody.PropertyChanged - notifications raised by Fody.PropertyChanged are raised using the PropertyChangedDispatcher.

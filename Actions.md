@@ -51,6 +51,8 @@ class ViewModel
 </UserControl>
 ```
 
+Note that Actions also work on any ICommand property, on anything (e.g. a [KeyBinding](http://msdn.microsoft.com/en-us/library/system.windows.input.keybinding%28v=vs.110%29.aspx)).
+
 Guard Properties
 ----------------
 
@@ -76,4 +78,57 @@ class ViewModel
 Events
 ------
 
+But what about if you want to call a ViewModel method when an event occurs? Actions have that covered as well. The syntax is exactly the same, although there's no concept of a guard property here.
 
+```xml
+<UserControl x:Class="MyNamespace.View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="http://github.com/canton7/Stylet">
+   <Button Click="{s:Action DoSomething}">Click me</Button>
+</UserControl>
+```
+
+The method which is called must either have zero parameters, or a single parameter of type RoutedEventArgs (in which case the event's EventArgs will be passed).
+
+Edge Cases
+----------
+
+If an Action is created for a method which does not exist, an exception is thrown straight away. While this might seem annoying at first, in reality it lets you ensure that all of your buttons, etc, are wired up correctly, without having to go and click each one.
+
+The View.ActionTarget
+---------------------
+
+So far I've been telling a little white lie. I've been saying that the Action is invoked on the ViewModel, but that isn't strictly true. Let's go into a bit more detail.
+
+Stylet defines an inherited attached property called View.ActionTarget. When a View is bound to its ViewModel, the View.ActionTarget on the root element in the View is bound to the ViewModel, and it's then inherited by each element in the View. When you invoke an action, it's invoked on the View.ActionTarget.
+
+This means that, by default, actions are invoked on the ViewModel regardless of the current DataContext, which is probably what you want. However, you can alter this for individual elements. For example:
+
+```csharp
+class InnerViewModel
+{
+   public void DoSomething() { }
+}
+class ViewModel
+{
+   public InnerViewModel InnerViewModel { get; private set; }
+   public ViewModel()
+   {
+      this.InnerViewModel = new InnerViewModel();
+   }
+}
+```
+
+```xml
+<UserControl x:Class="MyNamespace.View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="http://github.com/canton7/Stylet">
+   <Button s:View.ActionTarget="{Binding InnerViewModel}" Command="{s:Action DoSomething}">Click me</Button>
+</UserControl>
+```
+
+Here, InnerViewModel.DoSomething will be invoked when the button is clicked.
+
+If the View.ActionTarget is ever null, all buttons which have that View.ActionTarget are disabled. Similarly, if the View.ActionTarget is changed to something which does not define a method which is needed by one of the actions, an exception is thrown immediately.

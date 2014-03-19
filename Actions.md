@@ -1,4 +1,4 @@
-You have a button, and you want to click it and execute a method on your ViewModel? How to do about this?
+You have a button, and you want to click it and execute a method on your ViewModel? Actions cover this use-case.
 
 Actions and Methods
 -------------------

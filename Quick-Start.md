@@ -1,6 +1,8 @@
 Want to get up and running as quickly as possible? This is the right place!
 
-First, you'll need a root View and a ViewModel. The View has to be a Window, but there are no other restrictions.
+First off, delete MainWindow.xaml and MainWindow.xaml.cs. You won't be needing them.
+
+Next, you'll need a root View and a ViewModel. The View has to be a Window, but there are no other restrictions.
 
 ```xml
 <Window x:Class="Stylet.Samples.Hello.RootView"

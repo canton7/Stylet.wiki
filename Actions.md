@@ -23,7 +23,7 @@ class ViewModel
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:s="http://github.com/canton7/Stylet">
    <Button Command="{s:Action DoSomething}">Click me</Button>
-</UserControl
+</UserControl>
 ```
 
 As you might have guessed, clicking the button called the DoSomething method on the ViewModel to be calld.
@@ -48,7 +48,7 @@ class ViewModel
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:s="http://github.com/canton7/Stylet">
    <Button Command="{s:Action DoSomething}" CommandParameter="Hello">Click me</Button>
-</UserControl
+</UserControl>
 ```
 
 Guard Properties

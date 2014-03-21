@@ -125,3 +125,63 @@ If you *really* want these both to return the same instance, take advantage of f
 builder.Bind<ConfigurationManager>().ToSelf().InSingletonScope();
 builder.Bind<IConfigurationManager>().ToFactor(container => container.Get<ConfigurationManager>());
 ```
+
+Binding Multiple Types To A Single Service
+------------------------------------------
+
+TODO
+
+Binding Generic Types
+---------------------
+
+TODO
+
+Autobinding
+-----------
+
+StyletIoC is capable of creating bindings automatically for you.
+
+### Autobinding All Concrete Types
+
+To search the current assembly for all concrete types, and self-bind all of them, simple call
+
+```csharp
+builder.AutoBind();
+```
+
+There are overloads for passing in other assemblies to search, as well.
+
+This is useful in an MVVM application, as it allows StyletIoC to resolve any of your ViewModels.
+
+### Binding a service to all implementations
+
+You can also bind a service to all types which implement it, for example:
+
+```csharp
+interface IVehicle { ... }
+class HotHatchback : IVehicle { ... }
+class OldBanger : IVehicle { ... }
+
+builder.Bind<IVehicle>().ToAllImplementations();
+
+var ioc = builder.BuildContainer();
+
+IEnumerable<IVehicle> vehicles = IoC.GetAll<IVehicle>(); // Returns { new HotHatchback(), new OldBanger() }
+```
+
+Again, there are also overloads allowing you to specify which assemblies to search.
+
+This can be useful on its own (think finding all plugins), but is particularly useful when combined with unbound generics. For example:
+
+```csharp
+interface IValidator<T> { ... }
+class IntValidator : IValidator<int> { ... }
+class StringValidator : IValidator<string> { ... }
+
+builder.Bind(typeof(IValidator<>)).ToAllImplementations();
+
+var ioc = builder.BuildContainer();
+
+var intValidator = ioc.Get<IValidator<int>>(); // Returns an IntValidator
+var stringValidator = ioc.Get<IValidator<string>>(); // Returns a StringValidator
+```

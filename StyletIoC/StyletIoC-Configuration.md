@@ -46,6 +46,12 @@ builder.Bind<HotHatchback>().ToSelf();
 
 This tells StyletIoC "whenever I ask you for a `HotHatchback`, give me a `HotHatchback` with all of its dependencies already populated".
 
+You can also use the non-generic overloads if you wish:
+
+```csharp
+builder.Bind(typeof(IVehicle)).To(typeof(HotHatchback));
+```
+
 ### Factory Bindings
 
 If, for some reason, you want to tell StyletIoC *exactly* how to construct your type, you can pass it a delegate to call. This is called a "factory binding". For example:
@@ -64,4 +70,58 @@ Of course, self-bindings work here too:
 
 ```csharp
 builder.Bind<HotHatchback>().To(container => new HotHatchback());
+```
+
+Different Scopes
+----------------
+
+### Transient Scope
+
+By default, StyletIoC will create a new instance of a given type every time you ask it - this is called "transient scope". See:
+
+```csharp
+var car1 = ioc.Get<IVehicle>();
+var car2 = ioc.Get<IVehicle>();
+Assert.AreNotEqual(car1, car2);
+```
+
+### Singleton Scope
+
+However, you can also tell it to only create one instance of a service, ever, and return that one instance every time you ask it. This is called "singleton scope", and is very useful if your application does have singletons (most do), as it saves you from having a traditional Singleton object, which are notoriously hard to mock for unit tests.
+
+```csharp
+builder.Bind<IConfigurationManager>().To<ConfigurationManager>().InSingletonScope();
+var ioc = builder.BuildContainer();
+
+var configManager1 = ioc.Get<IConfigurationManager>();
+var configManager2 = ioc.Get<IConfigurationManager();
+
+Assert.AreEqual(configManager1, configManager2);
+```
+
+Of course, this also works with factory bindings (where the factory will only be called once, ever):
+
+```csharp
+builder.Bind<IConfigurationManager>().ToFactory(container => new ConfigurationManager());
+```
+
+Note that singletons are scoped to the binding in which they're defined, see:
+
+```csharp
+builder.Bind<IConfigurationManager>().To<ConfigurationManager>().InSingletonScope();
+builder.Bind<ConfigurationManager>().ToSelf();
+
+var ioc = builder.BuildContainer();
+
+var configManager1 = ioc.Get<IConfigurationManager>();
+var configManager2 = ioc.Get<ConfigurationManager>();
+
+Assert.AreNotEqual(configManager1, configManager2);
+```
+
+If you *really* want these both to return the same instance, take advantage of factory bindings:
+
+```csharp
+builder.Bind<ConfigurationManager>().ToSelf().InSingletonScope();
+builder.Bind<IConfigurationManager>().ToFactor(container => container.Get<ConfigurationManager>());
 ```

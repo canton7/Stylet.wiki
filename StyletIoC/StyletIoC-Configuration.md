@@ -129,12 +129,84 @@ builder.Bind<IConfigurationManager>().ToFactor(container => container.Get<Config
 Binding Multiple Types To A Single Service
 ------------------------------------------
 
-TODO
+So far, we've experimented with binding a single type to a single service. That's not how it has to be, though. You *can* bind multiple types to a single service, for example:
+
+```csharp
+interface IVehicle { ... }
+class HotHatchback : IVehicle { ... }
+class OldBanger : IVehicle { ... }
+
+builder.Bind<IVehicle>().To<HotHatchback>();
+builder.Bind<IVehicle>().To<OldBanger>();
+
+var ioc = builder.BuildContainer();
+
+// This will throw an exception
+ioc.Get<IVehicle>();
+
+// This will return { new HotHatchback(), new OldBanger() }
+IEnumerable<IVehicle> vehicles = ioc.GetAll<IVehicle>();
+```
+
+As you can see, if you want to fetch an array of items, you need to use `IContainer.GetAll` - if you try a fetch a single `IVehicle` with `IContainer.Get`, StyletIoC doesn't know which to give you, so it throws an exception.
+
+This also works with constructor and parameter injection, see:
+
+```csharp
+class Garage
+{
+   public Garage(IEnumerable<IVehicle> vehicles) { ... }
+}
+
+// And
+
+class Garage
+{
+   [Inject]
+   public IEnumerable<IVehicle> Vehicles { get; set; }
+}
+```
 
 Binding Generic Types
 ---------------------
 
-TODO
+StyletIoC handles bound generic types (where the exact types of the type parameters is known) the same as ordinary types, for example:
+
+```csharp
+interface IValidator<T> { ... }
+class IntValidator : IValidator<int> { ... }
+builder.Bind<IValidator<int>>().To<IntValidator>();
+```
+
+and
+
+```csharp
+interface IValidator<T> { ... }
+class Validator<T> : IValidator<T> { ... }
+builder.Bind<IValidator<int>>().To<Validator<int>>();
+```
+
+The fun begins when you want to create bindings for generic types where the exact types of the type parameters *aren't* known, for example:
+
+```csharp
+interface IValidator<T> { ... }
+class Validator<T> : IValidator<T> { ... }
+builder.Bind(typeof(IValidator<>)).To(typeof(Validator<>));
+
+var ioc = builder.BuildContainer();
+
+var intValidator = ioc.Get<IValidator<int>>(); // Returns a Validator<int>
+```
+
+Both the service and its implementation can have as many type parameters as you want, but they must have the *same* number of type parameters (it makes sense if you think it though). However, the type parameters can appear in any order:
+
+```csharp
+interface ISomeInterface<T, U> { ... }
+class SomeClass<U, T> : ISomeInterface<T, U> { ... }
+builder.Bind(typeof(ISomeInterface<,>)).To(typeof(SomeClass<,>));
+```
+
+StyletIoC does not take type constraints into account - if you have a `interface IMyInterface<T> where T : class` and request an `IMyInterface<int>`, you'll get an exception.
 
 Autobinding
 -----------

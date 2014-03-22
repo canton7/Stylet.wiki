@@ -26,6 +26,13 @@ Because property injection requires properties to be decoared with `[Inject]`, y
 
 As with constructor injection, a property of type `IEnumerable<T>` for some `T` will have a collection of type injected.
 
+You can also perform property injection if StyletIoC did not construct the type - call `IContainer.BuildUp`. For example:
+
+```csharp
+var car = new OldBanger():
+ioc.BuildUp(car);
+```
+
 Examples:
 
 ```csharp

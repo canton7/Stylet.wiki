@@ -257,3 +257,20 @@ var ioc = builder.BuildContainer();
 var intValidator = ioc.Get<IValidator<int>>(); // Returns an IntValidator
 var stringValidator = ioc.Get<IValidator<string>>(); // Returns a StringValidator
 ```
+
+If you want more complex binding rules, StyletIoC doesn't provide an API for you - it barely takes any effort to do it yourself, and providing an API is just adding a lot of complexity for very little gain.
+
+However, StyletIoC does define a couple of extension methods on Type which may make your life easier:
+
+```csharp
+// Returns all base types
+someType.GetBaseTypes();
+
+// Returns all base types and interfaces
+someType.GetBaseTypesAndInterfaces();
+
+// Returns true if someType implements someServiceType
+someType.Implements(someServiceType)
+// Also takes into account generics - so this is true:
+typeof(Validator<int>>.Implements(typeof(IValidator<>));
+```

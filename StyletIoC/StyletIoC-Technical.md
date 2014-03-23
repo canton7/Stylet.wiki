@@ -28,6 +28,25 @@ An `ICreator` knows how to provide an instance of a type - the `TypeCreator` kno
 
 An `IRegistration` is responsible for the lifetime of an instance, and will create a new instance of the type where necessary using the `ICreator` which it owns. The `TransientRegistration` will create a new instance each time one's requested, while the `SingletonRegistration` will call its `ICreator` only once, and will cache the resulting instance. The `TransientRegistration` is used most of the time, but if you specify a singleton using `.InSingletonScope()`, a `SingletonRegistration` will be used.
 
-There's a further piece to the puzzle, which is `IRegistrationCollection`, implemented by `SingleRegistration` (which owns a single `IRegistration) and `RegistrationCollection` (which owns a collection of `IRegistration`s). This is mainly an optimisation - an `IRegistrationCollection` can be asked to supply either a single `IRegistration`, or multiple ones, and a `RegistrationCollection` will throw an exception in the former case.
+There's a further piece to the puzzle, which is `IRegistrationCollection`, implemented by `SingleRegistration` (which owns a single `IRegistration`) and `RegistrationCollection` (which owns a collection of `IRegistration`s). This is mainly an optimisation - an `IRegistrationCollection` can be asked to supply either a single `IRegistration`, or multiple ones, and a `RegistrationCollection` will throw an exception in the former case.
 
-At the heart of StyletIoC is a dictionary of `[serviceType, key] -> IRegistrationCollection`. When you call `IContainer.Get` or `IContainer.GetAll`, StyletIoC will find the correct `IRegistrationCollection` for the type you specified, and ask it for a single, or multiple, `IRegistrations`, respectively. 
+At the heart of StyletIoC is a dictionary of `[serviceType, key] -> IRegistrationCollection`. When you call `IContainer.Get`, StyletIoC will find the correct `IRegistrationCollection` for the type you specified, and ask it for a single `IRegistration`. It will then ask that `IRegistration` to provide an instance of its type.
+
+'GetAll' Registrations
+----------------------
+
+Things get slightly more complex when collections of registrations. StyletIoC has a further dictionary of `[elementType, key] => IRegistration`, where that `IRegistration` is a `GetAllRegistration`. Given an `IEnumerable<T>`, you can extract the `T`, then use it to get an `IRegistration` from this dictionary. That `IRegistration` can create a `List<T>`, populated with all the correct elements.
+
+This dictionary is consulted by `IContainer.GetAll`, and parts of the code responsible for constructor and property injection, when they encounter an `IEnumerable<T>`.
+
+This dictionary is populated on-the-fly when when required.
+
+Unbound Generics
+----------------
+
+When you register an unbound generic type (e.g. `builder.Bind(typeof(IValidator<>)).To(typeof(Validator<>))`), StyletIoC adds an entry to a dictionary of `[unboundGenericType, key] => List<UnboundGeneric>`. If you request a generic type which isn't in the registrations dictionary, StyletIoC will see whether it can construct that type using any of the entries in this dictionary. If it can, it will create a new `IRegistration`, and add it to the registrations dictionary.
+
+BuilderUppers
+-------------
+
+There's a final dictionary which completes the puzzle, one of `type -> BuilderUpper`. Each BuilderUpper knows how to perform property injection on an instance of that type. When you call `IContainer.BuildUp` this is consulted, and the relevant `BuilderUpper` retrieved (or created if it didn't already exist) and used to build up your type. It's also used by the `TypeCreator` to perform property injection.

@@ -49,4 +49,4 @@ When you register an unbound generic type (e.g. `builder.Bind(typeof(IValidator<
 BuilderUppers
 -------------
 
-There's a final dictionary which completes the puzzle, one of `type -> BuilderUpper`. Each BuilderUpper knows how to perform property injection on an instance of that type. When you call `IContainer.BuildUp` this is consulted, and the relevant `BuilderUpper` retrieved (or created if it didn't already exist) and used to build up your type. It's also used by the `TypeCreator` to perform property injection.
+There's a final dictionary which completes the puzzle, one of `type -> BuilderUpper`. Each BuilderUpper knows how to perform property injection on an instance of that type. When you call `IContainer.BuildUp` this is consulted, and the relevant `BuilderUpper` retrieved (or created if it didn't already exist) and used to build up your type. It's also used by the `ICreator`s to perform property injection.

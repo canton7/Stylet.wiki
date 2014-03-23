@@ -5,28 +5,28 @@ However, the numbers are quite interesting to look at, so here's Munq's benchmar
 ```
 Running 500000 iterations for each use case.
                           Test:        Ticks -         mSec -   Normalized
-              No IOC Container:      160,838 -        97.10 -         1.00
-                     StyletIoC:      433,498 -       261.71 -         2.70
-                          Munq:    3,016,180 -     1,820.91 -        18.75
-                         Unity:   52,369,802 -    31,616.33 -       325.61
-                       Autofac:   72,553,587 -    43,801.55 -       451.10
-                  StructureMap:   15,168,487 -     9,157.41 -        94.31
-                      Ninject2:  266,995,618 -   161,188.75 -     1,660.03
-                       Windsor:  171,324,656 -   103,430.94 -     1,065.20
-              StyletIoCFactory:    4,177,596 -     2,522.07 -        25.97
-                   MunqFactory:    3,584,182 -     2,163.82 -        22.28
-                AutofacFactory:   27,549,018 -    16,631.70 -       171.28
-           StructureMapFactory:   20,730,600 -    12,515.33 -       128.89
-               Ninject2Factory:  214,958,708 -   129,773.38 -     1,336.49
-    No IOC Container Singleton:       26,255 -        15.85 -         0.16
-            StyletIoCSingleton:      186,385 -       112.52 -         1.16
-                 MunqSingleton:      405,912 -       245.05 -         2.52
-                UnitySingleton:    8,289,601 -     5,004.54 -        51.54
-              AutofacSingleton:    3,613,793 -     2,181.69 -        22.47
-         StructureMapSingleton:    5,159,109 -     3,114.62 -        32.08
-             Ninject2Singleton:   31,179,807 -    18,823.66 -       193.86
-              WindsorSingleton:    2,353,296 -     1,420.72 -        14.63
-                          Hiro:      258,820 -       156.25 -         1.61
+              No IOC Container:      153,169 -        92.47 -         1.00
+                     StyletIoC:      418,840 -       252.86 -         2.73
+                          Munq:    3,009,272 -     1,816.74 -        19.65
+                         Unity:   48,533,016 -    29,300.02 -       316.86
+                       Autofac:   69,065,954 -    41,696.02 -       450.91
+                  StructureMap:   15,356,998 -     9,271.22 -       100.26
+                      Ninject2:  269,115,738 -   162,468.69 -     1,756.99
+                       Windsor:  191,559,858 -   115,647.19 -     1,250.64
+              StyletIoCFactory:    3,082,670 -     1,861.05 -        20.13
+                   MunqFactory:    2,777,705 -     1,676.94 -        18.13
+                AutofacFactory:   18,526,411 -    11,184.64 -       120.95
+           StructureMapFactory:   15,708,059 -     9,483.16 -       102.55
+               Ninject2Factory:  197,354,786 -   119,145.67 -     1,288.48
+    No IOC Container Singleton:       27,382 -        16.53 -         0.18
+            StyletIoCSingleton:      183,638 -       110.86 -         1.20
+                 MunqSingleton:      411,133 -       248.21 -         2.68
+                UnitySingleton:    8,048,317 -     4,858.87 -        52.55
+              AutofacSingleton:    3,205,066 -     1,934.94 -        20.93
+         StructureMapSingleton:    5,007,675 -     3,023.20 -        32.69
+             Ninject2Singleton:   30,795,175 -    18,591.45 -       201.05
+              WindsorSingleton:    2,379,411 -     1,436.48 -        15.53
+                          Hiro:      252,305 -       152.32 -         1.65
 ```
 
 The entries at the top, with no suffix, are there the container's responsible for figuring out how to instantiate the type - e.g. `builder.Bind<ISomeType>().To<SomeType>()`. The entries ending with 'Factory' are where the bindings were created using e.g. `builder.Bind<ISomeType>().To(container => new SomeType(container.Get<ISomeDependency>()))`, while those ending with 'Singleton' are where the container was configured to always return the same instance for each type.

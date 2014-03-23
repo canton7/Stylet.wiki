@@ -4,5 +4,6 @@
 4. [Injection](StyletIoC-Injection)
 5. [Keys](StyletIoC-Keys)
 6. [Abstract Factories](StyletIoC-Abstract-Factories)
-7. [Performance](StyletIoC-Performance)
-8. [Technical](StyletIoC-Technical)
+7. [Misc](StyletIoC-Misc)
+8. [Performance](StyletIoC-Performance)
+9. [Technical](StyletIoC-Technical)

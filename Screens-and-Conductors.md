@@ -1,0 +1,60 @@
+Screens and Conductors are a simple topic, but one which requires a few mental leaps, and requires you to cover all parts of them before they'll make sense. Trust me, it's well worth your time to read this article - they're hugely powerful, and well worth the time investment.
+
+ViewModel Lifecycles
+--------------------
+
+A good place to start at is by looking at ViewModel lifecycles.
+
+Imagine a tabbed interface - something like Visual Studio, which has (very simplistically) a shell (containing the menus, toolbars, etc) and a TabControl containing your editor tabs. In Stylet, each of those editor tabs would be backed by its own ViewModel.
+
+Now, one of those ViewModels will start its life by being instantiated. Next up, it will be displayed. After that, it might be shown or hidden depending on which tab is currently active, before finally being closed. Just before it's closed it has the opportunity to prevent that closure to prompt you to save the file.
+
+This, in a nutshell, is a ViewModel's lifecycle: it's created, then Activated (displayed to the user). After that, it can be Deactivated (still alive but not shown) and Activated again any number of times, before install being Closed (after being asked whether it's ready to be closed).
+
+
+Introducing Conductors
+----------------------
+
+Now, a ViewModel doesn't magically know when it's been shown, hidden, or closed. It has to be told. This is the role of a Conductor.
+
+A Conductor is, simply, a ViewModel which owns another ViewModel, and knows how to manage its lifecycle.
+
+In our Visual Studio example, the Conductor is going to be the ViewModel which owns the TabControl inside which the editor ViewModels are displayed, so probably the Shell ViewModel. Whenever the user selects a  new editor tab, the Conductor is going to Deactivate the old tab, and Activate the new tab. When the user closes a tab, the Conductor is going to tell that tab that it's been Closed, then decide which is the next tab to display, and Activate that.
+
+And that's it, really. ViewModels have a lifecycle, and that's implemented by the Conductor which owns the ViewModel.
+
+This has been quite abstract so far - let's go into the details.
+
+
+IScreen and Screen
+------------------
+
+As we saw above, a ViewModel's lifecycle is managed by a Conductor calling methods on that ViewModel. Those methods are defined in a set of independent interfaces - if you implement the interface, and that ViewModel's managed be a Conductor, that method will get called. You can pick and choose which interfaces you want, if you want.
+
+There's an overarching interface called `IScreen` which composes them all, and a default implementation called `Screen`. This behaves really very well, and you'll probably never need to implement your own - but you can if you want.
+
+ - `IActivate`: Used to activate the ViewModel. Has an `Activate` method, and an `Activated` event.
+ - `IDeactivate`: Used to deactivate the ViewModel. Has a `Deactivate` method, and a `Deactivated` event.
+ - `IClose`: Used to close the ViewModel. Has a `Close` method and a `Closed` event.
+ - `IGuardClose`: Used to ask the ViewModel whether it can close. Has a `CanCloseAsync` method.
+ - `IViewAware`: Sometimes a ViewModel needs to know about its View (when it's attached, what it is, etc). This interface allows that through a `View` property and an `AttachView` method.
+ - `IHaveDisplayName`: Has a `DisplayName` property. This name is used as the title for windows and dialogs displayed using [[The WindowManager]], and is also useful for things like TabControls.
+ - `IChild`: It can be advantageous for a ViewModel to know what Conductor is managing it (to request that it be closed, for example). 
+
+Note that there's no guarantee of the order in which Activate, Deactivate, and Close are called in - a ViewModel can be activated twice in a row, then closed without being deactivate. It's up to the ViewModel to notice these things, and react accordingly. Stylet's `Screen` does this.
+
+`Screen` has some virtual methods you're encouraged to override if you want:
+
+ - `OnInitialActivate`: Called the first time that the Screen is activated, and never again. Useful for setting up things which you don't want to set up in the constructor.
+ - `OnActivate`: Called when the Screen's activated. Will only be called if the Screen wasn't already active.
+ - `OnDeactivate`: Called when the Screen's deactivated. Will only be called if the Screen wasn't already deactive.
+ - `OnClose`: Called when the screen's closed. Will only be called once. Will only be called when the Screen's deactive.
+ - `OnViewLoaded`: Called when the View's `Loaded` event is fired.
+ - `CanCloseAsync`: Called when the Conductor wants to know whether the Screen can close. By default, retuns `Task.FromResult(false)`, but you can add your own logic here.
+ - `TryClose(bool? dialogResult = null)`: You call this when you want to request a closure from your owning Conductor. The DialogResult parameter is used if you're being shown in a dialog.
+
+Screen derives from [[PropertyChangedBase]], so it's easy to raise PropertyChanged notifications.
+
+You'll probably find that all of your ViewModels are subclasses of Screen. That's not to say that they need to be - you can create your own implementation of `IScreen`, or pick and choose the interfaces you want to implement from above - but it's convenient and powerful.
+
+

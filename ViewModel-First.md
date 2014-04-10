@@ -98,3 +98,11 @@ The `ContentControl` trick also works well for navigation:
 The `ShellViewModel` will then navigate to a new page by instantiating a new instance of that page's `ViewModel`, and assigning it to the property `CurrentPage`. Note how the `ShellViewModel` no longer needs to know anything about views. *It hasn't had to instantiate a single view*. This is a very important, useful, and powerful point.
 
 Dialogs and Windows are handled in much the same way by [[The WindowManager]]. This takes a given ViewModel instance, and displays its View as a dialog or window.
+
+
+Delete the Code-Behind!
+-----------------------
+
+With this approach in place, there's nothing you actually need to do in the codebehind. You can of course do so, but there's very little you can't solve with [[Actions]] (for handling events), Converters, and Attached Properties.
+
+Stlyet lets you delete the codebehind entirely (it will call `InitializeComponent` for you), and you are strongly encouraged to do so. Delete the codebehind!

@@ -34,7 +34,7 @@ Binding a ViewModel and its corresponding View is pretty straightforward:
 Dealing with `View.Model` Changes
 ---------------------------------
 
-The ViewManager is also responsible for reacting to changes of a `ControlControl`'s `View.Model` attached property - see [[View-Model First]].
+The ViewManager is also responsible for reacting to changes of a `ControlControl`'s `View.Model` attached property - see [[ViewModel First]].
 
 It will grab the new value of the attached property (which should have been bound to a ViewModel instance), and use `CreateViewForModel` and `BindViewToModel` to create a new configured View instance, before setting it as the `ContentControl`'s content.
 

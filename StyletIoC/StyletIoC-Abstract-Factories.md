@@ -171,7 +171,7 @@ public class FactoryInterface : IFactoryInterface
 
    public TypeWithKeyParameter CreateTypeWithKeyParameter(string key)
    {
-      this.container.GetTypeOrAll(typeof(TypeWithKeyParameter), key);
+      return this.container.GetTypeOrAll(typeof(TypeWithKeyParameter), key);
    }
 }
 ```

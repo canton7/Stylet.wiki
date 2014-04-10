@@ -55,6 +55,8 @@ The ViewModel-First Approach
 
 The View-Model first approach accepts that a ViewModel shouldn't know anything about its View, but does not accept that the View should be responsible for constructing the ViewModel either. Instead, a third service is responsible for locating the correct View for a given ViewModel, and setting up its DataContext correctly.
 
+(Don't worry exactly how this is done for now - it's explained in [[The ViewManager]]).
+
 This allows ViewModels to be created by other ViewModels. Which allows ViewModels to know about, and own, other ViewModels. Which allows you to compose your ViewModels properly.
 
 There's another part of this trick, which is best explained by example:

@@ -58,3 +58,28 @@ Screen derives from [[PropertyChangedBase]], so it's easy to raise PropertyChang
 You'll probably find that all of your ViewModels are subclasses of Screen. That's not to say that they need to be - you can create your own implementation of `IScreen`, or pick and choose the interfaces you want to implement from above - but it's convenient and powerful.
 
 
+Conductors in Detail
+-------------------
+
+Conductors come in a variety of flavours, each of which has its own use-cases. A conductor can own a single ViewModel (think navigation with one page shown at a time), or multiple ViewModels. Those with multiple ViewModels can have have just one active at a time (think the TabControl from the Visual Studio example above), or all of them (think grid with lots of independent elements). Conductors can also add behaviour such as keeping a record of which ViewModels they've shown (useful for navigation). 
+
+
+
+As with the `Screen` class, Stylet defines a number of interfaces which are of interest to conductors, and a number of implementations (depending on the sort of conductor behaviour you want), although you can of course implement your own.
+
+The primary one is `IConductor<T>`, which represents a conductor as you would interact with it. It has the following methods
+ - `ActivateItem(T item)`: Take the given item, and activate it. Whether 
+
+
+Built-In Conductors
+-------------------
+
+Stylet comes with some conductors built in, which perform in a number of intuitive ways.
+
+### `WindowConductor`
+
+This one's a bit of an oddball, as it's internal and you're not expected to ever interact with it directly, but I've included it here for interest. Whenever you display a dialog or window using the `WindowManager` (this includes the window which Stylet shows when you first start your application), a new `WindowConductor` manages its lifecycle. Whenever your window or dialog is minimised, it's deactivated. Whenever it's maximised, it's activated. If your ViewModel requests that it be closed (see `TryClose` above), the `WindowConductor` handles this. Similarly, if the user closes your window themselves, the `WindowConductor` will ask your ViewModel whether it's ready to be closed.
+
+### `Conductor<T>`
+
+This very simple conductor owns a single ViewModel (of type `T`), which is exposed as the `ActiveItem`. The methods `ActivateItem` and `DeactivateItem` are used to change the `ActiveItem`, or to deactivate it. Whenever the `Condcutor<T>`'s activated, 

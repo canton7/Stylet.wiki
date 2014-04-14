@@ -63,23 +63,66 @@ Conductors in Detail
 
 Conductors come in a variety of flavours, each of which has its own use-cases. A conductor can own a single ViewModel (think navigation with one page shown at a time), or multiple ViewModels. Those with multiple ViewModels can have have just one active at a time (think the TabControl from the Visual Studio example above), or all of them (think grid with lots of independent elements). Conductors can also add behaviour such as keeping a record of which ViewModels they've shown (useful for navigation). 
 
-
-
 As with the `Screen` class, Stylet defines a number of interfaces which are of interest to conductors, and a number of implementations (depending on the sort of conductor behaviour you want), although you can of course implement your own.
 
-The primary one is `IConductor<T>`, which represents a conductor as you would interact with it. It has the following methods
- - `ActivateItem(T item)`: Take the given item, and activate it. Whether 
+The primary interface is `IConductor<T>`, which represents a conductor as you would interact with it. It has the following methods
+ - `ActivateItem(T item)`: Take the given item, and activate it. Whether this deactivates a previous item is determined by the conductor.
+- `DeactivateItem(T item)`: Take the given item, and deactivate it. Whether this activates another item is determined by the conductor.
+- `CloseItem(T item)`: Take the given item, and close it. Whether this causes another item to be activated to take its place is conductor-specific.
+
+The conductors which have a single active item (regardless of how many inactive items they may have) also implement `IHaveActiveItem<T>`, which has the single property `ActiveItem`.
+
+All of the built-in conductors will set a item's `Parent` property to itself, if the item implements `IChild`. All of the built-in conductors additionally implement `IChildDelegate`, which allows the child to request that it be closed (by calling `CloseItem`). In the default `Screen` implementation, calling `Screen.TryClose` will cause the screen to call `CloseItem` on its parent (provided its parent implement `IChildDelegate`), which in turn causes its parent (if it exists) to close it.
 
 
 Built-In Conductors
 -------------------
 
-Stylet comes with some conductors built in, which perform in a number of intuitive ways.
+Stylet comes with some conductors built in, which perform in a number of intuitive ways
+
+### `Conductor<T>`
+
+This very simple conductor owns a single ViewModel (of type `T`), which is exposed as the `ActiveItem`. The `ActivateItem` method is used to replace the current `ActiveItem` with a new ViewModel instance, and will activate the new item and close the old one. Whenever the `Condcutor<T>` is activated, it activates its `ActiveItem`; likewise it deactivates and and closes its `ActiveItem` when it is deactivated or closed, respectively.
+
+When asked whether it can closed (when `CanCloseAsync` is called), it returns whatever its `ActiveItem` returned, or true if there's no `ActiveItem`.
+
+A ViewModel for this Conductor will look something like this - a ContentControl bound to the conductor's ActiveItem:
+
+```xaml
+<Window x:Class="MyNamespace.ConductorViewModel"
+        xmlns:s="https://github.com/canton7/Stylet" ....>
+   <ContentControl s:View.Model="{Binding ActiveItem}"/>
+</Window>
+```
+
+### `Conductor<T>.Collections.OneActive`
+
+This conductor owns many items, but only one can be active at a time. In this way, it models the behaviour of a TabControl - many tabs can exist at once, but only one may be displayed at a time.
+
+It owns a collection of `T`'s called `Items`, and one of these is further blessed with also being the `ActiveItem`. Calling `ActivateItem` will add the item passed to the `Items` collection, and will also activate it and set it as the `ActiveItem`; if the `ActiveItem` was previously set, its old value is deactivated, and remains in the `Items` collection.
+
+Calling `DeactivateItem` or `CloseItem` on an item will cause that item to be deactivated and closed, respectively. Since it's no longer active, it can't remain as the `ActiveItem` - instead, another item is chosen to be the `ActiveItem`, and is activated and set as such. By default, the new `ActiveItem` is the one which exists in the `Items` collection just in front of the item being deactivated/closed.
+
+The `Items` collection can be manipulated directly, if you want.
+
+A ViewModel with a TabControl using this conductor could look like this (see below for the short version):
+
+```xml
+<TabControl ItemsSource="{Binding Items}" SelectedItem="{Binding ActiveItem}" DisplayMemberPath="{Binding DisplayName}">
+   <TabControl.ContentTemplate>
+      <DataTemplate>
+         <ContentControl s:View.Model="{Binding}" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTabStop="False"/>
+      </DataTamplte>
+   </TabControl.ContentTemplate>
+</TabControl>
+```
+
+However, that's a bit of a mouthful, so Stylet provides a style for you which does the same thing. This means you can instead do:
+
+```xml
+<TabControl Style="{StaticResource StyletConductorTabControl}"/>
+```
 
 ### `WindowConductor`
 
 This one's a bit of an oddball, as it's internal and you're not expected to ever interact with it directly, but I've included it here for interest. Whenever you display a dialog or window using the `WindowManager` (this includes the window which Stylet shows when you first start your application), a new `WindowConductor` manages its lifecycle. Whenever your window or dialog is minimised, it's deactivated. Whenever it's maximised, it's activated. If your ViewModel requests that it be closed (see `TryClose` above), the `WindowConductor` handles this. Similarly, if the user closes your window themselves, the `WindowConductor` will ask your ViewModel whether it's ready to be closed.
-
-### `Conductor<T>`
-
-This very simple conductor owns a single ViewModel (of type `T`), which is exposed as the `ActiveItem`. The methods `ActivateItem` and `DeactivateItem` are used to change the `ActiveItem`, or to deactivate it. Whenever the `Condcutor<T>`'s activated, 

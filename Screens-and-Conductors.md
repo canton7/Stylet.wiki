@@ -88,7 +88,7 @@ When asked whether it can closed (when `CanCloseAsync` is called), it returns wh
 
 A ViewModel for this Conductor will look something like this - a ContentControl bound to the conductor's ActiveItem:
 
-```xaml
+```xml
 <Window x:Class="MyNamespace.ConductorViewModel"
         xmlns:s="https://github.com/canton7/Stylet" ....>
    <ContentControl s:View.Model="{Binding ActiveItem}"/>

@@ -80,11 +80,15 @@ Built-In Conductors
 
 Stylet comes with some conductors built in, which perform in a number of intuitive ways
 
+All of these conductors derive from `Screen`, allowing conductors to easily own other conductors. This means you can compose your conductors and screens in any way you want.
+
 ### `Conductor<T>`
 
 This very simple conductor owns a single ViewModel (of type `T`), which is exposed as the `ActiveItem`. The `ActivateItem` method is used to replace the current `ActiveItem` with a new ViewModel instance, and will activate the new item and close the old one. Whenever the `Condcutor<T>` is activated, it activates its `ActiveItem`; likewise it deactivates and and closes its `ActiveItem` when it is deactivated or closed, respectively.
 
 When asked whether it can closed (when `CanCloseAsync` is called), it returns whatever its `ActiveItem` returned, or true if there's no `ActiveItem`.
+
+The `ActiveItem` can also be set directly, which has the same effect as calling `ActivateItem` on it.
 
 A ViewModel for this Conductor will look something like this - a ContentControl bound to the conductor's ActiveItem:
 
@@ -95,6 +99,7 @@ A ViewModel for this Conductor will look something like this - a ContentControl 
 </Window>
 ```
 
+
 ### `Conductor<T>.Collections.OneActive`
 
 This conductor owns many items, but only one can be active at a time. In this way, it models the behaviour of a TabControl - many tabs can exist at once, but only one may be displayed at a time.
@@ -103,7 +108,7 @@ It owns a collection of `T`'s called `Items`, and one of these is further blesse
 
 Calling `DeactivateItem` or `CloseItem` on an item will cause that item to be deactivated and closed, respectively. Since it's no longer active, it can't remain as the `ActiveItem` - instead, another item is chosen to be the `ActiveItem`, and is activated and set as such. By default, the new `ActiveItem` is the one which exists in the `Items` collection just in front of the item being deactivated/closed.
 
-The `Items` collection can be manipulated directly, if you want.
+The `Items` collection can be manipulated directly, if you want. The `ActiveItem` can also be set directly, which has the same effect as calling `ActivateItem` and passing that item.
 
 A ViewModel with a TabControl using this conductor could look like this (see below for the short version):
 
@@ -112,7 +117,7 @@ A ViewModel with a TabControl using this conductor could look like this (see bel
    <TabControl.ContentTemplate>
       <DataTemplate>
          <ContentControl s:View.Model="{Binding}" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTabStop="False"/>
-      </DataTamplte>
+      </DataTemplate>
    </TabControl.ContentTemplate>
 </TabControl>
 ```
@@ -123,6 +128,26 @@ However, that's a bit of a mouthful, so Stylet provides a style for you which do
 <TabControl Style="{StaticResource StyletConductorTabControl}"/>
 ```
 
+
+### `Conductor<T>.Collections.AllActive`
+
+This conductor is very similar to `Conductor<T>.Collections.OneActive`, except that it doesn't have a single `ActiveItem`. Instead, it has only a collection of `Item`. When an item is activated (using `ActivateItem`), it's added to this collection, and when it's closed it's removed from this collection.
+
+Calling `DeactivateItem` will deactivate the item in-place, without removing it from the `Items` collection.
+
+The `Items` collection can also be manipulated directly. Any items added will be activated, and any removed will be closed.
+
+
+### `Conductor<T>.Collections.Navigation`
+
+This conductor is something of a hybrid between `Conductor<T>` and `Conductor<T>.Collections.OneActive`, and it provides something extra: stack-based navigation.
+
+It has a single `ActiveItem`, but also keeps a (private) history of the past items which were active. When you activate a new item, the previous `ActiveItem` is deactivated, and pushed onto the history stack. Calling `GoBack()` will close the current `ActiveItem`, and re-activate the top item from this history stack, and set it as the new `ActiveItem`.
+
+If you call `CloseItem` on the current `ActiveItem`, this has the same effect. If you call `CloseItem` on any item which exists in the history stack, that item will be closed and removed from the history stack. Calling `Clear()` will close and remove all items from the history stack.
+
+
 ### `WindowConductor`
 
 This one's a bit of an oddball, as it's internal and you're not expected to ever interact with it directly, but I've included it here for interest. Whenever you display a dialog or window using the `WindowManager` (this includes the window which Stylet shows when you first start your application), a new `WindowConductor` manages its lifecycle. Whenever your window or dialog is minimised, it's deactivated. Whenever it's maximised, it's activated. If your ViewModel requests that it be closed (see `TryClose` above), the `WindowConductor` handles this. Similarly, if the user closes your window themselves, the `WindowConductor` will ask your ViewModel whether it's ready to be closed.
+

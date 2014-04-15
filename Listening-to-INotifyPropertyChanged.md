@@ -2,10 +2,10 @@ It may be easy to implement `INotifyPropertyChanged`, but it's often a bit of a 
 
 This is such a common problem that Stylet provides a couple of extension methods to make life easier.
 
-`INotifyPropertyChanged.Bind`
------------------------------
+INotifyPropertyChanged.Bind
+---------------------------
 
 
-`INotifyPropertyChanged.BindWeak`
----------------------------------
+INotifyPropertyChanged.BindWeak
+-------------------------------
 

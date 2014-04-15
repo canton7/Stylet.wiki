@@ -27,7 +27,7 @@ and you want to be notified every time the `StringProperty` property changes. Yo
 ```csharp
 var model = new Model();
 // ... 
-model.Bind(x => x.StringProperty, newValue => Debug.WriteLine(String.Format("New value is {0}", newValue));
+model.Bind(x => x.StringProperty, newValue => Debug.WriteLine(String.Format("New value is {0}", newValue)));
 ```
 
 INotifyPropertyChanged.BindWeak

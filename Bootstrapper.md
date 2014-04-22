@@ -9,7 +9,6 @@ class Bootstrapper : Bootstrapper<MyRootViewModel>
 {
    protected override void ConfigureIoC(IStyletIoCBuilder builder)
    {
-      base.ConfigureIoC(builder);
       // Bind your own types. Concrete types are automatically self-bound.
       builder.Bind<IMyInterface>().To<MyType>();
    }

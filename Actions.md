@@ -21,7 +21,7 @@ class ViewModel
 <UserControl x:Class="MyNamespace.View"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:s="http://github.com/canton7/Stylet">
+             xmlns:s="https://github.com/canton7/Stylet">
    <Button Command="{s:Action DoSomething}">Click me</Button>
 </UserControl>
 ```
@@ -46,7 +46,7 @@ class ViewModel
 <UserControl x:Class="MyNamespace.View"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:s="http://github.com/canton7/Stylet">
+             xmlns:s="https://github.com/canton7/Stylet">
    <Button Command="{s:Action DoSomething}" CommandParameter="Hello">Click me</Button>
 </UserControl>
 ```
@@ -84,7 +84,7 @@ But what about if you want to call a ViewModel method when an event occurs? Acti
 <UserControl x:Class="MyNamespace.View"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:s="http://github.com/canton7/Stylet">
+             xmlns:s="https://github.com/canton7/Stylet">
    <Button Click="{s:Action DoSomething}">Click me</Button>
 </UserControl>
 ```
@@ -124,7 +124,7 @@ class ViewModel
 <UserControl x:Class="MyNamespace.View"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:s="http://github.com/canton7/Stylet">
+             xmlns:s="https://github.com/canton7/Stylet">
    <Button s:View.ActionTarget="{Binding InnerViewModel}" Command="{s:Action DoSomething}">Click me</Button>
 </UserControl>
 ```

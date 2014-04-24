@@ -100,7 +100,7 @@ A ViewModel for this Conductor will look something like this - a ContentControl 
 ```
 
 
-### `Conductor<T>.Collections.OneActive`
+### `Conductor<T>.Collection.OneActive`
 
 This conductor owns many items, but only one can be active at a time. In this way, it models the behaviour of a TabControl - many tabs can exist at once, but only one may be displayed at a time.
 
@@ -129,18 +129,35 @@ However, that's a bit of a mouthful, so Stylet provides a style for you which do
 ```
 
 
-### `Conductor<T>.Collections.AllActive`
+### `Conductor<T>.Collection.AllActive`
 
-This conductor is very similar to `Conductor<T>.Collections.OneActive`, except that it doesn't have a single `ActiveItem`. Instead, it has only a collection of `Item`. When an item is activated (using `ActivateItem`), it's added to this collection, and when it's closed it's removed from this collection.
+This conductor is very similar to `Conductor<T>.Collection.OneActive`, except that it doesn't have a single `ActiveItem`. Instead, it has only a collection of `Item`. When an item is activated (using `ActivateItem`), it's added to this collection, and when it's closed it's removed from this collection.
 
 Calling `DeactivateItem` will deactivate the item in-place, without removing it from the `Items` collection.
 
 The `Items` collection can also be manipulated directly. Any items added will be activated, and any removed will be closed.
 
+A typical use-case might be using an ItemsControl, where all of the items are visible at once. A ViewModel which uses an ItemsControl in this way might look like this (again, see below for the short version):
 
-### `Conductor<T>.Collections.Navigation`
+```xml
+<ItemsControl ItemsSource="{Binding Items}">
+   <ItemsControl.ItemTemplate>
+      <DataTemplate>
+         <ContentControl s:View.Model="{Binding}" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTabStop="False"/>
+      </DataTemplate>
+   </ItemsControl.ItemTemplate>
+</ItemsControl>
+```
 
-This conductor is something of a hybrid between `Conductor<T>` and `Conductor<T>.Collections.OneActive`, and it provides something extra: stack-based navigation.
+As this is quite verbose, Stylet provides a style which sets these properties for you:
+
+```xml
+<ItemsControl Style="{StaticResource StyletConductorItemsControl}"/>
+```
+
+### `Conductor<T>.StackNavigation`
+
+This conductor is something of a hybrid between `Conductor<T>` and `Conductor<T>.Collection.OneActive`, and it provides something extra: stack-based navigation.
 
 It has a single `ActiveItem`, but also keeps a (private) history of the past items which were active. When you activate a new item, the previous `ActiveItem` is deactivated, and pushed onto the history stack. Calling `GoBack()` will close the current `ActiveItem`, and re-activate the top item from this history stack, and set it as the new `ActiveItem`.
 

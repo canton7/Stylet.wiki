@@ -91,10 +91,6 @@ But what about if you want to call a ViewModel method when an event occurs? Acti
 
 The method which is called must either have zero parameters, or a single parameter of type RoutedEventArgs (in which case the event's EventArgs will be passed).
 
-Edge Cases
-----------
-
-If an Action is created for a method which does not exist, an exception is thrown straight away. While this might seem annoying at first, in reality it lets you ensure that all of your buttons, etc, are wired up correctly, without having to go and click each one.
 
 The View.ActionTarget
 ---------------------
@@ -132,3 +128,36 @@ class ViewModel
 Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Also, because the View.ActionTarget is inherited, any children of the Button will also have their View.ActionTarget set to the InnewViewModel.
 
 If the View.ActionTarget is ever null, all buttons which have that View.ActionTarget are disabled. Similarly, if the View.ActionTarget is changed to something which does not define a method which is needed by one of the actions, an exception is thrown immediately.
+
+
+Additional Behaviour
+--------------------
+
+There are two cases which will stop an action from working properly: if the `View.ActionTarget` is null, or if the specified method on the `View.ActionTarget` doesn't exist. The default behaviour in each of these cases is as follows:
+
+         | View.ActionTarget == null | No method on View.ActionTarget 
+---------|---------------------------|-------------------------------
+Commands | Disable the control       | Throw an exception
+Events   | Enable the control        |  Throw an exception
+
+The justification for this is that if the `View.ActionTarget` is null, you must have set it yourself, so you probably know what you're doing. However, if the specified method doesn't exist on the `View.ActionTarget`, that's probably a mistake, and you deserve to know as soon as possible.
+
+Of course, this behaviour is configurable.
+
+To control the behaviour when `View.ActionTarget` is null, set the `NullTarget` property on the `Action` markup extension so either `Enable`, `Disable`, or `Throw`. (Note that `Disable` is invalid when the Action is linked to an event, as we have no power to disable anything).
+
+For example:
+
+```xml
+<Button Command="{s:Action MyMethod, NullTarget=Enable}"/>
+<Button Click="{s:Action MyMethod, NullTarget=Throw}"/>
+```
+
+Similarly, you can set the `ActionNotFound` property to the same values:
+
+```xml
+<Button Command="{s:Action MyMethod, ActionNotFound=Disable}"/>
+<Button Click="{s:Action MyMethod, ActionNotFound=Enable}"/>
+```
+
+

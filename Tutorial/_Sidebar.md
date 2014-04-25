@@ -1,4 +1,4 @@
-[Back to Home](Home)
+**[Back to Home](Home)**
 
 1. [[Introduction|1. Introduction]]  
 2. [[Creating the Application|2. Creating the Application]]  

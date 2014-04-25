@@ -71,9 +71,9 @@ class MyClass : PropertyChangedBase
 }
 ```
 
-Use with Fody.PropertyChanged
+Use with PropertyChanged.Fody
 -----------------------------
-[Fody.PropertyChanged](https://github.com/Fody/PropertyChanged) is a fantastic package, which injects code at compile-time to automatically inject code to raise PropertyChanged notifications for your properties, allowing you to write very concise code. It will also figure out dependencies between your properties and raise notifications appropriately for example:
+[PropertyChanged.Fody](https://github.com/Fody/PropertyChanged) is a fantastic package, which injects code at compile-time to automatically inject code to raise PropertyChanged notifications for your properties, allowing you to write very concise code. It will also figure out dependencies between your properties and raise notifications appropriately for example:
 
 ```csharp
 class MyClass : PropertyChangedBase

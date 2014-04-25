@@ -8,7 +8,7 @@
 8. [[PropertyChangedBase]]
 9. [[Screens and Conductors]]
 10. [[StyletIoC]]
-    1. [Introduction](StyletIoC)
+    1. [Introduction](Stylet/StyletIoC)
     2. [Configuration](StyletIoC-Configuration)
     3. [Injection](StyletIoC-Injection)
     4. [Keys](StyletIoC-Keys)

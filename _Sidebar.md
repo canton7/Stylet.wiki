@@ -1,4 +1,4 @@
-1. [Introduction](Home)
+1. [[Introduction|Home]]
 2. [[Quick Start]]
 3. [[Bootstrapper]]
 4. [[ViewModel First]]

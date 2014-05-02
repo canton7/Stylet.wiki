@@ -6,7 +6,7 @@
 6. [[The WindowManager]]
 7. [[The EventAggregator]]
 8. [[PropertyChangedBase]]
-9. [[Validation using ValidatingModelBase||ValidatingModelBase]]
+9. [[Validation using ValidatingModelBase|ValidatingModelBase]]
 10. [[Screens and Conductors]]
 11. [[StyletIoC]]
     1. [[Introduction|StyletIoC]]

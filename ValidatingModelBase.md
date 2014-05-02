@@ -65,6 +65,17 @@ There's also a generic version of this interface, `IValidatorAdapter<T>`, which 
 
 ### Running Validations
 
+First, you have to remember to pass your `IValidatorAdapter` implementation to `ValidatingModelBase`. You can do this either by setting the `validator` property, or by calling an appropriate constructor:
+
+```csharp
+public class MyViewModel : ValidatingModelBase
+{
+   public MyViewModel(IValidatorAdapter validator) : base(validator)
+   {
+   }
+}
+```
+
 By default, ValidatingModelBase will run the validations for a property whenever that property changes (provided you call `SetAndNotify`, use `NotifyOfPropertyChange`, or use `PropertyChanged.Fody` to raise a PropertyChanged notification using the mechanisms defined in [[PropertyChangedBase]]). It will then report any changes in the validation state of that property using the mechanisms defined in the `INotifyDataErrorInfo` interface. It will also change the value of the `HasErrors` property.
 
 If you want to disable this auto-validation behaviour, set the `autoValidate` property to `false`.
@@ -75,3 +86,116 @@ Additionally, you can run validations on all properties by calling `ValidateAsyn
 
 If you wish to run some custom code whenever the validation state changes (any property's validation errors change), override `OnValidationStateChanged()`.
 
+
+Implementing IValidatorAdapter
+------------------------------
+
+I'm going to take you through an example of implementing validation, using the very useful [FluentValidation](http://fluentvalidation.codeplex.com/) library.
+
+FluentValidation works by you creating a new class, which implements `IValidator<T>` (you'll usually do this by extending `AbstractValidator<T>`, and which can validate a particular sort of model `T`. You then create a new instance of this, and use it to run your validations. So for example if you have a `UserViewModel`, you'll define a `UserViewModelValidator` which extends `AbstractValidator<UserViewModel`, and therefore implements `IValidator<UserViewModel>`, like this:
+
+```csharp
+public class UserViewModel : Screen
+{
+   private string _name;
+   public string Name
+   {
+      get { return this._name; }
+      set { SetAndNotify(ref this._name, value); }
+   }
+}
+
+public class UserViewModelValidator : AbstractValidator<UserViewModel>
+{
+   public UserViewModelValidator()
+   {
+      RuleFor(x => x.Name).NotEmpty();
+   }
+}
+```
+
+If we were using the `UserViewModelValidator` directly, we'd do something like:
+
+```csharp
+   public UserViewModel(UserViewModelValidator validator)
+   {
+      this.validator = validator;
+   }
+   // ...
+   this.validator.Validate(this);
+```
+
+However, we're not using `UserViewModelValidator` directly, we're wrapping it up and passing it to ValidatingModelBase, so it can use it.
+
+Therefore we need to write an adapter for our `UserViewModelValidator`. In fact, we'll write an adapter for an `IValidator<T>` (remember that `UserViewModelValidator` implements `IValidator<UserViewModelValidator>`), so that it can be re-used for any ViewModel type.
+
+This might look something like this:
+
+```csharp
+public class FluentValidationAdapter<T> : IValidatorAdapter<T>
+{
+    private readonly IValidator<T> validator;
+    private T subject;
+
+    public FluentValidationAdapter(IValidator<T> validator)
+    {
+        this.validator = validator;
+    }
+
+    public void Initialize(object subject)
+    {
+        this.subject = (T)subject;
+    }
+
+    public async Task<string[]> ValidatePropertyAsync(string propertyName)
+    {
+        return (await this.validator.ValidateAsync(this.subject, propertyName)).Errors.Select(x => x.ErrorMessage).ToArray();
+    }
+
+    public async Task<Dictionary<string, string[]>> ValidateAllPropertiesAsync()
+    {
+        return (await this.validator.ValidateAsync(this.subject)).Errors
+            .GroupBy(x => x.PropertyName)
+            .ToDictionary(x => x.Key, x => x.Select(failure => failure.ErrorMessage).ToArray());
+    }
+}
+```
+
+Notice how this class accepts an `IValidator<T>` as a constructor argument, but the UserViewModel instance as a parameter to the `Initialize` method? We'll come to this in a minute.
+
+Then, we'll write our UserViewModel constructor to accept an instance of `IValidatorAdapter<UserViewModel>`, and pass it down to the ValidatingModelBase constructor, like this:
+
+```csharp
+public class UserViewModel
+{
+   // ...
+   public UserViewModel(IValidatorAdapter<UserViewModel> validator) : base(validator)
+   {
+   }
+
+   // ...
+}
+```
+
+Now it's time to configure out IoC container.
+
+When we request an `IValidatorAdapter<UserViewModel>` above, we want the IoC container to construct us a new `FluentValidatorAdapter<UserViewModel>`. Since FluentValidatorAdapter<UserViewModel>`'s constructor requires an `IValidator<UserViewModel>`, we'll also want the IoC container to instantiate a new `UserViewModelValidator` here.
+
+This is achievable in a few simple lines, in your bootstrapper:
+
+```csharp
+public class Bootstrapper : Bootstrapper<ShellViewModel>
+{
+   public override void ConfigureIoC(IStyletIoCBuilder builder)
+   {
+      builder.Bind(typeof(IValidatorAdapter<>)).To(typeof(FluentValidatorAdapter<>));
+      builder.Bind(typeof(IValidator<>)).ToAllImplementations();
+   }
+}
+```
+
+The first of these lines tells StyletIoC that whenever we request an `IValidatorAdpater<T>`, for any `T`, it should create a new `FluentValidatorAdapter<T>`.
+
+The second line tells StyletIoC to search through the current assembly, and discover all implementations of `IValidator<T>`. It will find `UserViewModelValidator`, and realise that it implements `IValidator<UserViewModel>`. When we ask StyletIoC for a new `IValidaotr<UserViewModel>`, therefore, it will instantiate us a new `UserViewModelValidator`.
+
+For more information, see [[StyletIoC Configuration]].

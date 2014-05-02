@@ -92,7 +92,7 @@ Implementing IValidatorAdapter
 
 I'm going to take you through an example of implementing validation, using the very useful [FluentValidation](http://fluentvalidation.codeplex.com/) library.
 
-FluentValidation works by you creating a new class, which implements `IValidator<T>` (you'll usually do this by extending `AbstractValidator<T>`, and which can validate a particular sort of model `T`. You then create a new instance of this, and use it to run your validations. So for example if you have a `UserViewModel`, you'll define a `UserViewModelValidator` which extends `AbstractValidator<UserViewModel`, and therefore implements `IValidator<UserViewModel>`, like this:
+FluentValidation works by you creating a new class, which implements `IValidator<T>` (you'll usually do this by extending `AbstractValidator<T>`, and which can validate a particular sort of model `T`). You then create a new instance of this, and use it to run your validations. So for example if you have a `UserViewModel`, you'll define a `UserViewModelValidator` which extends `AbstractValidator<UserViewModel`, and therefore implements `IValidator<UserViewModel>`, like this:
 
 ```csharp
 public class UserViewModel : Screen

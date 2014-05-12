@@ -1,5 +1,5 @@
 ```csharp
-public class FluentValidationAdapter<T> : IValidatorAdapter<T>
+public class FluentValidationAdapter<T> : IModelValidator<T>
 {
     private readonly IValidator<T> validator;
     private T subject;

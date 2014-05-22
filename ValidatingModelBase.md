@@ -222,6 +222,16 @@ There we go! When StyletIoC tries to create a new `FluentValidationAdapter<UserV
 Now you can see why we use `IModelValidator<T>` instead of `IModelValidator` here. Had `UserViewModel` required an `IModelValidator`, StyletIoC wouldn't have been able to work out that it should create a `FluentValidationAdapter<UserViewModel>`, rather than, say, a `FluentValidationAdapter<LogInViewModel>`. By adding type information to `IModelValidator`, we give the IoC container enough information to work with.
 
 
+Using a pre-made IModelValidator
+--------------------------------
+
+I've written the following IModelValidator implementations, which you're welcome to use:
+
+1. [[FluentValidationAdapter]]
+
+If you write one, and you're happy to share it, please let me know and I'll add it.
+
+
 Implementing IModelValidator (Synchronously)
 --------------------------------------------
 

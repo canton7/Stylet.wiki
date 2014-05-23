@@ -24,6 +24,7 @@
 
 - - -
 
+ - [[Testing and Known Issues]]
  - [[Comparison to Caliburn.Micro]]
  - [[License]]
 

@@ -21,6 +21,9 @@
 13. [[The ViewManager]]
 14. [[Listening to INotifyPropertyChanged]]
 15. [[Misc Helpful Bits and Pieces]]
-16. [[Comparison to Caliburn.Micro]]
+
+- - -
+
+ - [[Comparison to Caliburn.Micro]]
 
 **[[Tutorial|1. Introduction]]**

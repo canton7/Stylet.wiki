@@ -25,5 +25,6 @@
 - - -
 
  - [[Comparison to Caliburn.Micro]]
+ - [[License]]
 
 **[[Tutorial|1. Introduction]]**

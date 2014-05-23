@@ -10,3 +10,4 @@ Although Stylet is based on, and inspired by, Caliburn.Micro, it does have quite
  - A Window's lifecycle is now affected when it's minimized / restored.
  - Stylet allows you to specify how to dispatch PropertyChanged events.
  - Stylet introduces `Conductor<T>.Collections.Navigation`.
+ - Stylet includes a [[MessageBox]] implementation.

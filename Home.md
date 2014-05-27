@@ -4,7 +4,7 @@ It also provides features not available in Caliburn.Micro, including its own IoC
 
 The low LOC count and very comprehensive test suite makes it an attractive option for projects where using and validating/verifying SOUP comes with a high overhead.
 
-A brief feature list is shown below:
+A brief feature list is shown below. Follow the links on the right to learn more.
 
 #### A ViewModel-First approach
 

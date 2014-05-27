@@ -50,7 +50,7 @@ A very simplistic example:
 
 public class MyViewManager : ViewManager
 {
-   public override UIElement CreateViewForModel(object model)
+   public override UIElement CreateAndSetupViewForModel(object model)
    {
       // This dummy application only has one view, and it's this one :)
       return new SingletonView();
@@ -65,7 +65,7 @@ public class Bootstrapper : Bootstrapper<MyRootViewModel>
    {
       base.ConfigureIoC(builder);
 
-      builder.Bind<IViewManager>().To<MyViewManager>().InSingletonSCope();
+      builder.Bind<IViewManager>().To<MyViewManager>().InSingletonScope();
    }
 }
 ```

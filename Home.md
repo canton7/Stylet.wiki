@@ -1,5 +1,9 @@
 Stylet is a minimal, but powerful, MVVM framework inspired by [Caliburn.Micro](https://caliburnmicro.codeplex.com). Its intention is to cut down on the complexity and magic even further, to allow people (coworkers) unfamiliar with any MVVM framework to get up to speed more quickly.
 
+It also provides features not available in Caliburn.Micro, including its own IoC container, easy ViewModel validation, and event a MVVM-compatible MessageBox.
+
+The low LOC count and very comprehensive test suite makes it an attractive option for projects where using and validating/verifying SOUP comes with a high overhead.
+
 A brief feature list is shown below:
 
 #### A ViewModel-First approach
@@ -8,11 +12,13 @@ The classic MVVM structure, where a view knows how to instantiate its ViewModel,
 
 #### Actions
 
-The ICommand interface which WPF uses is powerful but a bit clunky and unintuitive. It doesn't seem right that actions to be taken by your ViewModel in response to things like button clicks should be represented as properties, rather than methods. A simple `<Button Command="{s:Action DoSomething}"/>` will cause `DoSomething()` on your ViewModel to be called every time the button is clicked. Additionally, if you have a bool property called `CanDoSomething`, that will be observed and used to tell whether the button should be enabled or disabled.
+The ICommand interface used by WPF is powerful, but clunky when used in an MVVM architecture. It doesn't seem right that actions to be taken by your ViewModel in response to things like button clicks should be represented as properties, rather than methods. A simple `<Button Command="{s:Action DoSomething}"/>` will cause `DoSomething()` on your ViewModel to be called every time the button is clicked. Additionally, if you have a bool property called `CanDoSomething`, that will be observed and used to tell whether the button should be enabled or disabled.
 
 Actions also work with events, allowing you to do things like `<Button MouseEnter="{s:Action DoSomethingElse}"/>`.
 
 #### Screens and Conductors
+
+The Screen class provides many things which make it an attractive base class for your ViewModels: PropertyChanged notifications, validation, and the ability to be notified when it's shown/hidden/closed, and the ability to control if and when it can be closed.
 
 #### The Event Aggregator
 
@@ -21,3 +27,13 @@ Stylet's Event Aggregator is very similar to Caliburn.Micro's, and allows subscr
 #### The WindowManager
 
 With a ViewModel-first approach, you display windows and dialogs by referencing the ViewModel to display, and the View gets attached automatically. The WindowManager allows this to be done with ease.
+
+An MVVM-compatible MessageBox implementation is also provided, so you don't have to roll your own.
+
+#### StyletIoC
+
+Stylet comes with its own lightweight and extremely fast (but still powerful) IoC container, although it's easy to use another one if you'd prefer.
+
+#### MIT license
+
+Stylet is distributed under the MIT license, which allows you to modify Stylet, and include it in commercial projects, without attributation (the only restriction being that you must include a copy of the license). I'm open to re-licensing it on a case-by-case basis if you require this.

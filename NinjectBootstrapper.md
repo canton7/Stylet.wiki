@@ -16,6 +16,9 @@ class NinjectBootstrapper : BootstrapperBase<MyRootViewModel>
 
       // IEventAggregator is optional
       this.kernel.Bind<IEventAggregator>().To<EventAggregator>().InSingletonScope();
+
+      // MessageBoxViewModel is required to use IWindowManager.ShowMessageBox
+      this.kernel.Bind<IMessageBoxViewModel>().To<MessageBoxViewModel>(); // Not singleton!
    }
 
    protected override object GetInstance(Type service, string key)

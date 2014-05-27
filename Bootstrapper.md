@@ -30,4 +30,18 @@ class Bootstrapper : Bootstrapper<MyRootViewModel>
 }
 ```
 
-If you want to use another IoC container with Stylet, derive from `BootstrapperBase<TRootViewModel>`, and `Configure`, `GetInstance`, `GetAllInstances`, and `BuildUp`. For an example, see [NinjectBootstrapper](NinjectBootstrapper).
+Using a Custom IoC Container
+----------------------------
+
+If you want to use another IoC container with Stylet, derive from `BootstrapperBase<TRootViewModel>`, and override `Configure`, `GetInstance`, `GetAllInstances`, and `BuildUp`.
+
+You'll also want to add the following registrations:
+
+Service               | Implementation       | Scope     | Required
+----------------------|----------------------|-----------|---------
+IViewManager          | ViewManager          | Singleton | Yes
+IWindowManager        | WindowManager        | Singleton | Yes
+IMessageBoxViewModel  | MessageBoxViewModel  | Transient | No
+IEventAggregator      | EventAggregator      | Singleton | No
+
+For an example, see [NinjectBootstrapper](NinjectBootstrapper).

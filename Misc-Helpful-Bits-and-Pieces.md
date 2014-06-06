@@ -66,12 +66,20 @@ If you want the (usual) case of a converter which uses `Visiblity.Visible` for t
 ```
 
 
-`LambdaComparer<T>`
--------------------
+`LambdaEqualityComparer<T>`
+---------------------------
 
 Some methods (such as `Enumerable.Distinct`) accept an `IEqualityComparer<T>`, where you want to pass in a lambda (e.g. you want to `type myCollection.Distinct((x, y) => x.SomeProperty == y.SomeProperty)` rather than defining your own `IEqualityComparer<T>` class and passing in a new instance of that).
 
-`LamdaComparer<T>` is a simple implementation of `IEqualityComparer<T>`, which uses the lambda you give it to compare any two `T`'s.
+`LambdaEqualityComparer<T>` is a simple implementation of `IEqualityComparer<T>`, which uses the lambda you give it to compare any two `T`'s.
 
-Using the earlier example, `myCollection.Distinct(new LambdaComparer<CollectionElement>((x, y) => x.SomeProperty == y.SomeProperty));`. You could also then write a new extension method on `Enumerable`, which created the new `LambdaComparer<T>`for you.
+Using the earlier example, `myCollection.Distinct(new LambdaEqualityComparer<CollectionElement>((x, y) => x.SomeProperty == y.SomeProperty));`. You could also then write a new extension method on `Enumerable`, which created the new `LambdaEqualityComparer<T>`for you.
+
+
+`LambdaComparer<T>`
+-------------------
+
+This is very similar to `LambdaEqualityComparer<T>`, except that it implements `IComparer<T>` rather than `IEqualityComparer<T>`. Usage is pretty much the same.
+
+Use this if you need to pass an `IComparer<T>` to something, and don't want to create a whole custom class.
 

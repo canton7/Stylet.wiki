@@ -44,50 +44,16 @@ var binding = model.Bind(x => x.StringProperty, newValue => Debug.WriteLine(Stri
 binding.Unbind();
 ```
 
-WeakEventManager
-----------------
+INotifyPropertyChanged.BindWeak
+-------------------------------
 
 Normally, when you subscribe to an event, the thing receiving event notifications will live at least as long as the thing publishing the events, since the thing publishing events ends up with a reference to the thing receiving the event notifications.
 
-This is often undesirable. For example, if you've got a ViewModel that wants to watch for PropertyChanged events on some service that it depends on. There are many ways around this online, but most fall down in edge cases (which result in your event handler mysteriously not being called), while the better ones throw exceptions in those same edge cases. This is discussed in more detail below.
+This is often undesirable. For example, if you've got a ViewModel that wants to watch for PropertyChanged events on some service that it depends on.
 
-Stylet introduces a pattern which works well, and actually covers the edge cases: the `WeakEventManager`.
+Stylet provides an extension method on INotifyPropertyChanged called `BindWeak`, which is very similar to `Bind`, except that it creates a weak binding. The syntax is the same as `Bind`, so I won't repeat it here.
 
-Any object which wants to weakly subscribe to PropertyChanged notifications needs to own an instance of an `WeakEventManager`, and this must be retained as long as the object is alive. In practice, this means you'll want to do something like:
-
-```csharp
-class MyClass
-{
-   private readonly IWeakEventManager eventManager = new WeakEventManager();
-}
-```
-
-To weakly subscribe to a PropertyChanged event, you'll do something like this:
-
-```csharp
-var model = new Model();
-// ... 
-this.eventManager.BindWeak(model, x => x.StringProperty, newValue => Debug.WriteLine(String.Format("New value is {0}", newValue)));
-```
-
-The first argument to `BindWeak` is the thing which implements `INotifyPropertyChanged`, and to whose PropertyChanged event you want to subscribe. The second, `x => x.StringProperty`, is a type-safe way of specifying the property name, as before. Finally, the third argument is the handler which is called whenever that property changes.
-
-As before, the `BindWeak` method returns an `IPropertyChangedBinding`, which you can use to unbind the binding.
-
-WeakEventManager with Screen
-----------------------------
-
-I agree that the above example is a bit of a mouthful. `Screen` has some sugar baked in to help.
-
-`Screen` owns an `IWeakEventManager` by default, called `weakEventManager` (actually it's a `Lazy<IWeakEventManager>)`. It also defines `BindWeak`, which wraps `IWeakEventManager`'s implementation.
-
-This means that, if you're deriving from `Screen`, you can do something like this:
-
-```csharp
-var model = new Model();
-// ... 
-this.BindWeak(model, x => x.StringProperty, newValue => Debug.WriteLine(String.Format("New value is {0}", newValue)));
-```
+Note that it's not possible bind every delegate in a weak manner. Delegates which capture local variables will often fail. This is discussed in more detail below.
 
 Technical: Weak Event Subscriptions
 -----------------------------------
@@ -125,7 +91,7 @@ class MyClass
    public MyClass(Model model)
    {
       model.PropertyChanged += delegate { Debug.WriteLine("Hi"); };
-      // Or, using lambas (preferred_
+      // Or, using lambas (preferred)
       model.PropertyChanged += (o, e) => Debug.WriteLine("Hi");
    }
 }
@@ -191,8 +157,8 @@ Here, the PropertyChangedEventHandler delegate that's created will have the inst
 
 This means, that when `MyClass`'s constructor returns, the *only* thing with a reference to that `<>c__DisplayClass1` instance is the delegate. The lifecycle of the `<>c__DisplayClass1` instance is now entirely independent of the `MyClass` instance.
 
-Now, backtracking slightly, the usual way of implementing weak events is to make the delegate's `Target` property a `WeakReference` in some way - usually by having it point to an intermediate class, which in turn has a `WeakReference` to the "real" Target. This means that the Target isn't retained by the delegate.
+The way of implementing weak events is to make the delegate's `Target` property a `WeakReference` in some way - usually by having it point to an intermediate class, which in turn has a `WeakReference` to the "real" Target. This means that the Target isn't retained by the delegate.
 
-Of course, this approach doesn't work in the case described above: since the delegate is the only thing with a reference to the `<>c__DisplayClass1` instance, the `<>c__DisplayClass1` instance will be collected immediately if that reference is weak. In this case the event handler will never be called!
+If this Target is a compiler-generated inner class, then nothing else will hold a reference to it, other than the `WeakReference` we created. This means that this inner class is collected straight away, and so the delegate will never be called.
 
-Somehow, we need to notice when the `MyClass` instance is released, and also release the `<>c__DisplayClass1` instance at that point. The `WeakEventManager` gives us a way of doing that: since it's owned by the `MyClass` instance, it will be collected when the `MyClass` instance is collected. The `WeakEventManager` can therefore keep a strong reference to the `<>c__DisplayClass1` instance, while the actual delegate used to subscribe to `model.PropertyChanged` can have a `WeakReference` to the `WeakEventManager` instance. Success!
+Because of this, `BindWeak` will throw an exception if the delegate given to it has a `Target` which has the `CompilerGenerated` attribute.

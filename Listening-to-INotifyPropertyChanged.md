@@ -153,7 +153,7 @@ class MyClass
    }
 ```
 
-Here, the PropertyChangedEventHandler delegate that's created will have the instance of `<>c__DisplayClass`` as the value of its `Target` property.
+Here, the PropertyChangedEventHandler delegate that's created will have the instance of `<>c__DisplayClass` as the value of its `Target` property.
 
 This means, that when `MyClass`'s constructor returns, the *only* thing with a reference to that `<>c__DisplayClass1` instance is the delegate. The lifecycle of the `<>c__DisplayClass1` instance is now entirely independent of the `MyClass` instance.
 

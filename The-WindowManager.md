@@ -11,7 +11,7 @@ class SomeViewModel
       this.windowManager = windowManager;
    }
 
-   public void ShowAWIndow()
+   public void ShowAWindow()
    {
       var viewModel = new OtherViewModel();
       this.windowManager.ShowWindow(viewModel);

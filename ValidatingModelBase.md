@@ -78,7 +78,7 @@ public class MyViewModel : ValidatingModelBase
 
 By default, ValidatingModelBase will run the validations for a property whenever that property changes (provided you call `SetAndNotify`, use `NotifyOfPropertyChange`, or use `PropertyChanged.Fody` to raise a PropertyChanged notification using the mechanisms defined in [[PropertyChangedBase]]). It will then report any changes in the validation state of that property using the mechanisms defined in the `INotifyDataErrorInfo` interface. It will also change the value of the `HasErrors` property.
 
-If you want to disable this auto-validation behaviour, set the `autoValidate` property to `false`.
+If you want to disable this auto-validation behaviour, set the `AutoValidate` property to `false`.
 
 You can manually run validations for a single property by calling `ValidateProperty("PropertyName")`, or `ValidateProperty(() => this.PropertyName)`, if you want. There are also asynchronous versions of these if your validations are asynchronous - more on this later. If you want to validate a single property whenever it is set, you can do something like this:
 

@@ -7,6 +7,8 @@ class NinjectBootstrapper : BootstrapperBase<MyRootViewModel>
 
    protected override void Configure()
    {
+      base.Configure();
+
       this.kernel = new StandardKernel();
 
       // These can go into a module

@@ -24,7 +24,7 @@ public MyViewModel
 }
 ```
 
-Important: If you're using an IoC container other than StyletIoC, you must bind `IMessageBoxViewModel` to `MessageBoxViewModel` for this to work.
+Important: If you're using an IoC container other than StyletIoC (i.e. you've written your own bootstrapper, which extends `BootstrapperBase<T>`), you must bind `IMessageBoxViewModel` to `MessageBoxViewModel` for this to work.
 
 The MessageBox accepts all of the same options as as the WPF MessageBox, plus a few more.
 

@@ -37,7 +37,7 @@ class ViewModel
 {
    public void DoSomething(string argument)
    {
-      MessageBox.Show(String.Format("Argument is {0}", argument);
+      MessageBox.Show(String.Format("Argument is {0}", argument));
    }
 }
 ```
@@ -99,7 +99,11 @@ So far I've been telling a little white lie. I've been saying that the Action is
 
 Stylet defines an inherited attached property called View.ActionTarget. When a View is bound to its ViewModel, the View.ActionTarget on the root element in the View is bound to the ViewModel, and it's then inherited by each element in the View. When you invoke an action, it's invoked on the View.ActionTarget.
 
-This means that, by default, actions are invoked on the ViewModel regardless of the current DataContext, which is probably what you want. However, you can alter this for individual elements. For example:
+This means that, by default, actions are invoked on the ViewModel regardless of the current DataContext, which is probably what you want.
+
+This is a very important point, and one that's worth stressing. The DataContext will probably change at multiple points throughout the visual tree. However, the View.ActionTarget will stay the same (unless you manually change it). This means the actions will always be handled by your ViewModel, and not by whatever object is being bound to, which is almost always what you want.
+
+You can of course alter the View.ActionTarget for individual elements, for example:
 
 ```csharp
 class InnerViewModel
@@ -126,8 +130,6 @@ class ViewModel
 ```
 
 Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Also, because the View.ActionTarget is inherited, any children of the Button will also have their View.ActionTarget set to the InnewViewModel.
-
-If the View.ActionTarget is ever null, all buttons which have that View.ActionTarget are disabled. Similarly, if the View.ActionTarget is changed to something which does not define a method which is needed by one of the actions, an exception is thrown immediately.
 
 
 Additional Behaviour

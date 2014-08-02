@@ -11,7 +11,7 @@ Events are classes - do whatever you want with them. For example:
 class MyEvent { }
 ```
 
-Subscribers must implement `IHandle<T>`, where `T` is the event type they are interested in receiving (they can of course implement multiple `IHandle<T>`'s for multiple `T`'s. They must then get hold of an instance of the IEventAggregator, and subscribe themselves, for example:
+Subscribers must implement `IHandle<T>`, where `T` is the event type they are interested in receiving (they can of course implement multiple `IHandle<T>`'s for multiple `T`'s). They must then get hold of an instance of the IEventAggregator, and subscribe themselves, for example:
 
 ```csharp
 class Subscriber : IHandle<MyEvent>, IHandle<MyOtherEvent>

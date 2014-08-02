@@ -7,18 +7,27 @@ Example bootstrapper, using StyletIoC:
 ```csharp
 class Bootstrapper : Bootstrapper<MyRootViewModel>
 {
+   protected override void Configure()
+   {
+      base.Configure();
+
+      // This is called after Stylet has set up most of its internals, but before it launches your root ViewModel
+      // Set up things like logging, services, etc
+   }
+
    protected override void ConfigureIoC(IStyletIoCBuilder builder)
    {
       // Bind your own types. Concrete types are automatically self-bound.
       builder.Bind<IMyInterface>().To<MyType>();
    }
 
-   protected override void OnStartup(object sender, StartupEventArgs e)
+   protected override void OnApplicationStartup(object sender, StartupEventArgs e)
    {
-      // Called on Application.Startup
+      // Called on Application.Startup. Parse e.Args if you care about those
+      // This is called before Stylet configures itself
    }
 
-   protected override void OnExit(object sender, EventArgs e)
+   protected override void OnApplicationExit(object sender, EventArgs e)
    {
       // Called on Application.Exit
    }

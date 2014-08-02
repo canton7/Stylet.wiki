@@ -21,7 +21,7 @@ class RootViewModel
 }
 ```
 
-Next, you'll need a bootstrapper. For now, you don't need anything special - just something to identify your root ViewModel.
+Next, you'll need a bootstrapper. For now, you don't need anything special - just something to identify your root ViewModel. Later, you'll be able to configure your IoC container here, as well as other application-level stuff.
 
 ```csharp
 class Bootstrapper : Bootstrapper<RootViewModel>
@@ -29,21 +29,22 @@ class Bootstrapper : Bootstrapper<RootViewModel>
 }
 ```
 
-Finally, this needs to be referenced as a resource in your App.xaml. Add the following. You'll also need to remove the `StartupUri` attribute, like this:
+Finally, this needs to be referenced as a resource in your App.xaml. You'll need to remove the `StartUri` attribute, and add `xmlns` entries for Stylet and your own application. Finally, you'll need to add Stylet's ApplicationLoader to the resources, and identify the bootstrapper you created above.
+
+It should look something like this:
 
 ```xml
 <Application x:Class="Stylet.Samples.Hello.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="https://github.com/canton7/Stylet"
              xmlns:local="clr-namespace:Stylet.Samples.Hello">
     <Application.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary>
-                    <local:Bootstrapper x:Key="bootstrapper"/>
-                </ResourceDictionary>
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
+       <s:ApplicationLoader>
+            <s:ApplicationLoader.Bootstrapper>
+                <local:Bootstrapper/>
+            </s:ApplicationLoader.Bootstrapper>
+        </s:ApplicationLoader>
     </Application.Resources>
 </Application>
 ```

@@ -9,7 +9,13 @@ Imagine a tabbed interface - something like Visual Studio, which has (very simpl
 
 Now, one of those ViewModels will start its life by being instantiated. Next up, it will be displayed. After that, it might be shown or hidden depending on which tab is currently active, before finally being closed. Just before it's closed it has the opportunity to prevent that closure to prompt you to save the file.
 
-This, in a nutshell, is a ViewModel's lifecycle: it's created, then Activated (displayed to the user). After that, it can be Deactivated (still alive but not shown) and Activated again any number of times, before install being Closed (after being asked whether it's ready to be closed).
+This, in a nutshell, is a ViewModel's lifecycle: it's created, then Activated (displayed to the user). After that, it can be Deactivated (still alive but not shown) and Activated again any number of times, before finally being Closed (after being asked whether it's ready to be closed).
+
+
+IDisposable
+-----------
+
+It's worth noting that if a ViewModel implements `IDisposable`, then it will be disposed after it's closed by its parent.
 
 
 Introducing Conductors

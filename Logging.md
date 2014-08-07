@@ -65,3 +65,10 @@ protected override void Configure()
    Stylet.Logging.LogManager.IsEnabled = true;
 }
 ```
+
+Logging within your Application
+-------------------------------
+
+I'd advise against using Stylet.Logging elsewhere in your logging. It's very lightweight and has almost no features - the only reason to write it was so that Stylet didn't have dependencies on logging frameworks to support a feature which will almost never be used.
+
+[NLog](http://nlog-project.org/) and [log4net](http://logging.apache.org/log4net/) are the two major C# logging frameworks. If you don't want to couple your application to any particular logging framework, consider [Common.Logging](http://netcommon.sourceforge.net/), which provides a framework-agnostic interface, behind which NLog, log4net, or another framework can be wired in.

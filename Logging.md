@@ -57,7 +57,7 @@ public class MyLogger : Stylet.Logging.ILogger
 Then, configure the LogManager to use it. As before, in your Bootstrapper's Configure method:
 
 ```csharp
-protectedoverride void Configure()
+protected override void Configure()
 {
    base.Configure();
 

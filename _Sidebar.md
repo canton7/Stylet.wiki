@@ -20,7 +20,8 @@
     8. [[Technical|StyletIoC-Technical]]
 13. [[The ViewManager]]
 14. [[Listening to INotifyPropertyChanged]]
-15. [[Misc Helpful Bits and Pieces]]
+15. [[Logging]]
+16. [[Misc Helpful Bits and Pieces]]
 
 - - -
 

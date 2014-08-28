@@ -9,7 +9,7 @@
 9. [[PropertyChangedBase]]
 10. [[Validation using ValidatingModelBase|ValidatingModelBase]]
 11. [[Screens and Conductors]]
-12. [[StyletIoC]]
+12. StyletIoC
     1. [[Introduction|StyletIoC]]
     2. [[Configuration|StyletIoC-Configuration]]
     3. [[Injection|StyletIoC-Injection]]

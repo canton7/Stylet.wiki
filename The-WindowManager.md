@@ -1,6 +1,6 @@
 In a traditional View-first approach, if you want to display a new window or dialog, you create a new instance of the View, then call `.Show()` or `.ShowDialog()`.
 
-In a ViewModel-first approach, you can't interact directly with the views, so you can't do this. The WindowManager solves this problem - calling `IWindowManager.ShowWindow(someViewModel)` will stitch the View's model onto that ViewModle, and display it.
+In a ViewModel-first approach, you can't interact directly with the views, so you can't do this. The WindowManager solves this problem - calling `IWindowManager.ShowWindow(someViewModel)` will stitch the View's model onto that ViewModel, and display it.
 
 ```csharp
 class SomeViewModel

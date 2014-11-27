@@ -42,7 +42,7 @@ class MyClass : PropertyChangedBase
 Dispatching Events
 ------------------
 
-By default, PropertyChanged events are raised on the UI thread. If you do want to change this, however, you can! PropertyChangedBase has a property called PropertyChangedDispatcher, which has an `Action<Action>`, and defaults to Execute.DefaultPropertyChangedDispatcher (which you can assign), which has the value `action => action()`, that is, "take the action you were given, and execute it synchronously".
+By default, PropertyChanged events are raised on the UI thread. If you do want to change this, however, you can! PropertyChangedBase has a property called PropertyChangedDispatcher, which has an `Action<Action>`, and defaults to Execute.DefaultPropertyChangedDispatcher (which you can assign), which has the value `Execute.OnUIThread`.
 
 If you want to change this to execute on the UI thread, you can do the following.
 

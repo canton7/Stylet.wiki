@@ -23,7 +23,9 @@ class SomeViewModel
       bool? result = this.windowManager.ShowDialog(viewModel);
       // result holds the return value of Window.ShowDialog()
       if (result.GetValueOrDefault(true))
+      {
          // DialogResult was set to true
+      }
    }
 }
 ```

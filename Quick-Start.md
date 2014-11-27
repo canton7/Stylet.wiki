@@ -1,5 +1,7 @@
 Want to get up and running as quickly as possible? This is the right place!
 
+Step 0 is of course to install Stylet. [See the README](https://github.com/canton7/Stylet#installation) for instructions on how to do this.
+
 First off, delete MainWindow.xaml and MainWindow.xaml.cs. You won't be needing them.
 
 Next, you'll need a root View and a ViewModel. The View has to be a Window, but there are no other restrictions.

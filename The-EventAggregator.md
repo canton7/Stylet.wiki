@@ -78,7 +78,7 @@ In both of these cases, you will *not* be subscribed to `EventAggregator.Default
 
 ### Publishing to channels
 
-To publish to a particular channel, pass it as a parameter to `Publish`: `eventAggregator.Publish(message, "ChannelA"), or `eventAggregator.PublishOnUIThread(message, "ChannelA", "ChannelB")`, etc. As with subscribing above, the event will be published to all of the channels named, and not to the default channel.
+To publish to a particular channel, pass it as a parameter to `Publish`: `eventAggregator.Publish(message, "ChannelA")`, or `eventAggregator.PublishOnUIThread(message, "ChannelA", "ChannelB")`, etc. As with subscribing above, the event will be published to all of the channels named, and not to the default channel.
 
 ### Unsubscribing from channels
 

@@ -2,7 +2,7 @@ Although Stylet is based on, and inspired by, Caliburn.Micro, it does have quite
 
  - Stylet requires .NET 4.5, and has dropped support for Windows Phone and Silverlight. The View-First approach has also been dropped. This leads to a significant reduction in complexity.
  - Conventions have been largely removed. Binding is done explicitly.
- - ActionMessages have been replaced with [[Actions]]. This has removed the dependency on System.Windows.Interactivity.
+ - ActionMessages have been replaced with [[Actions]]. This has removed the dependency on System.Windows.Interactivity, and is overall a more powerful and intuitive approach.
  - `IGuardClose.CanClose` has been rewritten to return a `Task`, instead of accepting a callback (and has been renamed to `CanCloseAsync`).
  - The `ViewModelBinder` and `ViewModelLocator` static classes have been collapsed into a single non-static `ViewManager`.
  - `IDeactivate` has been split into `IDeactivate` and `IClose`.

@@ -14,7 +14,7 @@
     2. [[Configuration|StyletIoC-Configuration]]
     3. [[Injection|StyletIoC-Injection]]
     4. [[Keys|StyletIoC-Keys]]
-    5. [[Abstract Factories|StyletIoC-Abstract-Factories]]
+    5. [[Factories|StyletIoC-Factories]]
     6. [[Misc|StyletIoC-Misc]]
     7. [[Performance|StyletIoC-Performance]]
     8. [[Technical|StyletIoC-Technical]]

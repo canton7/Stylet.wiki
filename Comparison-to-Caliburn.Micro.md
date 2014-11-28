@@ -6,7 +6,7 @@ Although Stylet is based on, and inspired by, Caliburn.Micro, it does have quite
  - `IGuardClose.CanClose` has been rewritten to return a `Task`, instead of accepting a callback (and has been renamed to `CanCloseAsync`).
  - The `ViewModelBinder` and `ViewModelLocator` static classes have been collapsed into a single non-static `ViewManager`.
  - `IDeactivate` has been split into `IDeactivate` and `IClose`.
- - A IoC container ([[StyletIoC]]) is provided by default.
+ - A IoC container ([[StyletIoC|StyletIoC]]) is provided by default.
  - A Window's lifecycle is now affected when it's minimized / restored.
  - Stylet allows you to specify how to dispatch PropertyChanged events.
  - Stylet introduces `Conductor<T>.Collections.Navigation`.

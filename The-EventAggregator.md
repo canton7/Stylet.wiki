@@ -3,7 +3,7 @@ The EventAggregator is a decentralised, weakly-binding, publish/subscribe-based 
 Publishers and Subscribers
 --------------------------
 
-Subscribers interesting in a particular event can tell the IEventAggregatorof their interest, and will be notified whenever a publisher publishes that particular event to the IEventAggregator.
+Subscribers interesting in a particular event can tell the IEventAggregator of their interest, and will be notified whenever a publisher publishes that particular event to the IEventAggregator.
 
 Events are classes - do whatever you want with them. For example:
 

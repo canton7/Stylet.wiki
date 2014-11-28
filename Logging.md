@@ -15,7 +15,7 @@ protected override void Configure()
 {
    base.Configure();
 
-   Stylet.Logging.LogManager.IsEnabled = true;
+   Stylet.Logging.LogManager.Enabled = true;
 }
 ```
 
@@ -62,7 +62,7 @@ protected override void Configure()
    base.Configure();
 
    Stylet.Logging.LogManager.LoggerFactory = name => new MyLogger(name);
-   Stylet.Logging.LogManager.IsEnabled = true;
+   Stylet.Logging.LogManager.Enabled = true;
 }
 ```
 

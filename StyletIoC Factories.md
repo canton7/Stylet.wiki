@@ -143,7 +143,7 @@ public interface IDialogViewModelFactory
 
 // ... 
 
-builder.Bind<IDialogViewModel>().ToAbstractFactory();
+builder.Bind<IDialogViewModelFactory>().ToAbstractFactory();
 ```
 
 Such factory methods can also create collections of types, for example:

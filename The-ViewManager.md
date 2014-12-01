@@ -9,7 +9,7 @@ The default view-location strategy is pretty simple: replace the string "ViewMod
 
 That's it.
 
-'Configured Assemblies' means all assemblies listed in `AssemblySource.Assemblies`. By default this contains the entry assembly - add more assemblies to this if you want to look for Views in more locations.
+'Configured Assemblies' means all assemblies in the Assemblies property on your bootstrapper. If you want to search more assemblies, add them to this list in your bootstrapper's `Configure` method.
 
 This process is controlled by ViewManager.LocateViewForModel, so if you want to modify it, go ahead and subclass `ViewManager` - see the section at the bottom of this article.
 
@@ -17,7 +17,7 @@ This process is controlled by ViewManager.LocateViewForModel, so if you want to 
 Creating a View
 ---------------
 
-Once the view type has been identified, it's instantiated using `IoC.GetInstance`, which uses whatever IoC container you've configured in your bootstrapper (or StyletIoC by default). `InitializeComponent` is then called, which means you can delete your codebehind if you want.
+Once the view type has been identified, it's instantiated using the factory that's passed to its constructor. The bootstrapper sets this up to call into your IoC container by default. `InitializeComponent` is then called, which means you can delete your codebehind if you want.
 
 This is handled by `ViewManager.CreateViewForModel`, if you fancy overriding it.
 
@@ -50,6 +50,10 @@ A very simplistic example:
 
 public class MyViewManager : ViewManager
 {
+   public CustomViewManager(List<Assembly> assemblies, Func<Type, object> viewFactory)
+      : base(assemblies, viewFactory)
+   { }
+
    public override UIElement CreateAndSetupViewForModel(object model)
    {
       // This dummy application only has one view, and it's this one :)
@@ -63,9 +67,7 @@ public class Bootstrapper : Bootstrapper<MyRootViewModel>
 {
    protected override void ConfigureIoC(IStyletIoCBuilder builder)
    {
-      base.ConfigureIoC(builder);
-
-      builder.Bind<IViewManager>().To<MyViewManager>().InSingletonScope();
+      builder.Bind<IViewManager>().To(new CustomViewManager(this.Assemblies, type => this.Container.Get(type)));
    }
 }
 ```

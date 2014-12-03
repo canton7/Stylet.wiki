@@ -67,7 +67,7 @@ public class Bootstrapper : Bootstrapper<MyRootViewModel>
 {
    protected override void ConfigureIoC(IStyletIoCBuilder builder)
    {
-      builder.Bind<IViewManager>().To(new CustomViewManager(this.Assemblies, type => this.Container.Get(type)));
+      builder.Bind<IViewManager>().To<CustomViewManager>();
    }
 }
 ```

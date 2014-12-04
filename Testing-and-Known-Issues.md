@@ -5,7 +5,7 @@ Stylet has a large and comprehensive unit test suite, and an integration test su
 
 The test coverage at the time of writing is > 99%, with > 450 unit tests.
 
-If you open the main [Stylet.sln](https://github.com/canton7/Stylet/blob/master/Stylet.sln) solution, you'll get both the unit test and integration tests suites.
+If you open the main [Stylet.sln](https://github.com/canton7/Stylet/blob/master/Stylet.sln) solution, you'll get both the unit test and integration test suites.
 
 The unit tests are written with [NUnit](http://www.nunit.org/), and use [Moq](https://github.com/Moq/moq4) as the mocking framework. To run them, build the project, then either:
 

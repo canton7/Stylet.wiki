@@ -18,7 +18,7 @@ Property Injection
 
 After constructing a type, StyletIoC will inject values into all properties and fields decorated with the `[Inject]` attribute. It will inject into both public, protected and private properties and fields - it's not recommended to inject values into private members (since it becomes impossible to set up the type without reflection), but you may need it.
 
-The main problem with property injection is that you properties need be world-writable (so it can be set up without reflection), even if they shouldn't be from an encapsulation point of view. This often ends up with properties which are `{ set; private get; }`, which is really horrible. For this reason, constructor injection is almost always preferred.
+The main problem with property injection is that you properties should really be world-writable (so it can be set up without reflection, for example in a unit test), even if they shouldn't be from an encapsulation point of view. This often ends up with properties which are `{ set; private get; }`, which is really horrible. For this reason, constructor injection is almost always preferred.
 
 Because the properties are injected after the type is constructed, everything which happens in the constructor must not rely on these properties being populated. This is another reason to prefer constructor injection. If you *do* need to know when the properties are injected, implement the interface `IInjectionAware`. The interface method `PropertiesInjected` will be called when all properties have been injected.
 

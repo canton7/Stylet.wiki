@@ -30,7 +30,7 @@ With a ViewModel-first approach, you display windows and dialogs by referencing 
 
 An MVVM-compatible MessageBox implementation is also provided, so you don't have to roll your own.
 
-#### [[Validation|Validation Using ValidatingModelBase]]
+#### [[Validation|ValidatingModelBase]]
 
 Validation in MVVM is traditionally a bit of a pain: it requires a fair amount of boilerplate in each ViewModel that requires validation, and resources on how to do this well are sparse.
 

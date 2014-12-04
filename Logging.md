@@ -37,17 +37,17 @@ public class MyLogger : Stylet.Logging.ILogger
       // TODO
    }
 
-   void Info(string format, params object[] args)
+   public void Info(string format, params object[] args)
    {
       // TODO
    }
 
-   void Warn(string format, params object[] args)
+   public void Warn(string format, params object[] args)
    {
       // TODO
    }
 
-   void Error(Exception exception, string message = null)
+   public void Error(Exception exception, string message = null)
    {
       // TODO
    }

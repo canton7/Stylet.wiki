@@ -5,7 +5,7 @@ This is such a common problem that Stylet provides a couple of methods to make l
 INotifyPropertyChanged.Bind
 ---------------------------
 
-This is the simplest way of subscribing to PropertyChanged events, and it does so using a strong reference to the subscriber (as normal events do). This means that if you plan on being release while the thing you're subscribing to is still alive, you'll have to remember to unsubscribe.
+This is the simplest way of subscribing to PropertyChanged events, and it does so using a strong reference to the subscriber (as normal events do). This means that if you plan on being released while the thing you're subscribing to is still alive, you'll have to remember to unsubscribe.
 
 Usage is pretty simple. Assuming there's an object of the form:
 

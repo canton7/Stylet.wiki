@@ -2,7 +2,7 @@ Stylet is a minimal, but powerful, MVVM framework inspired by [Caliburn.Micro](h
 
 It also provides features not available in Caliburn.Micro, including its own IoC container, easy ViewModel validation, and even an MVVM-compatible MessageBox.
 
-The low LOC count and very comprehensive test suite makes it an attractive option for projects where using and validating/verifying SOUP comes with a high overhead.
+The low LOC count and very comprehensive test suite makes it an attractive option for projects where using and validating/verifying SOUP comes with a high overhead, which its modular toolkit-inspired architecture means it's easy to use just the bits you like, or replace the bits you don't.
 
 A brief feature list is shown below. Follow the links on the right to learn more.
 

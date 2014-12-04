@@ -5,7 +5,7 @@ Well, Stylet comes with its own MessageBox clone, which looks and behaves almost
 Usage
 -----
 
-To use, simply call the `ShowMessageBox` extension method on `IWindowManager`, like this:
+To use, simply call the `ShowMessageBox` method on `IWindowManager`, like this:
 
 ```csharp
 public MyViewModel
@@ -30,7 +30,7 @@ The MessageBox accepts all of the same options as as the WPF MessageBox, plus a 
 Customising the MessageBox
 --------------------------
 
-Stylet's MessageBox is implemented as a ViewModel, `MessageBoxViewModel`, and its corresponding View, `MessageBoxView`. The ViewModel implements an interface, `IMessageBoxViewModel`, and the `ShowMessageBox()` extension method uses this interface to retrieve an instance of the ViewModel.
+Stylet's MessageBox is implemented as a ViewModel, `MessageBoxViewModel`, and its corresponding View, `MessageBoxView`. The ViewModel implements an interface, `IMessageBoxViewModel`, and the `ShowMessageBox()` method uses this interface to retrieve an instance of the ViewModel.
 
 Therefore, you can provide you own custom implementation of `MessageBoxViewModel` and `MessageBoxView` by writing a ViewModel which implements `IMessageBoxViewModel`, and registering it with your IoC container. This will then be used by `ShowMessageBox()`.
 

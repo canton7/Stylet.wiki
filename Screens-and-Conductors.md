@@ -56,7 +56,8 @@ Note that there's no guarantee of the order in which Activate, Deactivate, and C
  - `OnDeactivate`: Called when the Screen's deactivated. Will only be called if the Screen wasn't already deactive.
  - `OnClose`: Called when the screen's closed. Will only be called once. Will only be called when the Screen's deactive.
  - `OnViewLoaded`: Called when the View's `Loaded` event is fired.
- - `CanCloseAsync`: Called when the Conductor wants to know whether the Screen can close. By default, retuns `Task.FromResult(false)`, but you can add your own logic here.
+ - `CanCloseAsync`: Called when the Conductor wants to know whether the Screen can close. By default, retuns `Task.FromResult(this.CanClose)`, but you can add your own asynchronous logic here.
+ - `CanClose`: Called by `CanCloseAsync` by default. This is just a convenience. If you want to decide whether or not you can close synchronously, override `CanClose`. If you want to decide asynchronously, override `CanCloseAsync`.
  - `TryClose(bool? dialogResult = null)`: You call this when you want to request a closure from your owning Conductor. The DialogResult parameter is used if you're being shown in a dialog.
 
 Screen derives from [[PropertyChangedBase]], so it's easy to raise PropertyChanged notifications.

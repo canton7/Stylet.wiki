@@ -39,5 +39,6 @@ protected virtual void Configure()
 {
    IoC.GetInstance = this.container.Get;
    IoC.GetAllInstances = this.container.GetAll;
+   IoC.BuildUp = this.container.BuildUp;
 }
 ```

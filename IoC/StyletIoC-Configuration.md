@@ -198,7 +198,7 @@ var ioc = builder.BuildContainer();
 var intValidator = ioc.Get<IValidator<int>>(); // Returns a Validator<int>
 ```
 
-Both the service and its implementation can have as many type parameters as you want, but they must have the *same* number of type parameters (it makes sense if you think it though). However, the type parameters can appear in any order:
+Both the service and its implementation can have as many type parameters as you want, but they must have the *same* number of type parameters (it makes sense if you think it through). However, the type parameters can appear in any order:
 
 ```csharp
 interface ISomeInterface<T, U> { ... }

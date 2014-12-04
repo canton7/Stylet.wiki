@@ -47,7 +47,7 @@ There's an overarching interface called `IScreen` which composes them all, and a
  - `IHaveDisplayName`: Has a `DisplayName` property. This name is used as the title for windows and dialogs displayed using [[The WindowManager]], and is also useful for things like TabControls.
  - `IChild`: It can be advantageous for a ViewModel to know what Conductor is managing it (to request that it be closed, for example). 
 
-Note that there's no guarantee of the order in which Activate, Deactivate, and Close are called in - a ViewModel can be activated twice in a row, then closed without being deactivate. It's up to the ViewModel to notice these things, and react accordingly. Stylet's `Screen` does this.
+Note that there's no guarantee of the order in which Activate, Deactivate, and Close are called in - a ViewModel can be activated twice in a row, then closed without being deactivated. It's up to the ViewModel to notice these things, and react accordingly. Stylet's `Screen` does this.
 
 `Screen` has some virtual methods you're encouraged to override if you want:
 

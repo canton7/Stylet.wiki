@@ -10,7 +10,7 @@ To use, simply call the `ShowMessageBox` extension method on `IWindowManager`, l
 ```csharp
 public MyViewModel
 {
-   private IWindowManager windowManager;
+   private readonly IWindowManager windowManager;
 
    public MyViewModel(IWindowManager windowManager)
    {

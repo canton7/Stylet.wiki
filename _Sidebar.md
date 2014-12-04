@@ -22,7 +22,11 @@
 13. [[The ViewManager]]
 14. [[Listening to INotifyPropertyChanged]]
 15. [[Logging]]
-16. [[Misc Helpful Bits and Pieces]]
+16. Misc
+    1. [[LabelledValue]]
+    2. [[DebugConverter]]
+    3. [[BoolToVisibilityConverter]]
+    4. [[IoC: Static Service Locator]]
 
 - - -
 

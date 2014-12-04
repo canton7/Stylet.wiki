@@ -34,7 +34,7 @@ An MVVM-compatible MessageBox implementation is also provided, so you don't have
 
 Validation in MVVM is traditionally a bit of a pain: it requires a fair amount of boilerplate in each ViewModel that requires validation, and resources on how to do this well are sparse.
 
-Stylet comes with a framework for taking your favourite validation library (e.g. [FluentValidation](https://fluentvalidation.codeplex.com/) and handles running validations and reporting the results to the View.
+Stylet comes with a framework for taking your favourite validation library (e.g. [FluentValidation](https://fluentvalidation.codeplex.com/)) and handles running validations and reporting the results to the View.
 
 #### [[StyletIoC|StyletIoC-Introduction]]
 

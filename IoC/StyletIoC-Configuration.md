@@ -34,7 +34,7 @@ The simplest is called a "type binding". You tell it the service type, and the t
 builder.Bind<IVehicle>().To<HotHatchback>();
 ```
 
-This tells StyletIoC "whenever I ask you for an `IVehicle`, create a new `HotHatchback` using an appropriate constructor".
+This tells StyletIoC "whenever I ask you for an `IVehicle`, create a new `HotHatchback` using an appropriate constructor, with all of the necessary dependencies passed in".
 
 You can of course bind a service to itself, so long as that service is a concrete type. This is called a "self binding". For example:
 

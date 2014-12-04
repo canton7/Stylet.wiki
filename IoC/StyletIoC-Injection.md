@@ -16,7 +16,7 @@ If a constructor type is an `IEnumerable<T>` for some `T`, and you haven't expli
 Property Injection
 ------------------
 
-After constructing a type, StyletIoC will inject values into all properties and fields decorated with the `[Inject]` attribute. It will inject into both public, protected and private attributes and fields - it's not recommended to inject values into private members (since it becomes impossible to set up the type without reflection), but you may need it.
+After constructing a type, StyletIoC will inject values into all properties and fields decorated with the `[Inject]` attribute. It will inject into both public, protected and private properties and fields - it's not recommended to inject values into private members (since it becomes impossible to set up the type without reflection), but you may need it.
 
 The main problem with property injection is that you properties need be world-writable (so it can be set up without reflection), even if they shouldn't be from an encapsulation point of view. This often ends up with properties which are `{ set; private get; }`, which is really horrible. For this reason, constructor injection is almost always preferred.
 

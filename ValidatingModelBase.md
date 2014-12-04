@@ -132,10 +132,10 @@ If we were using the `UserViewModelValidator` directly (without the help of Vali
 ```csharp
    public UserViewModel(UserViewModelValidator validator)
    {
-      this.validator = validator;
+      this.Validator = validator;
    }
    // ...
-   this.validator.Validate(this);
+   this.Validator.Validate(this);
 ```
 
 However, the point of using ValidatingModelBase is that it will automate running and reporting the validations. As discussed earlier, we'll need to wrap up our `UserViewModelValidator` in a way that ValidatingModelBase know how to interact with.
@@ -143,7 +143,7 @@ However, the point of using ValidatingModelBase is that it will automate running
 The easiest way to doing this is to write an adapter which can take any implementation of `IValidator<T>` (i.e. any custom validator which you're written), and expose it in a way which ValidatingModelBase understands. In case you've got lost, I'll run over the intended class hierarchies again:
 
 ```
-ValidatingModelBase.validator is an IModelValidator;
+ValidatingModelBase.Validator is an IModelValidator;
 UserViewModelValidator is an IValidator<UserViewModel>;
 
 We will write an adapter, FluentValidationAdapter<T>, which is an IModelValidator;
@@ -247,7 +247,7 @@ public class FluentValidationAdapter : IModelValidator<T>
    private readonly IValidator<T> validator;
    public FluentValidationAdapter(IValidator<T> validator)
    {
-      this.validator = validator;
+      this.Validator = validator;
    }
 }
 ```
@@ -264,7 +264,7 @@ public class FluentValidationAdapter : IModelValidator<T>
 
    public FluentValidationAdapter(IValidator<T> validator)
    {
-      this.validator = validator;
+      this.Validator = validator;
    }
 
    public void Initialize(object subject)
@@ -279,7 +279,7 @@ Now, implementing `ValidatePropertyAsync`. This should validate a single propert
 ```csharp
 public Task<string[]> ValidatePropertyAsync(string propertyName)
 {
-   var errors = this.validator.Validate(this.subject, propertyName).Errors.Select(x => x.ErrorMessage).ToArray();
+   var errors = this.Validator.Validate(this.subject, propertyName).Errors.Select(x => x.ErrorMessage).ToArray();
    return Task.FromResult(errors);
 }
 ```
@@ -289,7 +289,7 @@ Similarly, the `ValidateAllPropertiesAsync` method validates all properties, and
 ```csharp
 public Task<Dictionary<string, string[]>> ValidateAllPropertiesAsync()
 {
-   var errors = this.validator.Validate(this.subject).Errors.GroupBy(x => x.PropertyName).ToDictionary(x => x.Key, x => x.Select(failure => failure.ErrorMessage).ToArray());
+   var errors = this.Validator.Validate(this.subject).Errors.GroupBy(x => x.PropertyName).ToDictionary(x => x.Key, x => x.Select(failure => failure.ErrorMessage).ToArray());
    return Task.FromResult(errors);
 }
 ```
@@ -327,7 +327,7 @@ Why is this relevant? Well. If you write an `IModelValidator<T>` method which lo
 ```csharp
 public async Task<string[]> ValidatePropertyAsync(string propertyName)
 {
-   var result = await this.validator.ValidateAsync(this.subject, propertyName);
+   var result = await this.Validator.ValidateAsync(this.subject, propertyName);
    return result.Errors.Select(x => x.ErrorMessage).ToArray();
 }
 ```
@@ -339,7 +339,7 @@ The trick is to tell 'await' not to capture the current thread, using `Configure
 ```csharp
 public async Task<string[]> ValidatePropertyAsync(string propertyName)
 {
-   var result = await this.validator.ValidateAsync(this.subject, propertyName).ConfigureAwait(false);
+   var result = await this.Validator.ValidateAsync(this.subject, propertyName).ConfigureAwait(false);
    return result.Errors.Select(x => x.ErrorMessage).ToArray();
 }
 ```

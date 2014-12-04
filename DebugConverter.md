@@ -1,6 +1,3 @@
-DebugConverter
---------------
-
 On every project ever I've needed to debug a binding. The easiest way of doing this is to put a converter on the binding, which does nothing except log the values it sees. `DebugConverter` is an implementation of such a converter, and will log every call to Visual Studio's Output window, provided you're running a debug build.
 
 Basic usage is very easy:

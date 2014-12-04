@@ -41,7 +41,7 @@ It will grab the new value of the attached property (which should have been boun
 Creating your own ViewManager
 -----------------------------
 
-When Stylet needs the ViewManager, it retrieves an instance of `IViewManager`. This means that you can create an implementation of IViewManager you want and register it with the IoC container, and Stylet will pick it up and use it.
+When Stylet needs the ViewManager, it retrieves an instance of `IViewManager` from the IoC container. This means that you can create an implementation of IViewManager you want and register it with the IoC container, and Stylet will pick it up and use it.
 
 A very simplistic example:
 

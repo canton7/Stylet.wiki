@@ -24,7 +24,7 @@ Because the properties are injected after the type is constructed, everything wh
 
 Because property injection requires properties to be decoared with `[Inject]`, your type can't be IoC-container-agnostic, as they can with constructor injection. This will bite you if you want to change IoC container.
 
-As with constructor injection, a property of type `IEnumerable<T>` for some `T` will have a collection of type injected.
+As with constructor injection, a property of type `IEnumerable<T>` for some `T` will have a collection of that type injected.
 
 You can also perform property injection if StyletIoC did not construct the type - call `IContainer.BuildUp`. For example:
 

@@ -18,7 +18,7 @@ class MyClass : PropertyChangedBase
    }
 ```
 
-If you want to raise a PropertyChanged notification for a property other than the current one, there are a couple of days of achieving that, too. The preferred way is using an expression, as that provides compile-time safety, but you can use a string if you like. See below:
+If you want to raise a PropertyChanged notification for a property other than the current one, there are a couple of ways of achieving that, too. The preferred way is using an expression, as that provides compile-time safety, but you can use a string if you like. See below:
 
 ```csharp
 class MyClass : PropertyChangedBase
@@ -73,7 +73,7 @@ class MyClass : PropertyChangedBase
 
 Use with PropertyChanged.Fody
 -----------------------------
-[PropertyChanged.Fody](https://github.com/Fody/PropertyChanged) is a fantastic package, which injects code at compile-time to automatically inject code to raise PropertyChanged notifications for your properties, allowing you to write very concise code. It will also figure out dependencies between your properties and raise notifications appropriately for example:
+[PropertyChanged.Fody](https://github.com/Fody/PropertyChanged) is a fantastic package, which injects code at compile-time to automatically raise PropertyChanged notifications for your properties, allowing you to write very concise code. It will also figure out dependencies between your properties and raise notifications appropriately for example:
 
 ```csharp
 class MyClass : PropertyChangedBase
@@ -89,4 +89,4 @@ class MyClass : PropertyChangedBase
    }
 ```
 
-PropertyChangedBase also takes care to integrate with Fody.PropertyChanged - notifications raised by Fody.PropertyChanged are raised using the PropertyChangedDispatcher.
+PropertyChangedBase also takes care to integrate with Fody.PropertyChanged. Notifications raised by Fody.PropertyChanged are raised using the PropertyChangedDispatcher.

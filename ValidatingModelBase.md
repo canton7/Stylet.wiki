@@ -49,7 +49,7 @@ Task<string[]> ValidatePropertyAsync(string propertyName);
 Task<Dictionary<string, string[]>> ValidateAllPropertiesAsync();
 ```
 
-The first one is called by ValidatingModelBase when it wants to validate a single property by name, and returns an array of validation errors. The second one is called by ValidatingModelBase when you ask it to do a full validation, and returns a dictionary of `property name => array of validation errors`. 
+The first one is called by ValidatingModelBase when it wants to validate a single property by name, and returns an array of validation errors. The second one is called by ValidatingModelBase when you ask it to do a full validation, and returns a Dictionary of `property name => array of validation errors`. 
 
 The fact that these methods are asynchronous allows you to take advantage of `INotifyDataErrorInfo`'s asynchronous validation capabilities, and run your validations on some external service if you wish. However, it's expected that most implementations of this interface will just return a completed Task.
 
@@ -70,7 +70,7 @@ First, you have to remember to pass your `IModelValidator` implementation to `Va
 ```csharp
 public class MyViewModel : ValidatingModelBase
 {
-   public MyViewModel(IModelValidatorvalidator) : base(validator)
+   public MyViewModel(IModelValidatorvalidator validator) : base(validator)
    {
    }
 }
@@ -130,27 +130,23 @@ public class UserViewModelValidator : AbstractValidator<UserViewModel>
 If we were using the `UserViewModelValidator` directly (without the help of ValidatingModelBase), we'd do something like:
 
 ```csharp
-   public UserViewModel(UserViewModelValidator validator)
-   {
-      this.Validator = validator;
-   }
-   // ...
-   this.Validator.Validate(this);
+public UserViewModel(UserViewModelValidator validator)
+{
+   this.Validator = validator;
+}
+// ...
+this.Validator.Validate(this);
 ```
 
 However, the point of using ValidatingModelBase is that it will automate running and reporting the validations. As discussed earlier, we'll need to wrap up our `UserViewModelValidator` in a way that ValidatingModelBase know how to interact with.
 
-The easiest way to doing this is to write an adapter which can take any implementation of `IValidator<T>` (i.e. any custom validator which you're written), and expose it in a way which ValidatingModelBase understands. In case you've got lost, I'll run over the intended class hierarchies again:
+The easiest way to doing this is to write an adapter which can take any implementation of `IValidator<T>` (i.e. any custom validator which you've written), and expose it in a way which ValidatingModelBase understands. In case you've got lost, I'll run over the intended class hierarchies again:
 
-```
-ValidatingModelBase.Validator is an IModelValidator;
-UserViewModelValidator is an IValidator<UserViewModel>;
-
-We will write an adapter, FluentValidationAdapter<T>, which is an IModelValidator;
-FluentValidationAdapter<T> will accept an IValidator<T>, and wrap it up so that it can be accessed through IModelValidator;
-
-Therefore, FluentValidationAdapter<UserViewModel> will take a UserViewModelValidator, and expose it as an IModelValidator;
-```
+- ValidatingModelBase.Validator is an IModelValidator
+- UserViewModelValidator is an IValidator<UserViewModel>
+- We will write an adapter, FluentValidationAdapter<T>, which is an IModelValidator
+- FluentValidationAdapter<T> will accept an IValidator<T>, and wrap it up so that it can be accessed through IModelValidator
+- Therefore, FluentValidationAdapter<UserViewModel> will take a UserViewModelValidator, and expose it as an IModelValidator;
 
 Make sense so far? This may sound like a lot of work, but we can get our IoC container to do most of the heavy lifting, as we'll see soon.
 
@@ -168,7 +164,8 @@ public class FluentValidationAdapter<T> : IModelValidator<T>
    // Implement all IModelValidator methods, using the stored validator
 }
 
-public class UserViewModelValidator : AbtractValidator<UserViewModel> // This implements IValidator<UserViewModel>
+// This implements IValidator<UserViewModel>
+public class UserViewModelValidator : AbtractValidator<UserViewModel>
 {
    public UserViewModelValidator()
    {
@@ -252,7 +249,7 @@ public class FluentValidationAdapter : IModelValidator<T>
 }
 ```
 
-Remember that `ValidatingModelBase` wants an `IModelValidator` whic is specialised to validating a particular ViewModel instance, as it adds more flexibility. This means that `ValidationModelBase` can call `ValidateAllPropertiesAsync()`, and the correct ViewModel instance will be validated. However, here we have a chicken-and-egg situation - in order to specialise the adapter, the ViewModel must exist. However, the ViewModel can't be instantiated until after the adapter has been validated, as the ViewModel requires the adapter as a constructor argument.
+Remember that `ValidatingModelBase` wants an `IModelValidator` which is specialised to validating a particular ViewModel instance, as it adds more flexibility. This means that `ValidationModelBase` can call `ValidateAllPropertiesAsync()`, and the correct ViewModel instance will be validated. However, here we have a chicken-and-egg situation - in order to specialise the adapter, the ViewModel must exist. However, the ViewModel can't be instantiated until after the adapter has been validated, as the ViewModel requires the adapter as a constructor argument.
 
 The solution is the `Initialize(object subject)` method. This is called by `ValidatingModelBase` when it's passed a new adapter, and it will pass itself as the argument. The adapter will then store this instance, and use it when it's running validations. Like this:
 
@@ -284,7 +281,7 @@ public Task<string[]> ValidatePropertyAsync(string propertyName)
 }
 ```
 
-Similarly, the `ValidateAllPropertiesAsync` method validates all properties, and returns a dictionary of `{ propertyName => array of validation errors }`. If a property doesn't have any validation errors, you can either omit it from the dictionary entirely, or have its value set to null/emptyarray.
+Similarly, the `ValidateAllPropertiesAsync` method validates all properties, and returns a Dictionary of `{ propertyName => array of validation errors }`. If a property doesn't have any validation errors, you can either omit it from the Dictionary entirely, or have its value set to null/emptyarray.
 
 ```csharp
 public Task<Dictionary<string, string[]>> ValidateAllPropertiesAsync()
@@ -303,9 +300,9 @@ Implementing asynchronous validation (for libraries which support it is a bit tr
 
 First, remember that `ValidatingModelBase` has both a set of synchronous methods (`Validate`, `ValidateProperty`) and asynchronous methods (`ValidateAsync`, `ValidatePropertyAsync`). Under the hood, the synchronous versions call the asynchronous versions, but block the thread until the asynchronous operation has completed (using `Task.Wait()`).
 
-Now, if you're used tasks much, this should be setting off alarm bells. You see, when you `await DoSomethingAsync(); DoSomethingElse();`, you're saying "capture the current thread [*]. when the `DoSomethingAsync()` asynchronous operation completes, I want you post a message to that captured thread, telling it to run `Do SomethingElse()`. However, if that thread is waiting for the asynchronous operation to complete, it will never receive that message, the operation will never complete, and you have deadlock.
+Now, if you're used tasks much, this should be setting off alarm bells. You see, when you `await DoSomethingAsync(); DoSomethingElse();`, you're saying "capture the current thread [*]. when the `DoSomethingAsync()` asynchronous operation completes, I want you post a message to that captured thread, telling it to run `DoSomethingElse()`. However, if that thread is waiting for the asynchronous operation to complete, it will never receive that message, the operation will never complete, and you have deadlock.
 
-[*] not entirely true - it captures the current SynchronizationContext. On the UI thread, this amounts to the same, though.
+[*] not entirely true - it captures the current `SynchronizationContext`. On the UI thread, this amounts to the same, though.
 
 Put another way, this means that the following code, run from the UI thread, will deadlock:
 
@@ -334,7 +331,7 @@ public async Task<string[]> ValidatePropertyAsync(string propertyName)
 
 Then call `ValidateProperty`, **you will deadlock**.
 
-The trick is to tell 'await' not to capture the current thread, using `ConfigureAwait(false)`, i.e.
+The trick is to tell `await` not to capture the current thread, using `ConfigureAwait(false)`, i.e.
 
 ```csharp
 public async Task<string[]> ValidatePropertyAsync(string propertyName)

@@ -53,8 +53,8 @@ Note that there's no guarantee of the order in which Activate, Deactivate, and C
 
  - `OnInitialActivate`: Called the first time that the Screen is activated, and never again. Useful for setting up things which you don't want to set up in the constructor.
  - `OnActivate`: Called when the Screen's activated. Will only be called if the Screen wasn't already active.
- - `OnDeactivate`: Called when the Screen's deactivated. Will only be called if the Screen wasn't already deactive.
- - `OnClose`: Called when the screen's closed. Will only be called once. Will only be called when the Screen's deactive.
+ - `OnDeactivate`: Called when the Screen's deactivated. Will only be called if the Screen wasn't already deactivated.
+ - `OnClose`: Called when the Screen's closed. Will only be called once. Will only be called when the Screen's deactivated.
  - `OnViewLoaded`: Called when the View's `Loaded` event is fired.
  - `CanCloseAsync`: Called when the Conductor wants to know whether the Screen can close. By default, retuns `Task.FromResult(this.CanClose)`, but you can add your own asynchronous logic here.
  - `CanClose`: Called by `CanCloseAsync` by default. This is just a convenience. If you want to decide whether or not you can close synchronously, override `CanClose`. If you want to decide asynchronously, override `CanCloseAsync`.
@@ -74,26 +74,26 @@ As with the `Screen` class, Stylet defines a number of interfaces which are of i
 
 The primary interface is `IConductor<T>`, which represents a conductor as you would interact with it. It has the following methods
  - `ActivateItem(T item)`: Take the given item, and activate it. Whether this deactivates a previous item is determined by the conductor.
-- `DeactivateItem(T item)`: Take the given item, and deactivate it. Whether this activates another item is determined by the conductor.
-- `CloseItem(T item)`: Take the given item, and close it. Whether this causes another item to be activated to take its place is conductor-specific.
+ - `DeactivateItem(T item)`: Take the given item, and deactivate it. Whether this activates another item is determined by the conductor.
+ - `CloseItem(T item)`: Take the given item, and close it. Whether this causes another item to be activated to take its place is conductor-specific.
 
 The conductors which have a single active item (regardless of how many inactive items they may have) also implement `IHaveActiveItem<T>`, which has the single property `ActiveItem`.
 
-All of the built-in conductors will set a item's `Parent` property to itself, if the item implements `IChild`. All of the built-in conductors additionally implement `IChildDelegate`, which allows the child to request that it be closed (by calling `CloseItem`). In the default `Screen` implementation, calling `Screen.TryClose` will cause the screen to call `CloseItem` on its parent (provided its parent implement `IChildDelegate`), which in turn causes its parent (if it exists) to close it.
+All of the built-in conductors will set an item's `Parent` property to itself, if the item implements `IChild`. All of the built-in conductors additionally implement `IChildDelegate`, which allows the child to request that it be closed (by calling `CloseItem`). In the default `Screen` implementation, calling `Screen.TryClose` will cause the screen to call `CloseItem` on its parent (provided its parent implement `IChildDelegate`), which in turn causes its parent (if it exists) to close it.
 
 
 Built-In Conductors
 -------------------
 
-Stylet comes with some conductors built in, which perform in a number of intuitive ways
+Stylet comes with some conductors built-in, which perform in a number of intuitive ways.
 
 All of these conductors derive from `Screen`, allowing conductors to easily own other conductors. This means you can compose your conductors and screens in any way you want.
 
 ### `Conductor<T>`
 
-This very simple conductor owns a single ViewModel (of type `T`), which is exposed as the `ActiveItem`. The `ActivateItem` method is used to replace the current `ActiveItem` with a new ViewModel instance, and will activate the new item and close the old one. Whenever the `Condcutor<T>` is activated, it activates its `ActiveItem`; likewise it deactivates and and closes its `ActiveItem` when it is deactivated or closed, respectively.
+This very simple conductor owns a single ViewModel (of type `T`), which is exposed as the `ActiveItem`. The `ActivateItem` method is used to replace the current `ActiveItem` with a new ViewModel instance, and will activate the new item and close the old one. Whenever the `Condcutor<T>` is activated, it activates its `ActiveItem`; likewise it deactivates and closes its `ActiveItem` when it is deactivated or closed, respectively.
 
-When asked whether it can closed (when `CanCloseAsync` is called), it returns whatever its `ActiveItem` returned, or true if there's no `ActiveItem`.
+When asked whether it can be closed (when `CanCloseAsync` is called), it returns whatever its `ActiveItem` returned, or true if there's no `ActiveItem`.
 
 The `ActiveItem` can also be set directly, which has the same effect as calling `ActivateItem` on it.
 
@@ -173,5 +173,5 @@ If you call `CloseItem` on the current `ActiveItem`, this has the same effect. I
 
 ### `WindowConductor`
 
-This one's a bit of an oddball, as it's internal and you're not expected to ever interact with it directly, but I've included it here for interest. Whenever you display a dialog or window using the `WindowManager` (this includes the window which Stylet shows when you first start your application), a new `WindowConductor` manages its lifecycle. Whenever your window or dialog is minimised, it's deactivated. Whenever it's maximised, it's activated. If your ViewModel requests that it be closed (see `TryClose` above), the `WindowConductor` handles this. Similarly, if the user closes your window themselves, the `WindowConductor` will ask your ViewModel whether it's ready to be closed.
+This one's a bit of an oddball, as it's internal and you're not expected to ever interact with it directly, but I've included it here for interest. Whenever you display a dialog or window using the `WindowManager` (this includes the window which Stylet shows when you first start your application), a new `WindowConductor` manages its lifecycle. Whenever your window or dialog is minimised, it's deactivated. Whenever it's maximized, it's activated. If your ViewModel requests that it be closed (see `TryClose` above), the `WindowConductor` handles this. Similarly, if the user closes your window themselves, the `WindowConductor` will ask your ViewModel whether it's ready to be closed.
 

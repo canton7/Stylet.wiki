@@ -82,6 +82,8 @@ By default, StyletIoC will create a new instance of a given type every time you 
 ```csharp
 var car1 = ioc.Get<IVehicle>();
 var car2 = ioc.Get<IVehicle>();
+
+// The following statement will succeed.
 Assert.AreNotEqual(car1, car2);
 ```
 
@@ -96,6 +98,7 @@ var ioc = builder.BuildContainer();
 var configManager1 = ioc.Get<IConfigurationManager>();
 var configManager2 = ioc.Get<IConfigurationManager();
 
+// The following statement will succeed.
 Assert.AreEqual(configManager1, configManager2);
 ```
 
@@ -116,6 +119,7 @@ var ioc = builder.BuildContainer();
 var configManager1 = ioc.Get<IConfigurationManager>();
 var configManager2 = ioc.Get<ConfigurationManager>();
 
+// The following statement will succeed.
 Assert.AreNotEqual(configManager1, configManager2);
 ```
 

@@ -34,7 +34,7 @@ Binding a ViewModel and its corresponding View is pretty straightforward:
 Dealing with `View.Model` Changes
 ---------------------------------
 
-The ViewManager is also responsible for reacting to changes of a `ControlControl`'s `View.Model` attached property - see [[ViewModel First]].
+The ViewManager is also responsible for reacting to changes of a `ContentControl`'s `View.Model` attached property - see [[ViewModel First]].
 
 It will grab the new value of the attached property (which should have been bound to a ViewModel instance), and use `CreateViewForModel` and `BindViewToModel` to create a new configured View instance, before setting it as the `ContentControl`'s content.
 
@@ -46,9 +46,9 @@ When Stylet needs the ViewManager, it retrieves an instance of `IViewManager` fr
 A very simplistic example:
 
 ```csharp
-// MyViewManager.cs
+// CustomViewManager.cs
 
-public class MyViewManager : ViewManager
+public class CustomViewManager : ViewManager
 {
    public CustomViewManager(List<Assembly> assemblies, Func<Type, object> viewFactory)
       : base(assemblies, viewFactory)

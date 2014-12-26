@@ -1,7 +1,7 @@
 The Problem
 -----------
 
-Constructor / parameter injection is all well and good, so long as you only nee *one* instance of something. When you start needing to create instances yourself (think your ShellViewModel wanting to show dialogs, and needing to create ViewModels for them), i.e.
+Constructor / parameter injection is all well and good, so long as you only need *one* instance of something. When you start needing to create instances yourself (think your ShellViewModel wanting to show dialogs, and needing to create ViewModels for them), i.e.
 
 ```csharp
 class ShellViewModel
@@ -35,7 +35,7 @@ class ShellViewModel
 }
 ```
 
-This is known as the Service Locator Pattern, and there's a lot of debate as to whether it's actually an anti-pattern - essentially, it adds a dependency that shouldn't be added (your class needs to know about your (correctly configured) IoC container) - while hiding dependencies that you class actually does have.
+This is known as the Service Locator Pattern, and there's a lot of debate as to whether it's actually an anti-pattern - essentially, it adds a dependency that shouldn't be added (your class needs to know about your (correctly configured) IoC container) - while hiding dependencies that your class actually does have.
 
 The Solution
 ------------
@@ -54,7 +54,7 @@ class ShellViewModel
 
    public void ShowDialog()
    {
-      var dialogVm = this.dialogViewModelFactory.CreateDialogViewModel();
+      var dialogVm = this.dialogViewModelFactory();
       this.windowManager.ShowDialog(dialogVm);
    }
 }
@@ -161,7 +161,7 @@ public interface IVehicleFactory
 There are a few things to bear in mind when writing your factory interface. These are expanded on below:
 
 1. The interface must be public, or you must have `[assembly: InternalsVisibleTo(StyletIoC.FactoryAssemblyName)]` in your `AssemblyInfo.cs`.
-2. Every method in the factory must return a type which is registered with the IoC container, or an IEnumerableof that type, and must have either zero parameters, or a single string parameter.
+2. Every method in the factory must return a type which is registered with the IoC container, or an IEnumerable of that type, and must have either zero parameters, or a single string parameter.
 
 StyletIoC generates an implementation of the factory interface in a different assembly, so your interface must either be public, or you must have marked this assembly as being a 'friend' of yours (using `[assembly: InternalsVisibleTo(StyletIoC.FactoryAssemblyName)]`). You probably do want your factory interfaces to be public (so you can manually provide an implementation when writing your unit tests.
 

@@ -16,6 +16,7 @@ public partial class MyView : Window
 
       this.DataContext = new MyViewModel();
    }
+}
 ```
 
 This is fine. Views can create and own other views, meaning that you can compose your views into a hierarchy. All well and good.

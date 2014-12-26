@@ -3,11 +3,11 @@ This page is background reading for someone wanting to dig into the StyletIoC so
 Expression: How To Quickly Instantiate a Type
 ---------------------------------------------
 
-The traditional way of creating an instance of a type at runtime is using `Activator.CreateIntance`, e.g. `Activator.CreateInstance(instanceType, new object[] { container.Get(param1Type), container.Get(param2Type) })`. However, this is deathly slow, and most IoC containers no longer use it (if they ever did).
+The traditional way of creating an instance of a type at runtime is using `Activator.CreateIntance`, e.g. `Activator.CreateInstance(instanceType, new object[] { container.Get(param1Type), container.Get(param2Type) })`. However, this is deadly slow, and most IoC containers no longer use it (if they ever did).
 
 C# 3 introduced Expression Trees, which were expended on by C# 4. Expression trees are many things, but one of their abilities is to allow you to generate an expression specifying some operation (e.g. `a + b`), and compile that down to IL at run-time, as a delegate. This allows you to write an expression using e.g. `Expression.New(intanceType)`, and compile that down to a delegate which is as fast as doing `new Instance()` yourself.
 
-Many IoC containers have adopted this approach, and use it to write expressions which describe the code `new Instance(container.Get(param1Type), container.Get(param2Type))`. This provides a significant speed-up over `Activate.CreateInstance`, but still requires hitting the IoC container for each parameter to be resolved, which incurs additional overhead.
+Many IoC containers have adopted this approach, and use it to write expressions which describe the code `new Instance(container.Get(param1Type), container.Get(param2Type))`. This provides a significant speed-up over `Activator.CreateInstance`, but still requires hitting the IoC container for each parameter to be resolved, which incurs additional overhead.
 
 StyletIoC takes this one step further, and generates an expression which describes the code `new Instance(new Param1Instance(), new Param2Instance())`, which is significantly faster.
 
@@ -35,7 +35,7 @@ At the heart of StyletIoC is a dictionary of `[serviceType, key] -> IRegistratio
 'GetAll' Registrations
 ----------------------
 
-Things get slightly more complex when collections of registrations. StyletIoC has a further dictionary of `[elementType, key] => IRegistration`, where that `IRegistration` is a `GetAllRegistration`. Given an `IEnumerable<T>`, you can extract the `T`, then use it to get an `IRegistration` from this dictionary. That `IRegistration` can create a `List<T>`, populated with all the correct elements.
+Things get slightly more complex when collections of registrations are requested. StyletIoC has a further dictionary of `[elementType, key] => IRegistration`, where that `IRegistration` is a `GetAllRegistration`. Given an `IEnumerable<T>`, you can extract the `T`, then use it to get an `IRegistration` from this dictionary. That `IRegistration` can create a `List<T>`, populated with all the correct elements.
 
 This dictionary is consulted by `IContainer.GetAll`, and parts of the code responsible for constructor and property injection, when they encounter an `IEnumerable<T>`.
 
@@ -49,4 +49,4 @@ When you register an unbound generic type (e.g. `builder.Bind(typeof(IValidator<
 BuilderUppers
 -------------
 
-There's a final dictionary which completes the puzzle, one of `type -> BuilderUpper`. Each BuilderUpper knows how to perform property injection on an instance of that type. When you call `IContainer.BuildUp` this is consulted, and the relevant `BuilderUpper` retrieved (or created if it didn't already exist) and used to build up your type. It's also used by the `ICreator`s to perform property injection.
+There's a final dictionary which completes the puzzle, one of `type => BuilderUpper`. Each BuilderUpper knows how to perform property injection on an instance of that type. When you call `IContainer.BuildUp` this is consulted, and the relevant `BuilderUpper` retrieved (or created if it didn't already exist) and used to build up your type. It's also used by the `ICreator`s to perform property injection.

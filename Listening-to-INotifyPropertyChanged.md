@@ -117,7 +117,7 @@ class MyClass
 
 (Note the use of an "unspeakable" method name - one containing characters (`<` and `>`) which aren't valid in C#, but are in the CLR).
 
-This start getting event more complex if we have an anonymous delegate/lambda which captures a local variable. Here, the C# compiler needs to generate a whole new embedded class, which keeps a reference to that variable. For example:
+This starts getting even more complex if we have an anonymous delegate/lambda which captures a local variable. Here, the C# compiler needs to generate a whole new embedded class, which keeps a reference to that variable. For example:
 
 ```csharp
 class MyClass

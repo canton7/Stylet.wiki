@@ -45,8 +45,8 @@ This manifests itself in ValidatingModelBase's `validator` property, which is an
 This interface has two important methods:
 
 ```csharp
-Task<string[]> ValidatePropertyAsync(string propertyName);
-Task<Dictionary<string, string[]>> ValidateAllPropertiesAsync();
+Task<IEnumerable<string>> ValidatePropertyAsync(string propertyName);
+Task<Dictionary<string, IEnumerable<string>>> ValidateAllPropertiesAsync();
 ```
 
 The first one is called by ValidatingModelBase when it wants to validate a single property by name, and returns an array of validation errors. The second one is called by ValidatingModelBase when you ask it to do a full validation, and returns a Dictionary of `property name => array of validation errors`. 
@@ -261,7 +261,7 @@ public class FluentValidationAdapter : IModelValidator<T>
 
    public FluentValidationAdapter(IValidator<T> validator)
    {
-      this.Validator = validator;
+      this.validator = validator;
    }
 
    public void Initialize(object subject)
@@ -274,9 +274,9 @@ public class FluentValidationAdapter : IModelValidator<T>
 Now, implementing `ValidatePropertyAsync`. This should validate a single property, and return a list of validation errors, or null/emptyarray if there are none. Using FluentValidation to perform synchronous validation, this might look like this:
 
 ```csharp
-public Task<string[]> ValidatePropertyAsync(string propertyName)
+public Task<IEnumerable<string>> ValidatePropertyAsync(string propertyName)
 {
-   var errors = this.Validator.Validate(this.subject, propertyName).Errors.Select(x => x.ErrorMessage).ToArray();
+   var errors = this.validator.Validate(this.subject, propertyName).Errors.Select(x => x.ErrorMessage);
    return Task.FromResult(errors);
 }
 ```
@@ -284,9 +284,9 @@ public Task<string[]> ValidatePropertyAsync(string propertyName)
 Similarly, the `ValidateAllPropertiesAsync` method validates all properties, and returns a Dictionary of `{ propertyName => array of validation errors }`. If a property doesn't have any validation errors, you can either omit it from the Dictionary entirely, or have its value set to null/emptyarray.
 
 ```csharp
-public Task<Dictionary<string, string[]>> ValidateAllPropertiesAsync()
+public Task<Dictionary<string, IEnumerable<string>>> ValidateAllPropertiesAsync()
 {
-   var errors = this.Validator.Validate(this.subject).Errors.GroupBy(x => x.PropertyName).ToDictionary(x => x.Key, x => x.Select(failure => failure.ErrorMessage).ToArray());
+   var errors = this.validator.Validate(this.subject).Errors.GroupBy(x => x.PropertyName).ToDictionary(x => x.Key, x => x.Select(failure => failure.ErrorMessage));
    return Task.FromResult(errors);
 }
 ```
@@ -322,10 +322,10 @@ When the `Task.Delay(100)` task completes, it will post a message back to the UI
 Why is this relevant? Well. If you write an `IModelValidator<T>` method which looks like this:
 
 ```csharp
-public async Task<string[]> ValidatePropertyAsync(string propertyName)
+public async Task<IEnumerable<string>> ValidatePropertyAsync(string propertyName)
 {
    var result = await this.Validator.ValidateAsync(this.subject, propertyName);
-   return result.Errors.Select(x => x.ErrorMessage).ToArray();
+   return result.Errors.Select(x => x.ErrorMessage);
 }
 ```
 
@@ -334,10 +334,10 @@ Then call `ValidateProperty`, **you will deadlock**.
 The trick is to tell `await` not to capture the current thread, using `ConfigureAwait(false)`, i.e.
 
 ```csharp
-public async Task<string[]> ValidatePropertyAsync(string propertyName)
+public async Task<IEnumerable<string>> ValidatePropertyAsync(string propertyName)
 {
    var result = await this.Validator.ValidateAsync(this.subject, propertyName).ConfigureAwait(false);
-   return result.Errors.Select(x => x.ErrorMessage).ToArray();
+   return result.Errors.Select(x => x.ErrorMessage);
 }
 ```
 

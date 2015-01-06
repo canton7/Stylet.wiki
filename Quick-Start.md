@@ -82,7 +82,7 @@ If you want to add your own Resources / ResourceDictionaries to the Application,
         <s:ApplicationLoader.MergedDictionaries>
             <ResourceDictionary Source="MyResourceDictionary.xaml"/>
         </s:ApplicationLoader.MergedDictionaries>
-</s:ApplicationLoader>
+    </s:ApplicationLoader>
 </Application.Resources>
 ```
 

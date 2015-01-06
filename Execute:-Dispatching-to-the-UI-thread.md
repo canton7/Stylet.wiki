@@ -57,8 +57,10 @@ Regardless of whether the current thread is the UI thread, will post the delegat
 **BEWARE** you must never do something like `Execute.PostToUIThreadAsync(() => something(foo)).Wait()`. If you do that from the UI thread, you will cause a deadlock. This approach does not make sense with the Execute.PostXXX methods - use Execute.OnUIThreadSync or Execute.OnUIThreadAsync instead.
 
 
-Advanced
---------
+Advanced: Unit Testing
+----------------------
+
+### The Dispatcher
 
 Execute actually has a level of abstraction from `Application.Current.Dispatcher`.
 Execute.Dispatcher is a static property of type `IDispatcher`, and is used by Execute to dispatch delegates.
@@ -68,3 +70,8 @@ This behaviour means that methods using one of the Execute methods can be unit-t
 In unit testing, all Execute methods will run their delegate synchronously (since a Dispatcher isn't available).
 
 If you need to, you can also set Execute.Dispatcher to a custom `IDispatcher` implementation for your unit tests. 
+
+### Design Mode
+
+Execute.InDesignMode is also settable, and this will override the "actual" value.
+It is anticipated that you will almost never need to actually do this, but sometimes it's unavailable in order to unit test queer little edge cases (there are a couple of such cases in Stylet).

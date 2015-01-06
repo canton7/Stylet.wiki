@@ -19,18 +19,9 @@ class Bootstrapper : Bootstrapper<MyRootViewModel>
       builder.Bind<IMyInterface>().To<MyType>();
    }
 
-   protected override void Launch()
+   protected override void OnStartup()
    {
-      // This is called after the IoC container has been set up.
-      // Calling base.Launch() will launch your root ViewModel.
-      // Do anything you need to do after setting up the IoC container here
-      base.Launch();
-   }
-
-   protected override void OnApplicationStartup(object sender, StartupEventArgs e)
-   {
-      // Called on Application.Startup. Parse e.Args if you care about those
-      // This is called before Stylet configures itself
+      // This is called just after the root ViewModel has been launched
    }
 
    protected override void OnApplicationExit(object sender, EventArgs e)

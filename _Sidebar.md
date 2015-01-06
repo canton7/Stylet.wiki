@@ -6,11 +6,12 @@
 6. [[The WindowManager]]
 7. [[MessageBox]]
 8. [[The EventAggregator]]
-9. [[PropertyChangedBase]]
-10. [[BindableCollection]]
-11. [[Validation using ValidatingModelBase|ValidatingModelBase]]
-12. [[Screens and Conductors]]
-13. StyletIoC
+9. [[Execute: Dispatching to the UI Thread]]
+10. [[PropertyChangedBase]]
+11. [[Screens and Conductors]]
+12. [[BindableCollection]]
+13. [[Validation using ValidatingModelBase|ValidatingModelBase]]
+14. StyletIoC
     1. [[Introduction|StyletIoC-Introduction]]
     2. [[Configuration|StyletIoC-Configuration]]
     3. [[Injection|StyletIoC-Injection]]
@@ -20,10 +21,10 @@
     7. [[Misc|StyletIoC-Misc]]
     8. [[Performance|StyletIoC-Performance]]
     9. [[Technical|StyletIoC-Technical]]
-14. [[The ViewManager]]
-15. [[Listening to INotifyPropertyChanged]]
-16. [[Logging]]
-17. Misc
+15. [[The ViewManager]]
+16. [[Listening to INotifyPropertyChanged]]
+17. [[Logging]]
+18. Misc
     1. [[LabelledValue]]
     2. [[DebugConverter]]
     3. [[BoolToVisibilityConverter]]

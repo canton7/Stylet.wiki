@@ -18,6 +18,8 @@ Basic example usage:
 <!-- In any .Resources section - doesn't have to be Window.Resources -->
 <Window.Resources>
    <s:BoolToVisibilityConverter x:key="boolToVisConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+</Window.Resources>
+
 <!-- Later in code -->
 <TextBlock Visibility="{Binding SomeBoolProperty, Converter={StaticResource boolToVisConverter}}"/>
 ```

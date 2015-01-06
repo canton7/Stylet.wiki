@@ -6,7 +6,7 @@ Basic usage is very easy:
 <TextBox Text="{Binding MyProperty, Converter={x:Static s:DebugConverter.Instance}}"/>
 ```
 
-If you want to have several instances active at once, and want to give each one a name (which is includd in its output), you can do this:
+If you want to have several instances active at once, and want to give each one a name (which is included in its output), you can do this:
 
 ```xml
 <!-- In any .Resources section - doesn't have to be Window.Resources -->

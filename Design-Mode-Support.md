@@ -45,7 +45,7 @@ Putting it all together, you'll end up with something like this:
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d"
              xmlns:vms="clr-namespace:DesignMode.ViewModels"
-             d:DataContext="{d:DesignInstance vms:SsampleViewModel}">
+             d:DataContext="{d:DesignInstance vms:SampleViewModel}">
    ...
 </UserControl>
 ```
@@ -82,4 +82,40 @@ public class SampleViewModel
 
 Note that StyletIoC will always pick the constructor with the most parameters that it can resolve, so it will also call the overload which accepts the `IUserService`. The designer on the other hand will always call the parameterless constructor.
 
-If your ViewModel would ordinarily only have a parameterless constructor, you'll have to make use of [[Execute.InDesignMode|Execute: Dispatching to the UI thread]]
+If your ViewModel would ordinarily only have a parameterless constructor, you can make use of [[Execute.InDesignMode|Execute: Dispatching to the UI thread]], like this:
+
+```csharp
+public class SampleViewModel
+{
+    public string SomeText { get; set; }
+
+    public SampleViewModel()
+    {
+        if (Execute.InDesignMode)
+            this.SomeText = "Dummy Text";
+        else
+            this.SomeText = "Actual Text";
+    }
+}
+```
+
+Either way, once you've got a ViewModel with a parameterless constructor that the designer can use, you can tell the designer to instantiate it using:
+
+```
+d:DataContext="{d:DesignInstance vms:SampleViewModel, IsDesignTimeCreatable=True}"
+```
+
+Or, in full:
+
+```xml
+<UserControl x:Class="DesignMode.Views.SampleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"
+             xmlns:vms="clr-namespace:DesignMode.ViewModels"
+             d:DataContext="{d:DesignInstance vms:SampleViewModel, IsDesignTimeCreatable=True}">
+   ...
+</UserControl>
+```

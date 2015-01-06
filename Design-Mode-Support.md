@@ -119,3 +119,45 @@ Or, in full:
    ...
 </UserControl>
 ```
+
+### Intellisense and Dummy Data, using a ViewModelLocator
+
+The previous method has a huge drawback: it requires that your ViewModel knows about design mode, and contains code that is only ever invoked at design time. This is considered by some to be a huge code smell.
+
+An alternative approach is to use a ViewModelLocator - a class, used only at design time, which can instantiate and configure your ViewModels. This means that any design-time-only local can go in the ViewModelLocator, and kept out of the Individual Views.
+
+If this sounds complex, bear with me. It should all make sense in a minute.
+
+First, let's grab ourselves a sample ViewModel:
+
+```csharp
+public class SampleViewModel
+{
+    private readonly IUserService userService;
+
+    public string CurrentUserName { get;set; }
+
+    public SampleViewModel(IUserService userService)
+    {
+        this.userService = userService;
+        this.CurrentUserName = this.userService.CurrentUser.UserName;
+    }
+}
+``` 
+
+Next, we need a ViewModelLocator. This is a simple class with contains one property per ViewModel we might want to access at design time:
+
+```csharp
+public class ViewModelLocator
+{
+    public SampleViewModel SampleViewModel
+    {
+        get
+        {
+            var vm = new SampleViewModel();
+            vm.CurrentUserName = "Dummy Username";
+            return vm;
+        }
+    }
+}
+```

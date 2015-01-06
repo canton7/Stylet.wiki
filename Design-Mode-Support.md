@@ -161,3 +161,7 @@ public class ViewModelLocator
     }
 }
 ```
+
+Notice how the ViewModel instantiated only when required? This is because the ViewModelLocator itself will be instantiated at runtime, but its properties will only be accessed at design time.
+
+Next, let's add this to our application's resources, so it's available to our views:

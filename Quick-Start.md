@@ -52,3 +52,58 @@ It should look something like this:
 ```
 
 That's it! Run that, and you should get a window with 'Hello World' in it.
+
+
+The ApplicationLoader
+---------------------
+
+It's worth noting that `<s:ApplicationLoader>` above is a ResourceDictionary subclass.
+This allows it to load in Stylet's built-in resources (see [[Screens and Conductors]]). You can choose not to load Stylet's resources like this:
+
+```xml
+<s:ApplicationLoader LoadStyletResources="False">
+   ...
+</s:ApplicationLoader>
+```
+
+If you want to add your own Resources / ResourceDictionaries to the Application, the simplest way is like this:
+
+```xml
+<Application.Resources>
+    <s:ApplicationLoader>
+        <s:ApplicationLoader.Bootstrapper>
+            <local:Bootstrapper/>
+        </s:ApplicationLoader.Bootstrapper>
+
+        <Style x:Key="MyResourceKey">
+            ...
+        </Style>
+
+        <s:ApplicationLoader.MergedDictionaries>
+            <ResourceDictionary Source="MyResourceDictionary.xaml"/>
+        </s:ApplicationLoader.MergedDictionaries>
+</s:ApplicationLoader>
+</Application.Resources>
+```
+
+If this makes you uncomfortable for some reason, you can also do this:
+
+```xml
+<Application.Resources>
+    <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <s:ApplicationLoader>
+                <s:ApplicationLoader.Bootstrapper>
+                    <local:Bootstrapper/>
+                </s:ApplicationLoader.Bootstrapper>
+            </s:ApplicationLoader>
+
+            <ResourceDictionary Source="MyResourceDictionary.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+
+        <Style x:Key="MyResourceKey">
+            ...
+        </Style>
+    </ResourceDictionary>
+</Application.Resources>
+```

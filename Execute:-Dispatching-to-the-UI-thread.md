@@ -10,7 +10,7 @@ A high-level summary of the methods it offers is given in the table below, with 
 Method                      | Inline if possible  | Waits for Completion
 ----------------------------|:-------------------:|:--------------------:
 Execute.OnUIThread          | ✔                   | ✘
-Execute.OnUIThreadSync      | ✔                   | ✔
+Execute.OnUIThreadSync      | ✔                   | ✔ (Blocks)
 Execute.OnUIThreadAsync     | ✔                   | ✔ (Task)
 Execute.PostToUIThread      | ✘                   | ✘
 Execute.PostToUIThreadAsync | ✘                   | ✔ (Task)
@@ -46,7 +46,7 @@ It is therefore very similar to Execute.OnUIThread, except that it will only ret
 #### Execute.OnUIThreadAsync
 Checks to see whether the current thread is the UI thread. If it is, then it will run the delegate synchronously, and return a completed Task. If it is not, then it will dispatch the delegate to be run on the UI thread at some point in the future, and return a Task which completes when the delegate has finished executing.
 
-If is therefore effectively the async version of Execute.OnUIThreadSync
+If is therefore effectively the async version of Execute.OnUIThreadSync.
 
 #### Execute.PostToUIThread
 Regardless of whether the current thread is the UI thread, will post the delegate to be run on the UI thread at some point in the future. 

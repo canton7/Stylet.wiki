@@ -8,10 +8,8 @@ Stylet has some basic support for Design Mode. This article documents it, and pr
 All of the examples shown here are available "ready to run" in the [DesignMode sample project](https://github.com/canton7/Stylet/tree/master/Samples/Stylet.Samples.DesignMode).
 
 
-Methods for providing Design-time support
------------------------------------------
-
-### Intellisense only, no bindings
+Intellisense only, no bindings
+------------------------------
 
 This is the most basic technique, and requires very little extra work on your part. You'll get intellisense for your bindings (at least in VS 2013 and above), but you won't see any dummy data from your ViewModel shown in your View.
 
@@ -50,7 +48,8 @@ Putting it all together, you'll end up with something like this:
 </UserControl>
 ```
 
-### Intellisense and Dummy Data, letting the Designer instantiate the ViewModel
+Intellisense and Dummy Data, letting the Designer instantiate the ViewModel
+---------------------------------------------------------------------------
 
 This technique is very similar to the previous one, except we let the designer instantiate the ViewModel for us. The designer will use this ViewModel instance to grab dummy data for your bindings from.
 
@@ -120,7 +119,8 @@ Or, in full:
 </UserControl>
 ```
 
-### Intellisense and Dummy Data, using a ViewModelLocator
+Intellisense and Dummy Data, using a ViewModelLocator
+-----------------------------------------------------
 
 The previous method has a huge drawback: it requires that your ViewModel knows about design mode, and contains code that is only ever invoked at design time. This is considered by some to be a huge code smell.
 
@@ -165,3 +165,60 @@ public class ViewModelLocator
 Notice how the ViewModel instantiated only when required? This is because the ViewModelLocator itself will be instantiated at runtime, but its properties will only be accessed at design time.
 
 Next, let's add this to our application's resources, so it's available to our views:
+
+```xml
+<Application x:Class="DesignMode.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="https://github.com/canton7/Stylet"
+             xmlns:local="clr-namespace:DesignMode">
+    <Application.Resources>
+        <s:ApplicationLoader>
+            <s:ApplicationLoader.Bootstrapper>
+                <local:Bootstrapper/>
+            </s:ApplicationLoader.Bootstrapper>
+            
+            <local:ViewModelLocator x:Key="ViewModelLocator"/>
+        </s:ApplicationLoader>
+    </Application.Resources>
+</Application>
+```
+... then use it in our View:
+
+```xml
+<UserControl x:Class="DesignMode.Views.SampleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"
+             xmlns:vms="clr-namespace:DesignMode.ViewModels"
+             d:DataContext="{Binding Source={StaticResource ViewModelLocator}, Path=SampleViewModel}">
+   ...
+</UserControl>
+```
+
+
+Enabling/Disabling Buttons at Design Time
+-----------------------------------------
+
+In all of the examples above, we only bound the View's DataContext: we didn't do anything to its [[View.ActionTarget|Actions#the-viewactiontarget]]. This means that the enabledness of the button will not reflect the value of a guard property, if it exists - it will always be enabled.
+
+(Note: by default, Stylet will bind the View.ActionTarget itself when it instantiates the View. However, at design time, Stylet is not responsible for instantiating the View, and so the View.ActionTarget isn't bound).
+
+If you want the enabledless of the button to reflect its guard property, you need to add `s:View.ActionTarget="{Binding}"` to your View, e.g.
+
+```xml
+<UserControl x:Class="DesignMode.Views.SampleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:s="https://github.com/canton7/Stylet"
+             mc:Ignorable="d"
+             xmlns:vms="clr-namespace:DesignMode.ViewModels"
+             d:DataContext="{d:DesignInstance vms:SampleViewModel, IsDesignTimeCreatable=True}"
+             s:View.ActionTarget="{Binding}">
+   ...
+</UserControl>
+```

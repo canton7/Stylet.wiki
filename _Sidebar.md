@@ -23,8 +23,9 @@
     9. [[Technical|StyletIoC-Technical]]
 15. [[The ViewManager]]
 16. [[Listening to INotifyPropertyChanged]]
-17. [[Logging]]
-18. Misc
+17. [[Design Mode Support]]
+18. [[Logging]]
+19. Misc
     1. [[LabelledValue]]
     2. [[DebugConverter]]
     3. [[BoolToVisibilityConverter]]

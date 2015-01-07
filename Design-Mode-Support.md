@@ -222,3 +222,27 @@ If you want the enabledless of the button to reflect its guard property, you nee
    ...
 </UserControl>
 ```
+
+Using Substitute ViewModels
+---------------------------
+
+Another solution to the problem of "My ViewModel knows about design time, when it shouldn't" is to have your View implement an interface (either a real interface, or a pretend one in your head), and you write another design-time-only View which implements the same interface, and contains dummy data. You then bind to it at design time in the same way: `d:DataContext="{d:DesignInstance vms:DummyViewModel, IsDesignTimeCreatable=True}"`. This is too much overhead for most developers, though.
+
+WPF also has a concept of design time data, [see for example](http://blogs.msdn.com/b/wpfsldesigner/archive/2010/06/30/sample-data-in-the-wpf-and-silverlight-designer.aspx).
+
+
+Why can't Stylet find my ViewModel automatically?
+-------------------------------------------------
+
+Since Stylet is capable of taking a ViewModel, and finding and instantiating its View, you may be tempted to ask why it can't do this the other way around: that is, at design time, automatically find the correct ViewModel for a given View, and instantiate it with the correct dependencies. There are a number of reasons why this is a Very Bad Idea:
+
+1. We would need to add a means of translating a View name into a ViewModel name, which adds complexity to the ViewManager (particularly to anyone providing their own ViewManager).
+2. We would need to instantiate an appropriate `IViewManager` implementation at design time. Since users can provide their own implementation, this would mean bring up the entire IoC container. Since this relies on the Assemblies property of the bootstrapper being set correctly, we would need to bring up the whole bootstrapper. This risks having nasty side effect (think starting services which do network commits, filesystem access, etc).
+3. We would need to supply a ViewModel with all of its dependencies. This means instantiating services, which may have nasty side effects.
+4. The ViewModel probably won't contain suitable dummy data anyway, so we haven't gained much.
+5. Getting a Designer error (or worse, having network/filesystem side-effects) because we were trying to be too smart and caused some service to be started in the wrong way is painful to debug, and we shouldn't inflict that on people.
+
+s:View.Model and Embedded Views
+-------------------------------
+
+If you have an embedded View (e.g. `<ContentControl s:View.Model="{Binding SomeChildViewModel}"/>`) in your View, then Stylet will simply show a message along the lines of "View for ViewModelType.SomeChildViewModel", rather than trying to locate the correct View. This is for reasons very similar to why we don't locate ViewModels automatically: it would mean bringing up the IoC container (we'd need to find the user's `IViewManager` implementation), which means running the bootstrapper, which lets us do really dangerous stuff. Best avoided.

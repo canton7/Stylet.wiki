@@ -6,8 +6,8 @@
  - C# type aliases are must be used (rather than CLR types) for primitive type declarations, whereas CLR types are preferred when calling static methods. E.g. `string foo = String.Format(...)`.
  - Fields should be readonly where possible.
  - Fields and properties should generally appear before constructors, and constructors appear before methods, but this can be broken if it aids readability.
- - Either all components of an `if/else if/else` structure should omit curley brackets, or none should.
- - Curley brackets should never be ommitted from loops or other control structures.
+ - Either all components of an `if/else if/else` structure should omit curly brackets, or none should.
+ - Curly brackets should never be ommitted from loops or other control structures.
  - `#regions` are not permitted.
  - Multiple classes per file is permitted so long as they are closely related, and it aids readability (e.g. many small composed interfaces, an interface and the extension methods on it, or a small interface and its single implementation).
  - Inner classes and inner enums should always be private.

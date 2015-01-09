@@ -3,7 +3,7 @@
  - `this.` should be used for all local method, property, and field access. Qualifying static access in the same manner is not required.
  - Public/protected fields are not allowed, and private properties are discouraged unless there's a good reason for them.
  - `var` is preferred for non-primitive types.
- - C# type aliases are preferred for primitive type declarations, whereas CLR types are preferred when calling static methods. E.g. `string foo = String.Format(...)`.
+ - C# type aliases are must be used (rather than CLR types) for primitive type declarations, whereas CLR types are preferred when calling static methods. E.g. `string foo = String.Format(...)`.
  - Fields should be readonly where possible.
  - Fields and properties should generally appear before constructors, and constructors appear before methods, but this can be broken if it aids readability.
  - `#regions` are not permitted.

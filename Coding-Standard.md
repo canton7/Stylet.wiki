@@ -1,6 +1,3 @@
-Stylet Coding Standards
------------------------
-
  - Namespaces, classes, methods, and public/protected properties should be in PamelCase.
  - Private fields should be in camelCase, *unless* they are the backing field for a property, in which case they should be in \_camelCaseWithLeadingUnderscore.
  - Public/protected fields are not allowed, and private properties are discouraged unless there's a good reason. for them.

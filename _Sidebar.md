@@ -33,6 +33,7 @@
 
 - - -
 
+ - [[Contributing]]
  - [[Testing and Known Issues]]
  - [[Rake]]
  - [[Comparison to Caliburn.Micro]]

@@ -131,6 +131,18 @@ class ViewModel
 
 Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Also, because the View.ActionTarget is inherited, any children of the Button will also have their View.ActionTarget set to the InnewViewModel.
 
+Gotchas - ContextMenu and Popup
+-------------------------------
+
+View.ActionTarget is of course an attached property, which is configured to be inherited by the children of whatever element it is set on. Like any attached property, and indeed the DataContext, there are certain boundaries it is not inherited across. If you find yourself in one of these situations, you'll see that ActionContext isn't inherited:
+
+ - Using a ContextMenu
+ - Using a Popup
+ - Using a Frame
+
+Stylet, honestly, doesn't handle these situations particularly well. Internally, it can't distinguish between the ActionTarget never being set, and the ActionTarget being unset for a split second before being set (which happens every time a View is instantiated). So the symtoms are: no exceptions, button enabled, button click does nothing.
+
+If you find yourself faced with this problem, you'll have to set the View.ActionTarget explicitly.
 
 Additional Behaviour
 --------------------

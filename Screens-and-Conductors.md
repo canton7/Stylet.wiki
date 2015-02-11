@@ -60,7 +60,7 @@ Note that there's no guarantee of the order in which Activate, Deactivate, and C
  - `OnViewLoaded`: Called when the View's `Loaded` event is fired.
  - `CanCloseAsync`: Called when the Conductor wants to know whether the Screen can close. By default, retuns `Task.FromResult(this.CanClose)`, but you can add your own asynchronous logic here.
  - `CanClose`: Called by `CanCloseAsync` by default. This is just a convenience. If you want to decide whether or not you can close synchronously, override `CanClose`. If you want to decide asynchronously, override `CanCloseAsync`.
- - `TryClose(bool? dialogResult = null)`: You call this when you want to request a closure from your owning Conductor. The DialogResult parameter is used if you're being shown in a dialog.
+ - `RequestClose(bool? dialogResult = null)`: You call this when you want to request a closure from your owning Conductor. The DialogResult parameter is used if you're being shown in a dialog.
 
 Screen derives from [[PropertyChangedBase]], so it's easy to raise PropertyChanged notifications.
 
@@ -81,7 +81,7 @@ The primary interface is `IConductor<T>`, which represents a conductor as you wo
 
 The conductors which have a single active item (regardless of how many inactive items they may have) also implement `IHaveActiveItem<T>`, which has the single property `ActiveItem`.
 
-All of the built-in conductors will set an item's `Parent` property to itself, if the item implements `IChild`. All of the built-in conductors additionally implement `IChildDelegate`, which allows the child to request that it be closed (by calling `CloseItem`). In the default `Screen` implementation, calling `Screen.TryClose` will cause the screen to call `CloseItem` on its parent (provided its parent implement `IChildDelegate`), which in turn causes its parent (if it exists) to close it.
+All of the built-in conductors will set an item's `Parent` property to itself, if the item implements `IChild`. All of the built-in conductors additionally implement `IChildDelegate`, which allows the child to request that it be closed (by calling `CloseItem`). In the default `Screen` implementation, calling `Screen.RequestClose` will cause the screen to call `CloseItem` on its parent (provided its parent implement `IChildDelegate`), which in turn causes its parent (if it exists) to close it.
 
 
 Built-In Conductors
@@ -175,5 +175,5 @@ If you call `CloseItem` on the current `ActiveItem`, this has the same effect. I
 
 ### `WindowConductor`
 
-This one's a bit of an oddball, as it's internal and you're not expected to ever interact with it directly, but I've included it here for interest. Whenever you display a dialog or window using the `WindowManager` (this includes the window which Stylet shows when you first start your application), a new `WindowConductor` manages its lifecycle. Whenever your window or dialog is minimised, it's deactivated. Whenever it's maximized, it's activated. If your ViewModel requests that it be closed (see `TryClose` above), the `WindowConductor` handles this. Similarly, if the user closes your window themselves, the `WindowConductor` will ask your ViewModel whether it's ready to be closed.
+This one's a bit of an oddball, as it's internal and you're not expected to ever interact with it directly, but I've included it here for interest. Whenever you display a dialog or window using the `WindowManager` (this includes the window which Stylet shows when you first start your application), a new `WindowConductor` manages its lifecycle. Whenever your window or dialog is minimised, it's deactivated. Whenever it's maximized, it's activated. If your ViewModel requests that it be closed (see `RequestClose` above), the `WindowConductor` handles this. Similarly, if the user closes your window themselves, the `WindowConductor` will ask your ViewModel whether it's ready to be closed.
 

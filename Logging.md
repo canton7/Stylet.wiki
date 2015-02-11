@@ -11,10 +11,8 @@ Quick Start
 To quickly enable logging, put the following in your Bootstrapper's Configure method:
 
 ```csharp
-protected override void Configure()
+protected override void OnStart()
 {
-   base.Configure();
-
    Stylet.Logging.LogManager.Enabled = true;
 }
 ```
@@ -57,10 +55,8 @@ public class MyLogger : Stylet.Logging.ILogger
 Then, configure the LogManager to use it. As before, in your Bootstrapper's Configure method:
 
 ```csharp
-protected override void Configure()
+protected override void OnStart()
 {
-   base.Configure();
-
    Stylet.Logging.LogManager.LoggerFactory = name => new MyLogger(name);
    Stylet.Logging.LogManager.Enabled = true;
 }

@@ -89,8 +89,17 @@ But what about if you want to call a ViewModel method when an event occurs? Acti
 </UserControl>
 ```
 
-The method which is called must either have zero parameters, or a single parameter of type RoutedEventArgs (in which case the event's EventArgs will be passed).
+The method which is called must have zero, one, or two parameters. The possible signatures are:
 
+```csharp
+public void HasNoArguments() { }
+
+// This can accept EventArgs, or a subclass of EventArgs
+public void HasOneSingleArgument(EventArgs e) { }
+
+// Again, a subclass of EventArgs is OK
+public void HasOneSingleArgument(object sender, EventArgs e) { }
+```
 
 The View.ActionTarget
 ---------------------

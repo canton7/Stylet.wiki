@@ -7,10 +7,10 @@ Example bootstrapper, using StyletIoC:
 ```csharp
 class Bootstrapper : Bootstrapper<MyRootViewModel>
 {
-   protected override void Configure()
+   protected override void OnStart()
    {
-      // This is called after Stylet has set up most of its internals, but before it sets up the IoC container, or launches your root ViewModel
-      // Set up things like logging, services, etc
+      // This is called just after the application is started, but before the IoC container is set up.
+      // Set up things like logging, this.Assemblies, etc
    }
 
    protected override void ConfigureIoC(IStyletIoCBuilder builder)
@@ -19,17 +19,25 @@ class Bootstrapper : Bootstrapper<MyRootViewModel>
       builder.Bind<IMyInterface>().To<MyType>();
    }
 
-   protected override void OnStartup()
+   protected override void Configure()
    {
-      // This is called just after the root ViewModel has been launched
+      // This is called after Stylet has created the IoC container, so this.Container exists, but before the
+      // Root ViewModel is launched.
+      // Configure your services, etc, in here
    }
 
-   protected override void OnApplicationExit(object sender, EventArgs e)
+   protected override void OnLaunch()
+   {
+      // This is called just after the root ViewModel has been launched
+      // Something like a version check that displays a dialog might be launched from here
+   }
+
+   protected override void OnExit(ExitEventArgs e)
    {
       // Called on Application.Exit
    }
 
-   protected override void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+   protected override void OnUnhandledException(DispatcherUnhandledExceptionEventArgs e)
    {
       // Called on Application.DispatcherUnhandledException
    }

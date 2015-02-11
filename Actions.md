@@ -12,7 +12,7 @@ class ViewModel
 {
    public void DoSomething()
    {
-      MessageBox.Show("DoSomething called");
+      Debug.WriteLine("DoSomething called");
    }
 }
 ```
@@ -37,7 +37,7 @@ class ViewModel
 {
    public void DoSomething(string argument)
    {
-      MessageBox.Show(String.Format("Argument is {0}", argument));
+      Debug.WriteLine(String.Format("Argument is {0}", argument));
    }
 }
 ```
@@ -71,7 +71,7 @@ class ViewModel
    }
    public void DoSomething()
    {
-      MessageBox.Show("DoSomething called");
+      Debug.WriteLine("DoSomething called");
    }
 ```
 
@@ -140,7 +140,9 @@ View.ActionTarget is of course an attached property, which is configured to be i
  - Using a Popup
  - Using a Frame
 
-Stylet, honestly, doesn't handle these situations particularly well. Internally, it can't distinguish between the ActionTarget never being set, and the ActionTarget being unset for a split second before being set (which happens every time a View is instantiated). So the symtoms are: no exceptions, button enabled, button click does nothing.
+Stylet does the best it can in this situation, but there are limits. It can't initially tell the difference between 1) the Action being created before the ActionTarget has been set (which happens every time a page is created), and 2) the ActionTarget never being set.
+
+Therefore when the ActionTarget is unset (as opposed to null) it will enable the control but throw an exception when it's clicked.
 
 If you find yourself faced with this problem, you'll have to set the View.ActionTarget explicitly.
 

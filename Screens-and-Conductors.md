@@ -35,7 +35,7 @@ This has been quite abstract so far - let's go into the details.
 IScreen and Screen
 ------------------
 
-** NOTE: These interfaces are slightly out of date. These docs will be updated soon **
+**NOTE: These interfaces are slightly out of date. These docs will be updated soon**
 
 As we saw above, a ViewModel's lifecycle is managed by a Conductor calling methods on that ViewModel. Those methods are defined in a set of independent interfaces - if you implement the interface, and that ViewModel's managed be a Conductor, that method will get called. You can pick and choose which interfaces you want, if you want.
 

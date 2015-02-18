@@ -26,7 +26,7 @@ class ViewModel
 </UserControl>
 ```
 
-As you might have guessed, clicking the button called the DoSomething method on the ViewModel to be calld.
+As you might have guessed, clicking the button called the DoSomething method on the ViewModel to be called.
 
 It's that simple.
 

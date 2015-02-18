@@ -48,7 +48,11 @@ Now say that `TopBarView` has a field containing some data you want to update, f
 
 but that's just nasty. You've now got one-and-a-bit views bound to the `ShellViewModel`.
 
-The other concern is displaying windows and dialogs, and indeed setting the content for the `Frame` above. Here, the `ShellViewModel` (or indeed any ViewModel) needs to know about views: it needs to instantiate the correct view, and call `Show()` or `ShowDialog()` on it, or tell the `Frame` to navigate to it. Again, pretty nasty. 
+Another major concern is displaying windows and dialogs. In traditional MVVM, this is a bit of a pain. One option is to instantiate and display the View (using `Show()` or `ShowDialog()`) from inside the ViewModel (which makes it, or at least that bit of it, untestable). The better option is to instantiate the View you want to display in the codebehind of your View, and show it from there. This means you need to establish ways of telling to View to display this dialog, and a way of getting the results of the dialog back to the ViewModel. 
+
+Indeed, setting the content for the `Frame` above requires instantiating a View to put in it. This has the same dilemma - either the ViewModel instantiates it (making it untestable), or the View does (leading to communication pain).
+
+Either way, this approach has some nastiness.
 
 
 The ViewModel-First Approach
@@ -56,7 +60,7 @@ The ViewModel-First Approach
 
 The View-Model first approach accepts that a ViewModel shouldn't know anything about its View, but does not accept that the View should be responsible for constructing the ViewModel either. Instead, a third service is responsible for locating the correct View for a given ViewModel, and setting up its DataContext correctly.
 
-(Don't worry exactly how this is done for now - it's explained in [[The ViewManager]]).
+The default implementation uses naming conventions to locate the correct View for a given ViewModel, replacing 'ViewModel' with 'View' in its name. That's explain in more detail in [[The ViewManager]].
 
 This allows ViewModels to be created by other ViewModels. Which allows ViewModels to know about, and own, other ViewModels. Which allows you to compose your ViewModels properly.
 

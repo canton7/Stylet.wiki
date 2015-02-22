@@ -2,9 +2,9 @@ Want to get up and running as quickly as possible? This is the right place!
 
 Step 0 is of course to install Stylet. [See the README](https://github.com/canton7/Stylet#installation) for instructions on how to do this.
 
-First off, delete MainWindow.xaml and MainWindow.xaml.cs. You won't be needing them.
+First off, delete `MainWindow.xaml` and `MainWindow.xaml.cs`. You won't be needing them.
 
-Next, you'll need a root View and a ViewModel. The View has to be a Window, but there are no other restrictions.
+Next, you'll need a root View and a ViewModel. The View has to be a `Window`, but there are no other restrictions.
 
 ```xml
 <Window x:Class="Stylet.Samples.Hello.RootView"
@@ -15,7 +15,7 @@ Next, you'll need a root View and a ViewModel. The View has to be a Window, but 
 </Window>
 ```
 
-The ViewModel can be any old class (for now - you might want it to be a Screen or Conductor, discussed elsewhere).
+The ViewModel can be any old class (for now - you might want it to be a [Screen or Conductor](https://github.com/canton7/Stylet/wiki/Screens-and-Conductors)).
 
 ```csharp
 class RootViewModel
@@ -31,7 +31,7 @@ class Bootstrapper : Bootstrapper<RootViewModel>
 }
 ```
 
-Finally, this needs to be referenced as a resource in your App.xaml. You'll need to remove the `StartUri` attribute, and add `xmlns` entries for Stylet and your own application. Finally, you'll need to add Stylet's ApplicationLoader to the resources, and identify the bootstrapper you created above.
+Finally, this needs to be referenced as a resource in your `App.xaml`. You'll need to remove the `StartUri` attribute, and add `xmlns` entries for Stylet and your own application. Finally, you'll need to add Stylet's `ApplicationLoader` to the resources, and identify the bootstrapper you created above.
 
 It should look something like this:
 

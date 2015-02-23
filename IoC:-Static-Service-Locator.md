@@ -37,8 +37,8 @@ Then wire it into your bootstrapper like this:
 ```csharp
 protected virtual void Configure()
 {
-   IoC.GetInstance = this.container.Get;
-   IoC.GetAllInstances = this.container.GetAll;
-   IoC.BuildUp = this.container.BuildUp;
+   IoC.GetInstance = this.Container.Get;
+   IoC.GetAllInstances = this.Container.GetAll;
+   IoC.BuildUp = this.Container.BuildUp;
 }
 ```

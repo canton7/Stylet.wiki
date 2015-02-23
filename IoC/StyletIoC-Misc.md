@@ -41,7 +41,7 @@ builder.Bind<Child>().ToFactory(container =>
 {
    var child = new Child();
    var parent = new Parent(child);
-   container.BuildUp(parent); // If parent requires and property injection
+   container.BuildUp(parent); // If parent requires any property injection
    child.Parent = parent;
    return child; // The child will be automatically built up by StyletIoC
 });

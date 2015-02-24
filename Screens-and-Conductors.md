@@ -122,7 +122,7 @@ The `Items` collection can be manipulated directly, if you want. The `ActiveItem
 A ViewModel with a TabControl using this conductor could look like this (see below for the short version):
 
 ```xml
-<TabControl ItemsSource="{Binding Items}" SelectedItem="{Binding ActiveItem}" DisplayMemberPath="{Binding DisplayName}">
+<TabControl ItemsSource="{Binding Items}" SelectedItem="{Binding ActiveItem}" DisplayMemberPath="DisplayName">
    <TabControl.ContentTemplate>
       <DataTemplate>
          <ContentControl s:View.Model="{Binding}" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTabStop="False"/>

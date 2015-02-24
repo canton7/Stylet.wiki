@@ -24,7 +24,7 @@ class Child
 
 where you want StyletIoC to be able to create an instance of Parent, or Child, and have the other created appropriately.
 
-The trick is to use factories to create both, and not to use the container to resolve an instance of Child and creating a Parent, and vice versa. It's a bit messy, but the circular dependencies are messy anyway.
+The trick is to use factories to create both, and not to use the container to resolve an instance of Child and creating a Parent, and vice versa. It's a bit messy, but then circular dependencies are messy anyway.
 
 Child's Parent property must *not* have an `[Inject]` attribute on it, or the `BuildUp` step will cause a StackOverflow.
 

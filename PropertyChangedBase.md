@@ -91,4 +91,4 @@ class MyClass : PropertyChangedBase
 
 PropertyChangedBase also takes care to integrate with `Fody.PropertyChanged`. Notifications raised by `Fody.PropertyChanged` are raised using the `PropertyChangedDispatcher`.
 
-Therefore you do not need to do anything special in order to use `Fody.PropertyChanged` with an subclass of `Screen`, `ValidatingModelBase`, or `PropertyChangedBase`.
+Therefore you do not need to do anything special in order to use `Fody.PropertyChanged` with any subclass of `Screen`, `ValidatingModelBase`, or `PropertyChangedBase`.

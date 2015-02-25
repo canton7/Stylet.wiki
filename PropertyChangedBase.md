@@ -42,11 +42,11 @@ class MyClass : PropertyChangedBase
 Dispatching Events
 ------------------
 
-By default, PropertyChanged events are raised on the UI thread. If you do want to change this, however, you can! PropertyChangedBase has a property called PropertyChangedDispatcher, which has an `Action<Action>`, and defaults to Execute.DefaultPropertyChangedDispatcher (which you can assign), which has the value `Execute.OnUIThread`.
+By default, PropertyChanged events are raised on the current thread (and WPF takes care of dispatching them to the UI thread). If you do want to change this, however, you can! PropertyChangedBase has a property called PropertyChangedDispatcher, which has an `Action<Action>`, and defaults to Execute.DefaultPropertyChangedDispatcher (which you can assign) (which has the value `a => a()`).
 
 If you want to change this to execute on the UI thread, you can do the following.
 
-To change for all instances of PropertyChangedBase (and BindableCollection\<T\>):
+To change for all instances of PropertyChangedBase:
 
 ```csharp
 class Bootstrapper : Bootstrapper<MyRootViewModel>

@@ -70,7 +70,7 @@ First, you have to remember to pass your `IModelValidator` implementation to `Va
 ```csharp
 public class MyViewModel : ValidatingModelBase
 {
-   public MyViewModel(IModelValidatorvalidator validator) : base(validator)
+   public MyViewModel(IModelValidator validator) : base(validator)
    {
    }
 }
@@ -238,13 +238,13 @@ For now, let's off assume that all of our validations are synchronous. For the m
 
 First off, we'll implement `IModelValidator<T>` for reasons discussed in the previous section. It will also need to accept a `IValidator<T>`, as a constructor argument, like so:
 
-```
+```csharp
 public class FluentValidationAdapter : IModelValidator<T>
 {
    private readonly IValidator<T> validator;
    public FluentValidationAdapter(IValidator<T> validator)
    {
-      this.Validator = validator;
+      this.validator = validator;
    }
 }
 ```
@@ -253,7 +253,7 @@ Remember that `ValidatingModelBase` wants an `IModelValidator` which is speciali
 
 The solution is the `Initialize(object subject)` method. This is called by `ValidatingModelBase` when it's passed a new adapter, and it will pass itself as the argument. The adapter will then store this instance, and use it when it's running validations. Like this:
 
-```
+```csharp
 public class FluentValidationAdapter : IModelValidator<T>
 {
    private readonly IValidator<T> validator;
@@ -300,9 +300,9 @@ Implementing asynchronous validation (for libraries which support it is a bit tr
 
 First, remember that `ValidatingModelBase` has both a set of synchronous methods (`Validate`, `ValidateProperty`) and asynchronous methods (`ValidateAsync`, `ValidatePropertyAsync`). Under the hood, the synchronous versions call the asynchronous versions, but block the thread until the asynchronous operation has completed (using `Task.Wait()`).
 
-Now, if you're used tasks much, this should be setting off alarm bells. You see, when you `await DoSomethingAsync(); DoSomethingElse();`, you're saying "capture the current thread [*]. when the `DoSomethingAsync()` asynchronous operation completes, I want you post a message to that captured thread, telling it to run `DoSomethingElse()`. However, if that thread is waiting for the asynchronous operation to complete, it will never receive that message, the operation will never complete, and you have deadlock.
+Now, if you're used tasks much, this should be setting off alarm bells. You see, when you `await DoSomethingAsync(); DoSomethingElse();`, you're saying "*capture the current thread [***]. when the `DoSomethingAsync()` asynchronous operation completes, I want you post a message to that captured thread, telling it to run `DoSomethingElse()`*". However, if that thread is waiting for the asynchronous operation to complete, it will never receive that message, the operation will never complete, and you have deadlock.
 
-[*] not entirely true - it captures the current `SynchronizationContext`. On the UI thread, this amounts to the same, though.
+[\*] not entirely true - it captures the current `SynchronizationContext`. On the UI thread, this amounts to the same, though.
 
 Put another way, this means that the following code, run from the UI thread, will deadlock:
 

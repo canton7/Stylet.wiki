@@ -1,4 +1,4 @@
- - Namespaces, classes, methods, and public/protected properties should be in PamelCase.
+ - Namespaces, classes, methods, and public/protected properties should be in PascalCase.
  - Private fields should be in camelCase, *unless* they are the backing field for a property, in which case they should be in \_camelCaseWithLeadingUnderscore.
  - `this.` should be used for all local method, property, and field access. Qualifying static access in the same manner is not required.
  - Public/protected fields are not allowed, and private properties are discouraged unless there's a good reason for them.

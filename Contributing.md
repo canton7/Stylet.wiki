@@ -8,4 +8,4 @@ Stylet holds itself to high quality standards. Any new code must comply with the
 
 However, I do appreciate that these are quite a few hoops to jump through, and may be offputting! I'm more than happy to do / help out with any or all of these steps if you've got a pull request ready but don't have the time, patience, or skill comply with the quality measures. Submit your pull request and we'll have a chat!
 
-When submitting code, please create a new branch based off `develop`, and do you work on that branch. Clean up the branch if necessary using `rebase -i` before submitting it as a pull request.
+When submitting code, please create a new branch based off `develop`, and do your work on that branch. Clean up the branch if necessary using `rebase -i` before submitting it as a pull request.

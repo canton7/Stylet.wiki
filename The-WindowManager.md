@@ -32,7 +32,7 @@ class SomeViewModel
 
 Nice and easy! In addition, the introduction of the IWindowManager (rather than calling methods directly on the ViewModel) makes testing a lot easier.
 
-To close a window or dialog from its ViewModel, use `Screen.TryClose`, like this:
+To close a window or dialog from its ViewModel, use `Screen.RequestClose`, like this:
 
 ```csharp
 class ViewModelDispayedAsWindow
@@ -40,7 +40,7 @@ class ViewModelDispayedAsWindow
    // Called by pressing the 'close' button
    public void Close()
    {
-      this.TryClose();
+      this.RequestClose();
    }
 }
 
@@ -49,7 +49,7 @@ class ViewModelDisplayedAsDialog
    // Called by pressing the 'OK' button
    public void CloseWithSuccess()
    {
-      this.TryClose(true);
+      this.RequestClose(true);
    }
 }
 ```

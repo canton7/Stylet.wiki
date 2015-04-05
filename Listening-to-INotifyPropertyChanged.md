@@ -27,19 +27,19 @@ and you want to be notified every time the `StringProperty` property changes. Yo
 ```csharp
 var model = new Model();
 // ... 
-model.Bind(x => x.StringProperty, (propertyName, newValue) => Debug.WriteLine(String.Format("New value is {0}", newValue)));
+model.Bind(x => x.StringProperty, (sender, eventArgs) => Debug.WriteLine(String.Format("New value for property {0} on {1} is {2}", eventArgs.PropertyName, sender, eventArgs.NewValue)));
 ```
 
 The `x => x.StringProperty` bit is a way of specifying which property you want to observe in a type-safe way. The `x` can be named anything you like, and intellisense will prompt you with a list of properties when you get as far as `x => x.`.
 
-The `newValue => Debug.WriteLine(...)` bit is called every time that property changes.
+The `(propertyName, newValue) => Debug.WriteLine(String.Format("New value is {0}", newValue))` bit is called every time that property changes.
 
-The `Bind` method actually returns an implementation of `IPropertyChangedBinding`, which has a single `Unbind` method. To remove a binding, call that method. For example:
+The `Bind` method actually returns an implementation of `IEventBinding`, which has a single `Unbind` method. To remove a binding, call that method. For example:
 
 ```csharp
 var model = new Model();
 // ... 
-var binding = model.Bind(x => x.StringProperty, (propertyName, newValue) => Debug.WriteLine(String.Format("New value is {0}", newValue)));
+var binding = model.Bind(x => x.StringProperty, (sender, eventArgs) => Debug.WriteLine(String.Format("New value for property {0} on {1} is {2}", eventArgs.PropertyName, sender, eventArgs.NewValue)));
 // ...
 binding.Unbind();
 ```

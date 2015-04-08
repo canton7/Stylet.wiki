@@ -35,7 +35,7 @@ public static class IoC
 Then wire it into your bootstrapper like this:
 
 ```csharp
-protected virtual void Configure()
+protected override void Configure()
 {
    IoC.GetInstance = this.Container.Get;
    IoC.GetAllInstances = this.Container.GetAll;

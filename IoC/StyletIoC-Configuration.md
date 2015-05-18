@@ -127,7 +127,7 @@ If you *really* want these both to return the same instance, take advantage of f
 
 ```csharp
 builder.Bind<ConfigurationManager>().ToSelf().InSingletonScope();
-builder.Bind<IConfigurationManager>().ToFactor(container => container.Get<ConfigurationManager>());
+builder.Bind<IConfigurationManager>().ToFactory(container => container.Get<ConfigurationManager>());
 ```
 
 Binding Multiple Types To A Single Service

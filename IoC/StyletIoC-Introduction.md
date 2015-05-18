@@ -27,7 +27,7 @@ There are 3 ways to get StyletIoC to construct a type for us:
 
 1. By calling `IContainer.Get` directly
 2. Constructor Injection
-3. Parameter Injection
+3. Property Injection
 
 Calling `IContainer.Get` directly is the easiest to explain, and looks something like this:
 

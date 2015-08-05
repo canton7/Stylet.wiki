@@ -98,7 +98,7 @@ public void HasNoArguments() { }
 public void HasOneSingleArgument(EventArgs e) { }
 
 // Again, a subclass of EventArgs is OK
-public void HasOneSingleArgument(object sender, EventArgs e) { }
+public void HasTwoArguments(object sender, EventArgs e) { }
 ```
 
 The View.ActionTarget

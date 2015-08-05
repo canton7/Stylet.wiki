@@ -35,7 +35,7 @@ Nice and easy! In addition, the introduction of the IWindowManager (rather than 
 To close a window or dialog from its ViewModel, use `Screen.RequestClose`, like this:
 
 ```csharp
-class ViewModelDispayedAsWindow
+class ViewModelDisplayedAsWindow
 {
    // Called by pressing the 'close' button
    public void Close()

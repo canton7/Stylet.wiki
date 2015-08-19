@@ -137,7 +137,7 @@ class MyClass
 {
    public MyClass(Model model)
    {
-      MyClass.<>c__DisplayClass1 cDisplayClass1 = new MyClass.<>c__DisplayClass1();
+      MyClass.<>c__DisplayClass1 c__DisplayClass1 = new MyClass.<>c__DisplayClass1();
       c__DisplayClass1.test = "test";
       model.PropertyChanged += new PropertyChangedEventHandler(c__DisplayClass1.<.ctor>b__0);
    }

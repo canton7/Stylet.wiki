@@ -123,11 +123,10 @@ var configManager2 = ioc.Get<ConfigurationManager>();
 Assert.AreNotEqual(configManager1, configManager2);
 ```
 
-If you *really* want these both to return the same instance, take advantage of factory bindings:
+If you *really* want these both to return the same instance, you can use this technique:
 
 ```csharp
-builder.Bind<ConfigurationManager>().ToSelf().InSingletonScope();
-builder.Bind<IConfigurationManager>().ToFactory(container => container.Get<ConfigurationManager>());
+`builder.Bind<ConfigurationManager>().And<IConfigurationManager>().To<ConfigurationManager>().InSingletonScope();
 ```
 
 Binding Multiple Types To A Single Service

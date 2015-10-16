@@ -38,6 +38,27 @@ The ViewManager is also responsible for reacting to changes of a `ContentControl
 
 It will grab the new value of the attached property (which should have been bound to a ViewModel instance), and use `CreateViewForModel` and `BindViewToModel` to create a new configured View instance, before setting it as the `ContentControl`'s content.
 
+Configuring the ViewManager
+---------------------------
+
+The ViewManager is configurable. To configure it, grab an instance of it in your `Configure` method:
+
+```csharp
+protected override void Configure()
+{
+    var viewManager = this.Container.Get<ViewManager>();
+    // ...
+}
+```
+
+Once you've got it, there are several things you can configure on it:
+
+ - `ViewSuffix`: the suffix of your View class names. Defaults to "View".
+ - `ViewModelSuffix`: the suffix of your View class names. Defaults to "ViewModel".
+ - `ViewAssemblies`: which assemblies to scan for views. Defaults to the assembly containing your bootstrapper.
+ - `NamespaceTransformations`: this is a dictionary of `from -> to` substitutions, and allows your Views and ViewModels to live in different namespaces. If you Views live in "Foo.Frontend.Views" and your ViewModels live in "Foo.FrontendLogic.ViewModels", you could add an entry to this dictionary with the key "Foo.Frontend" and the value "Foo.FrontendLogic".
+
+
 Creating your own ViewManager
 -----------------------------
 

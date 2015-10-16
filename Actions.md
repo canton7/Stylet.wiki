@@ -143,17 +143,15 @@ Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Als
 Gotchas - ContextMenu and Popup
 -------------------------------
 
-View.ActionTarget is of course an attached property, which is configured to be inherited by the children of whatever element it is set on. Like any attached property, and indeed the DataContext, there are certain boundaries it is not inherited across. If you find yourself in one of these situations, you'll see that ActionContext isn't inherited:
+View.ActionTarget is of course an attached property, which is configured to be inherited by the children of whatever element it is set on. Like any attached property, and indeed the DataContext, there are certain boundaries it is not inherited across, such as:
 
  - Using a ContextMenu
  - Using a Popup
  - Using a Frame
 
-Stylet does the best it can in this situation, but there are limits. It can't initially tell the difference between 1) the Action being created before the ActionTarget has been set (which happens every time a page is created), and 2) the ActionTarget never being set.
+In these cases, Stylet will do the best it can to find a suitable ActionTarget (it may, for example, find the the ActionTarget associated with the root element in the current XAML file), but this may not be exactly what you expect (e.g. it may ignore a `s:View.ActionTarget="{Binding ...}"` line you have somewhere in the middle of your page), or it may (in rare circumstances) fail to find an ActionTarget at all. 
 
-Therefore when the ActionTarget is unset (as opposed to null) it will enable the control but throw an exception when it's clicked.
-
-If you find yourself faced with this problem, you'll have to set the View.ActionTarget explicitly.
+In this case, please set `s:View.ActionTarget` to a suitable value. You may struggle to get a reference to anything outside of a ContextMenu from inside of one: I suggest the [BindingProxy](http://www.thomaslevesque.com/2011/03/21/wpf-how-to-bind-to-data-when-the-datacontext-is-not-inherited/) technique.
 
 Additional Behaviour
 --------------------
@@ -162,10 +160,10 @@ There are two cases which will stop an action from working properly: if the `Vie
 
          | View.ActionTarget == null | No method on View.ActionTarget 
 ---------|---------------------------|-------------------------------
-Commands | Disable the control       | Throw an exception
-Events   | Enable the control        |  Throw an exception
+Commands | Disable the control       | Throw an exception when the control is clicked
+Events   | Enable the control        | Throw an exception when the event is raised
 
-The justification for this is that if the `View.ActionTarget` is null, you must have set it yourself, so you probably know what you're doing. However, if the specified method doesn't exist on the `View.ActionTarget`, that's probably a mistake, and you deserve to know as soon as possible.
+The justification for this is that if the `View.ActionTarget` is null, you must have set it yourself, so you probably know what you're doing. However, if the specified method doesn't exist on the `View.ActionTarget`, that's probably a mistake, and you deserve to know.
 
 Of course, this behaviour is configurable.
 

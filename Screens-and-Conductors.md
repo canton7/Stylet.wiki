@@ -15,7 +15,7 @@ This, in a nutshell, is a ViewModel's lifecycle: it's created, then Activated (d
 IDisposable
 -----------
 
-It's worth noting that if a ViewModel implements `IDisposable`, then it will be disposed after it's closed by its parent.
+It's worth noting that if a ViewModel implements `IDisposable`, then it will be disposed after it's closed by its parent (unless the parent's `DisposeChildren` property is false).
 
 
 Introducing Conductors
@@ -41,13 +41,11 @@ As we saw above, a ViewModel's lifecycle is managed by a Conductor calling metho
 
 There's an overarching interface called `IScreen` which composes them all, and a default implementation called `Screen`. This behaves really very well, and you'll probably never need to implement your own - but you can if you want.
 
- - `IActivate`: Used to activate the ViewModel. Has an `Activate` method, and an `Activated` event.
- - `IDeactivate`: Used to deactivate the ViewModel. Has a `Deactivate` method, and a `Deactivated` event.
- - `IClose`: Used to close the ViewModel. Has a `Close` method and a `Closed` event.
+ - `IScreenState`: Used to activate, deactivate, and close the ViewModel. Has `Activate`, `Deactivate`, and `Close` methods method, as well as events and properties to track changes in the screen's state.
  - `IGuardClose`: Used to ask the ViewModel whether it can close. Has a `CanCloseAsync` method.
  - `IViewAware`: Sometimes a ViewModel needs to know about its View (when it's attached, what it is, etc). This interface allows that through a `View` property and an `AttachView` method.
  - `IHaveDisplayName`: Has a `DisplayName` property. This name is used as the title for windows and dialogs displayed using [[The WindowManager]], and is also useful for things like TabControls.
- - `IChild`: It can be advantageous for a ViewModel to know what Conductor is managing it (to request that it be closed, for example). 
+ - `IChild`: It can be advantageous for a ViewModel to know what Conductor is managing it (to request that it be closed, for example). If the ViewModel implements `IChild`, it will be told this.
 
 Note that there's no guarantee of the order in which Activate, Deactivate, and Close are called in - a ViewModel can be activated twice in a row, then closed without being deactivated. It's up to the ViewModel to notice these things, and react accordingly. Stylet's `Screen` does this.
 

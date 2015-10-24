@@ -7,7 +7,7 @@ If you bind in to a property of a type other than bool, it will use the followin
 
 1. If the value is null, it's treated as false
 2. If the value is 0 (as an int, float, double, etc), it's treated as false
-3. If the value is an empty collection, dictionary, etc, it's tread as false
+3. If the value is an empty collection, dictionary, etc, it's treated as false
 4. Otherwise, it's treated as true
 
 This matches the truthsy/falsy rules seen in many languages. It's also handy if, say, you want to show a `ListView` if and only if the collection it's bound to isn't empty.

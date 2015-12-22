@@ -38,7 +38,7 @@ Next, you'll need a root View and a ViewModel. The View has to be a `Window`, bu
 The ViewModel can be any old class (for now - you might want it to be a [Screen or Conductor](https://github.com/canton7/Stylet/wiki/Screens-and-Conductors)).
 
 ```csharp
-class RootViewModel
+public class RootViewModel
 {
 }
 ```
@@ -46,7 +46,7 @@ class RootViewModel
 Next, you'll need a bootstrapper. For now, you don't need anything special - just something to identify your root ViewModel. Later, you'll be able to configure your IoC container here, as well as other application-level stuff.
 
 ```csharp
-class Bootstrapper : Bootstrapper<RootViewModel>
+public class Bootstrapper : Bootstrapper<RootViewModel>
 {
 }
 ```

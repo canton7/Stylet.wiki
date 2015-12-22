@@ -1,6 +1,26 @@
 Want to get up and running as quickly as possible? This is the right place!
 
-Step 0 is of course to install Stylet. [See the README](https://github.com/canton7/Stylet#installation) for instructions on how to do this.
+Automatic Option
+----------------
+
+If you're new to Stylet, this is the easiest way to get started.
+
+1. Open Visual Studio, and create a new `WPF Application` project.
+2. Open NuGet (right-click your project -> Manage NuGet Packages), and install the `Stylet.Start` package.
+3. Delete `MainWindow.xaml` (and `MainWindow.xaml.cs`).
+
+:warning: When prompted to replace your `App.xaml`, click "Yes".
+
+This will give you a working skeleton project.
+Happy coding!
+
+Manual Option
+-------------
+
+If you don't want to use the `Stylet.Start` package and would prefer to create your own skeleton project, follow the instructions in this section.
+
+1. Open Visual Studio, and create a new `WPF Application` project.
+2. Open NuGet (right-click your project -> Manage NuGet Packages), and install the `Stylet.Start` package.
 
 First off, delete `MainWindow.xaml` and `MainWindow.xaml.cs`. You won't be needing them.
 

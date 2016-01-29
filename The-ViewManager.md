@@ -71,8 +71,8 @@ A very simplistic example:
 
 public class CustomViewManager : ViewManager
 {
-   public CustomViewManager(List<Assembly> assemblies, Func<Type, object> viewFactory)
-      : base(assemblies, viewFactory)
+   public CustomViewManager(ViewManagerConfig config)
+      : base(config)
    { }
 
    public override UIElement CreateAndSetupViewForModel(object model)

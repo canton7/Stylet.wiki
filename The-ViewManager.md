@@ -5,7 +5,7 @@ This article will teach you how this process works, and how to modify it.
 Locating a View
 ---------------
 
-The default view-location strategy is pretty simple: replace the string "ViewModel" with the string "View" in the type of the ViewModel, then search all configured assemblies for a type with that name.
+The default view-location strategy is pretty simple: replace the string "ViewModel" with the string "View" in the type and namespace of the ViewModel, then search all configured assemblies for a type with that name.
 
 That's it.
 

@@ -56,7 +56,7 @@ Once you've got it, there are several things you can configure on it:
  - `ViewSuffix`: the suffix of your View class names. Defaults to "View".
  - `ViewModelSuffix`: the suffix of your View class names. Defaults to "ViewModel".
  - `ViewAssemblies`: which assemblies to scan for views. Defaults to the assembly containing your bootstrapper.
- - `NamespaceTransformations`: this is a dictionary of `from -> to` substitutions, and allows your Views and ViewModels to live in different namespaces. If your Views live in "Foo.Frontend.Views" and your ViewModels live in "Foo.FrontendLogic.ViewModels", you could add an entry to this dictionary with the key "Foo.Frontend" and the value "Foo.FrontendLogic".
+ - `NamespaceTransformations`: this is a dictionary of `from -> to` substitutions, and allows your Views and ViewModels to live in different namespaces. If your Views live in "Foo.Frontend.Views" and your ViewModels live in "Foo.FrontendLogic.ViewModels", you could add an entry to this dictionary with the key "Foo.Frontend" and the value "Foo.FrontendLogic". Note that you have to include all root namespaces: you couldn't have used a transformation from "Frontend" to "FrontendLogic" here.
 
 
 Creating your own ViewManager

@@ -17,7 +17,7 @@ Basic example usage:
 ```xml
 <!-- In any .Resources section - doesn't have to be Window.Resources -->
 <Window.Resources>
-   <s:BoolToVisibilityConverter x:key="boolToVisConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+   <s:BoolToVisibilityConverter x:Key="boolToVisConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
 </Window.Resources>
 
 <!-- Later in code -->

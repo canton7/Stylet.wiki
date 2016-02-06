@@ -29,3 +29,10 @@ If you want the (usual) case of a converter which uses `Visiblity.Visible` for t
 ```xml
 <TextBlock Visibility="{Binding SomeBoolProperty, Converter={x:Static s:BoolToVisibilityConverter.Instance}}"/>
 ```
+
+Likewise, if you want the (slightly less usual) case of `Visibility.Collapsed` for the true case and `Visibility.Visible` for the false case, there's a similar shortcut:
+
+
+```xml
+<TextBlock Visibility="{Binding SomeBoolProperty, Converter={x:Static s:BoolToVisibilityConverter.InverseInstance}}"/>
+```

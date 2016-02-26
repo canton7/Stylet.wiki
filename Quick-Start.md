@@ -14,7 +14,7 @@ If you're new to Stylet, this is the easiest way to get started.
 :warning: If you install `Stylet.Start` using the NuGet console, rather than the UI as described above, you will be prompted to replace `App.xaml` from the console. Type `Y`:
 
 ```
-File 'App.xaml' already exists in project 'LocalizationDemo'. Do you want to overwrite it?
+File 'App.xaml' already exists in project 'MyProject'. Do you want to overwrite it?
 [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [?] Help (default is "N"):
 ```
 

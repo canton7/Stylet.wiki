@@ -17,7 +17,7 @@ This process is controlled by ViewManager.LocateViewForModel, so if you want to 
 Creating a View
 ---------------
 
-Once the view type has been identified, it's instantiated using the factory that's passed to its constructor. The bootstrapper sets this up to call into your IoC container by default. `InitializeComponent` is then called, which means you can delete your codebehind if you want.
+Once the view type has been identified, it's instantiated by calling a factory method supplied to the ViewManager. The bootstrapper sets this up to call into your IoC container by default. `InitializeComponent` is then called, which means you can delete your codebehind if you want.
 
 This is handled by `ViewManager.CreateViewForModel`, if you fancy overriding it.
 

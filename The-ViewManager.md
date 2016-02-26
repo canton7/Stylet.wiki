@@ -9,7 +9,7 @@ The default view-location strategy is pretty simple: replace the string "ViewMod
 
 That's it.
 
-'Configured Assemblies' means all assemblies in the Assemblies property on your bootstrapper. If you want to search more assemblies, add them to this list in your bootstrapper's `Configure` method.
+'Configured Assemblies' means all assemblies in the ViewAssemblies property of the ViewManager. If you want to search more assemblies, add them to this list (see further down for an example).
 
 This process is controlled by ViewManager.LocateViewForModel, so if you want to modify it, go ahead and subclass `ViewManager` - see the section at the bottom of this article.
 

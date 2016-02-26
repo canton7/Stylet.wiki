@@ -108,6 +108,6 @@ Dialogs and Windows are handled in much the same way by [[The WindowManager]]. T
 Delete the Code-Behind!
 -----------------------
 
-With this approach in place, there's nothing you actually need to do in the codebehind. You can of course do so, but there's very little you can't solve with [[Actions]] (for handling events), Converters, and Attached Properties.
+With this approach in place, there's nothing you actually need to do in the codebehind. You can of course do so, but there's very little you can't solve with [[Actions]] (for handling events), Converters, Attached Properties, and (most importantly) Attached Behaviors.
 
 Stylet lets you delete the codebehind entirely (it will call `InitializeComponent` for you), and you are strongly encouraged to do so. Delete the codebehind!

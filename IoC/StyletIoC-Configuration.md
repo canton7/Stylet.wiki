@@ -105,7 +105,7 @@ Assert.AreEqual(configManager1, configManager2);
 Of course, this also works with factory bindings (where the factory will only be called once, ever):
 
 ```csharp
-builder.Bind<IConfigurationManager>().ToFactory(container => new ConfigurationManager());
+builder.Bind<IConfigurationManager>().ToFactory(container => new ConfigurationManager()).InSingletonScope();
 ```
 
 Note that singletons are scoped to the binding in which they're defined, see:

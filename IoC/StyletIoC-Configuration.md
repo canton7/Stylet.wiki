@@ -221,7 +221,7 @@ StyletIoC is capable of creating bindings automatically for you.
 To search the current assembly for all concrete types, and self-bind all of them, simple call
 
 ```csharp
-builder.AutoBind();
+builder.Autobind();
 ```
 
 There are overloads for passing in other assemblies to search, as well.

@@ -126,7 +126,7 @@ Assert.AreNotEqual(configManager1, configManager2);
 If you *really* want these both to return the same instance, you can use this technique:
 
 ```csharp
-`builder.Bind<ConfigurationManager>().And<IConfigurationManager>().To<ConfigurationManager>().InSingletonScope();
+builder.Bind<ConfigurationManager>().And<IConfigurationManager>().To<ConfigurationManager>().InSingletonScope();
 ```
 
 Binding Multiple Types To A Single Service

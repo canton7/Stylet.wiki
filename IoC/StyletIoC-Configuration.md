@@ -241,7 +241,7 @@ builder.Bind<IVehicle>().ToAllImplementations();
 
 var ioc = builder.BuildContainer();
 
-IEnumerable<IVehicle> vehicles = IoC.GetAll<IVehicle>(); // Returns { new HotHatchback(), new OldBanger() }
+IEnumerable<IVehicle> vehicles = ioc.GetAll<IVehicle>(); // Returns { new HotHatchback(), new OldBanger() }
 ```
 
 Again, there are also overloads allowing you to specify which assemblies to search.

@@ -57,19 +57,19 @@ builder.Bind(typeof(IVehicle)).To(typeof(HotHatchback));
 If, for some reason, you want to tell StyletIoC *exactly* how to construct your type, you can pass it a delegate to call. This is called a "factory binding". For example:
 
 ```csharp
-builder.Bind<IVehicle>().To(container => new HotHatchback());
+builder.Bind<IVehicle>().ToFactory(container => new HotHatchback());
 ```
 
 The `container` parameter there is an `IContainer`, and you can use it if your constructor needs dependencies injecting into it, for example:
 
 ```csharp
-builder.Bind<IVehicle>().To(container => new HotHatchback(container.Get<Engine>()));
+builder.Bind<IVehicle>().ToFactory(container => new HotHatchback(container.Get<Engine>()));
 ```
 
 Of course, self-bindings work here too:
 
 ```csharp
-builder.Bind<HotHatchback>().To(container => new HotHatchback());
+builder.Bind<HotHatchback>().ToFactory(container => new HotHatchback());
 ```
 
 Different Scopes

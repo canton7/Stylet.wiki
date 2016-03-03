@@ -42,9 +42,9 @@ You can edit the button text for any of the buttons on a per-application basis b
 
 ```csharp
 
-MessageBoxViewModel.ButtonLabels[MessageBoxButton.No] = "No, thanks";
+MessageBoxViewModel.ButtonLabels[MessageBoxResult.No] = "No, thanks";
 
-this.windowManager.ShowMessageBox("Do you want breakfast?", buttons: MessageBoxButton.YesNo, buttonText: new Dictionary<MessageBoxResult, string>()
+this.windowManager.ShowMessageBox("Do you want breakfast?", buttons: MessageBoxButton.YesNo, buttonLabels: new Dictionary<MessageBoxResult, string>()
 {
    { MessageBoxResult.Yes, "Yes please!" },
 });

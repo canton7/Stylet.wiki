@@ -7,18 +7,11 @@ If you're new to Stylet, this is the easiest way to get started.
 
 1. Open Visual Studio, and create a new `WPF Application` project.
 2. Open NuGet (right-click your project -> Manage NuGet Packages), and install the `Stylet.Start` package.
-3. Delete `MainWindow.xaml` (and `MainWindow.xaml.cs`).
-
-:warning: When prompted to replace your `App.xaml`, click "Yes".
-
-:warning: If you install `Stylet.Start` using the NuGet console, rather than the UI as described above, you will be prompted to replace `App.xaml` from the console. Type `Y`:
-
-```
-File 'App.xaml' already exists in project 'MyProject'. Do you want to overwrite it?
-[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [?] Help (default is "N"):
-```
 
 This will give you a working skeleton project.
+
+The Stylet.Start package will automatically uninstall itself when it's finished creating the skeleton.
+
 Happy coding!
 
 Manual Option

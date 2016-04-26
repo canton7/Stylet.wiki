@@ -18,7 +18,11 @@ class MyClass : PropertyChangedBase
    }
 ```
 
-If you want to raise a PropertyChanged notification for a property other than the current one, there are a couple of ways of achieving that, too. The preferred way is using an expression, as that provides compile-time safety, but you can use a string if you like. See below:
+If you want to raise a PropertyChanged notification for a property other than the current one, there are a few ways of achieving that, too (depending on whether you're using C#6, or below).
+The preferred C# 6 way is to use `nameof()`, as that is very cheap and provides compile-time safety.
+If you're using C# 5 or below, you can use an expression: this is slower, but also gives compile-time safety.
+If you *really* want, you can use a raw string as well.
+See below:
 
 ```csharp
 class MyClass : PropertyChangedBase
@@ -27,13 +31,13 @@ class MyClass : PropertyChangedBase
 
    public void RaiseNameChangedExpression()
    {
-      // Preferred, as it provides compile-time safety
-      this.NotifyOfPropertyChange(() => this.Name);
-   }
+      // Preferred if you're using C# 6, as it provides compile-time safety
+      this.NotifyOfPropertyChange(nameof(this.Name));
 
-   public void RaiseNameChangedString()
-   {
-      // Not preferred, but is sometimes necessary
+      // Preferred for C# 5 and below, as it provides compile-time safety
+      this.NotifyOfPropertyChange(() => this.Name);
+
+      // Not preferred, but is very occasionally necessary
       this.NotifyOfPropertyChange("Name");
    }
 }

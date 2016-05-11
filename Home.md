@@ -1,4 +1,4 @@
-Stylet is a minimal, but powerful, MVVM framework inspired by [Caliburn.Micro](https://caliburnmicro.codeplex.com). Its intention is to cut down on the complexity and magic even further, to allow people (coworkers) unfamiliar with any MVVM framework to get up to speed more quickly.
+Stylet is a minimal, but powerful, MVVM framework inspired by [Caliburn.Micro](http://caliburnmicro.com/). Its intention is to cut down on the complexity and magic even further, to allow people (coworkers) unfamiliar with any MVVM framework to get up to speed more quickly.
 
 It also provides features not available in Caliburn.Micro, including its own IoC container, easy ViewModel validation, and even an MVVM-compatible MessageBox.
 

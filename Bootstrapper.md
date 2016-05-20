@@ -10,7 +10,7 @@ class Bootstrapper : Bootstrapper<MyRootViewModel>
    protected override void OnStart()
    {
       // This is called just after the application is started, but before the IoC container is set up.
-      // Set up things like logging, this.Assemblies, etc
+      // Set up things like logging, etc
    }
 
    protected override void ConfigureIoC(IStyletIoCBuilder builder)

@@ -63,3 +63,9 @@ The `MessageBoxViewModel.IconMapping` dictionary specifies while icon is shown f
 ### Custom Sounds
 
 `MessageBoxViewModel.SoundMapping` is a dictionary of which sound should be played for each` MessageBoxImage`. As with `IconMapping`, an entry must exist for each value in the `MessageBoxImage` enum, but null is a valid value (in which case no sound is played).
+
+### Custom FlowDirection and TextAlignment
+
+There are parameters to `IWindowManager.ShowMessageBox()` allowing you to specify the `FlowDirection` and `TextAlignment`.
+If you do not specify these, then the defaults `MessageBoxViewModel.FlowDirection` and `MessageBoxViewModel.TextAlignment` are used.
+You can change these defaults as well, if you wish.

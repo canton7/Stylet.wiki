@@ -72,6 +72,21 @@ Of course, self-bindings work here too:
 builder.Bind<HotHatchback>().ToFactory(container => new HotHatchback());
 ```
 
+### Instance Bindings
+
+You can construct an instance of a type yourself and give it to the IoC container.
+This can be useful for things like configuration objects.
+For example:
+
+```csharp
+builder.Bind<IVehicle>().ToInstance(new HotHatchback());
+```
+
+Instance bindings are automatically singleton - the container doesn't know how to construct new instances of the type, and so has to always return the same instance.
+
+By default the IoC container will dispose `IDisposable` instance types when it is disposed, but you can configure this using `.ToInstance(foo).DisposeWithContainer(false);`.
+
+
 Different Scopes
 ----------------
 
@@ -86,6 +101,8 @@ var car2 = ioc.Get<IVehicle>();
 // The following statement will succeed.
 Assert.AreNotEqual(car1, car2);
 ```
+
+The IoC container won't dispose `IDisposable` transient types - it doesn't claim ownership over them, and doesn't know when they should be disposed.
 
 ### Singleton Scope
 
@@ -128,6 +145,8 @@ If you *really* want these both to return the same instance, you can use this te
 ```csharp
 builder.Bind<ConfigurationManager>().And<IConfigurationManager>().To<ConfigurationManager>().InSingletonScope();
 ```
+
+The IoC container will dispose `IDisposable` singletons when it is disposed.
 
 Binding Multiple Types To A Single Service
 ------------------------------------------

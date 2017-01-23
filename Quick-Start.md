@@ -3,7 +3,7 @@ Want to get up and running as quickly as possible? This is the right place!
 Automatic Option
 ----------------
 
-If you're new to Stylet, this is the easiest way to get started.
+If you're new to Stylet (and you're running VS2015 or later), this is the easiest way to get started.
 
 1. Open Visual Studio, and create a new `WPF Application` project.
 2. Open NuGet (right-click your project -> Manage NuGet Packages), and install the `Stylet.Start` package.
@@ -11,6 +11,8 @@ If you're new to Stylet, this is the easiest way to get started.
 This will give you a working skeleton project.
 
 The Stylet.Start package will automatically uninstall itself when it's finished creating the skeleton.
+
+**Note**: This will not work in VS2013 or earlier, due to NuGet weirdness. Follow the "Manual Option" section below.
 
 Happy coding!
 

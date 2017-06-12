@@ -10,7 +10,7 @@ If you're new to Stylet (and you're running VS2015 or later), this is the easies
 
 This will give you a working skeleton project.
 
-The Stylet.Start package will automatically uninstall itself when it's finished creating the skeleton.
+When it has finished installing, uninstall Stylet.Start. 
 
 **Note**: This will not work in VS2013 or earlier, due to NuGet weirdness. Follow the "Manual Option" section below.
 

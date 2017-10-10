@@ -158,10 +158,10 @@ Additional Behaviour
 
 There are two cases which will stop an action from working properly: if the `View.ActionTarget` is null, or if the specified method on the `View.ActionTarget` doesn't exist. The default behaviour in each of these cases is as follows:
 
-         | View.ActionTarget == null | No method on View.ActionTarget 
----------|---------------------------|-------------------------------
-Commands | Disable the control       | Throw an exception when the control is clicked
-Events   | Enable the control        | Throw an exception when the event is raised
+|         | View.ActionTarget == null | No method on View.ActionTarget 
+|---------|---------------------------|-------------------------------
+|Commands | Disable the control       | Throw an exception when the control is clicked
+|Events   | Enable the control        | Throw an exception when the event is raised
 
 The justification for this is that if the `View.ActionTarget` is null, you must have set it yourself, so you probably know what you're doing. However, if the specified method doesn't exist on the `View.ActionTarget`, that's probably a mistake, and you deserve to know.
 

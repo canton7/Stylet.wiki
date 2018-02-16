@@ -140,6 +140,12 @@ class ViewModel
 
 Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Also, because the View.ActionTarget is inherited, any children of the Button will also have their View.ActionTarget set to the InnewViewModel.
 
+Actions and Styles
+------------------
+
+Actions will not work from style setters. The classes required to do this in WPF are all internal, which means there is no way to fix the issue. You will need to use old-fashioned Commands in this (rare) case, unfortunately.
+
+
 Gotchas - ContextMenu and Popup
 -------------------------------
 

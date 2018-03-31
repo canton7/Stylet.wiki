@@ -1,3 +1,4 @@
+
 Want to get up and running as quickly as possible? This is the right place!
 
 Automatic Option
@@ -24,7 +25,7 @@ If you don't want to use the `Stylet.Start` package and would prefer to create y
 1. Open Visual Studio, and create a new `WPF Application` project.
 2. Open NuGet (right-click your project -> Manage NuGet Packages), and install the `Stylet.Start` package.
 
-First off, delete `MainWindow.xaml` and `MainWindow.xaml.cs`. You won't be needing them.
+First off, delete `MainWindow.xaml` and `MainWindow.xaml.cs/vb`. You won't be needing them.
 
 Next, you'll need a root View and a ViewModel. The View has to be a `Window`, but there are no other restrictions.
 
@@ -39,19 +40,31 @@ Next, you'll need a root View and a ViewModel. The View has to be a `Window`, bu
 
 The ViewModel can be any old class (for now - you might want it to be a [Screen or Conductor](https://github.com/canton7/Stylet/wiki/Screens-and-Conductors)).
 
-```csharp
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td><pre lang="csharp">
 public class RootViewModel
 {
-}
-```
+}</pre>
+</td><td><pre lang="vb.net">
+Public Class RootViewModel
+&nbsp;
+End Class</pre></td></tr></table>
+
 
 Next, you'll need a bootstrapper. For now, you don't need anything special - just something to identify your root ViewModel. Later, you'll be able to configure your IoC container here, as well as other application-level stuff.
 
-```csharp
-public class Bootstrapper : Bootstrapper<RootViewModel>
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td><pre lang="csharp">
+public class Bootstrapper : Bootstrapper&lt;RootViewModel&gt;
 {
-}
-```
+}</pre></td><td><pre lang="vb.net">
+Public Class Bootstrapper
+    Inherits Bootstrapper(Of RootViewModel)
+&nbsp;
+End Class</pre></td></tr></table>
+
 
 Finally, this needs to be referenced as a resource in your `App.xaml`. You'll need to remove the `StartUri` attribute, and add `xmlns` entries for Stylet and your own application. Finally, you'll need to add Stylet's `ApplicationLoader` to the resources, and identify the bootstrapper you created above.
 

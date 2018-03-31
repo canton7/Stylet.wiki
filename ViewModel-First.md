@@ -1,3 +1,4 @@
+
 The ViewModel-first approach is one that's crucial to Stylet's architecture, but unintuitive if you learnt MVVM in the tranditional View-first manner.
 
 Hopefully this article will make everything clear.
@@ -7,17 +8,27 @@ The View-First Approach
 
 Let's start by defining the View-first approach, and what exactly I mean by that. MVVM states that the ViewModel should know nothing about the View, but that View should be aware of the ViewModel. The obvious way to attach a View and ViewModel, then, is have the View construct its ViewModel in its codebehind - something like this:
 
-```csharp
+
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td><pre lang="csharp">
 public partial class MyView : Window
 {
    public MyView()
    {
       InitializeComponent();
-
+&nbsp;
       this.DataContext = new MyViewModel();
    }
-}
-```
+}</pre>
+</td><td><pre lang="vb.net">Partial Public Class MyView : Inherits Window
+&nbsp;
+  Public Sub New()
+    InitializeComponent()
+&nbsp;
+    Me.DataContext = new MyViewModel()
+&nbsp;
+End Class</pre></td></tr></table>
+
 
 This is fine. Views can create and own other views, meaning that you can compose your views into a hierarchy. All well and good.
 
@@ -66,13 +77,21 @@ This allows ViewModels to be created by other ViewModels. Which allows ViewModel
 
 There's another part of this trick, which is best explained by example:
 
-```csharp
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td><pre lang="csharp">
 public class ShellViewModel
 {
    public TopBarViewModel TopBar { get; private set; }
    // Stuff to instantiate and assign TopBarViewModel
-}
-```
+}</pre>
+</td><td><pre lang="vb.net">
+Public Class ShellViewModel
+&nbsp;
+  Public Property TopBar as TopBarViewModel
+  &#39; Stuff to instantiate and assign TopBarViewModel
+End Class</pre></td></tr></table>
+
 
 ```xml
 <Window x:Class="MyNamespace.ShellView"
@@ -111,3 +130,12 @@ Delete the Code-Behind!
 With this approach in place, there's nothing you actually need to do in the codebehind. You can of course do so, but there's very little you can't solve with [[Actions]] (for handling events), Converters, Attached Properties, and (most importantly) Attached Behaviors.
 
 Stylet lets you delete the codebehind entirely (it will call `InitializeComponent` for you), and you are strongly encouraged to do so. Delete the codebehind!
+
+*__Note__: If you're using VB.NET, sometimes your XAML namespaces will stop working if you delete the codebehind. If this is the case, simply recreate the codebehind with the matching filename, give it the correct namespace and class and then leave the remainder blank. For example, `MyView.xaml.vb` :*
+```vb.net
+Namespace Views
+    Public Class MyView
+
+    End Class
+End Namespace
+```

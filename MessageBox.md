@@ -1,3 +1,4 @@
+
 As we all know, WPF comes with its own MessageBox implementation - `System.Windows.MessageBox`. And that's fine, except that you can't call it from your ViewModel (well, you *can*, but it makes your ViewModel untestable). The usual workaround suggested online is "write your own".
 
 Well, Stylet comes with its own MessageBox clone, which looks and behaves almost identically to the WPF one (including appearance, buttons, icons, auto-sizing, sounds, alignment, etc).
@@ -7,22 +8,37 @@ Usage
 
 To use, simply call the `ShowMessageBox` method on `IWindowManager`, like this:
 
-```csharp
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td valign="top"><pre lang="csharp">
 public MyViewModel
 {
    private readonly IWindowManager windowManager;
-
+&nbsp;
    public MyViewModel(IWindowManager windowManager)
    {
       this.windowManager = windowManager;
    }
-
+&nbsp;
    public void ShowMessagebox()
    {
-      var result = this.windowManager.ShowMessageBox("Hello");
+      var result = this.windowManager.ShowMessageBox(&quot;Hello&quot;);
    }
-}
-```
+}</pre>
+</td><td valign="top"><pre lang="vb.net">
+Public Class MyViewModel
+&nbsp;
+    Private ReadOnly windowManager As IWindowManager
+&nbsp;
+    Public Sub New(ByVal windowManager As IWindowManager)
+        Me.windowManager = windowManager
+    End Sub
+&nbsp;
+    Public Sub ShowMessagebox()
+        Dim result = Me.windowManager.ShowMessageBox(&quot;Hello&quot;)
+    End Sub
+End Class</pre></td></tr></table>
+
 
 The MessageBox accepts all of the same options as as the WPF MessageBox, plus a few more.
 
@@ -39,18 +55,28 @@ If you just want to tweak the behaviour of the existing `MessageBoxViewModel`, y
 ### Custom Button Text
 
 You can edit the button text for any of the buttons on a per-application basis by modifying `MessageBoxViewModel.ButtonLabels`, which is a dictionary holding the text to display for each button. If you just want to edit the text for a particular MessageBox, `ShowMessageBox` will accept a dictionary allowing you to do just that:
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td valign="top"><pre lang="csharp">
+MessageBoxViewModel.ButtonLabels[MessageBoxResult.No] = &quot;No, thanks&quot;;
+&nbsp;
+this.windowManager.ShowMessageBox(&quot;Do you want breakfast?&quot;, 
+                                   buttons: MessageBoxButton.YesNo, 
+                                   buttonLabels: new Dictionary&lt;MessageBoxResult, string&gt;()
+        {
+            { MessageBoxResult.Yes, &quot;Yes please!&quot; },
+        });
+&nbsp;
+// Will display a MessageBox with the buttons &quot;Yes please!&quot; and &quot;No, thanks&quot;</pre>
+</td><td valign="top"><pre lang="vb.net">
+    MessageBoxViewModel.ButtonLabels(MessageBoxResult.No) = &quot;No, thanks&quot;
+    Me.windowManager.ShowMessageBox(&quot;Do you want breakfast?&quot;,
+                                    buttons:=MessageBoxButton.YesNo,
+                                    buttonLabels:=New Dictionary(Of MessageBoxResult, String)() _
+                                    From {{MessageBoxResult.Yes, &quot;Yes please!&quot;}})
+&nbsp;
+&#39; Will display a MessageBox with the buttons &quot;Yes Please!&quot; and &quot;No, thanks&quot;</pre></td></tr></table>
 
-```csharp
-
-MessageBoxViewModel.ButtonLabels[MessageBoxResult.No] = "No, thanks";
-
-this.windowManager.ShowMessageBox("Do you want breakfast?", buttons: MessageBoxButton.YesNo, buttonLabels: new Dictionary<MessageBoxResult, string>()
-{
-   { MessageBoxResult.Yes, "Yes please!" },
-});
-
-// Will display a MessageBox with the buttons "Yes please!" and "No, thanks"
-```
 
 ### Custom Button Sets
 

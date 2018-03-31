@@ -1,3 +1,4 @@
+
 You have a button, and you want to click it and execute a method on your ViewModel? Actions cover this use-case.
 
 Actions and Methods
@@ -7,15 +8,26 @@ In 'traditional' WPF, you'd create a property on your ViewModel which implements
 
 Stylet solves this by introducing Actions. Look at this:
 
-```csharp
-class ViewModel
+
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td valign="top"><pre lang="csharp">
+Class ViewModel
 {
    public void DoSomething()
    {
-      Debug.WriteLine("DoSomething called");
+      Debug.WriteLine(&quot;DoSomething called&quot;);
    }
-}
-```
+}</pre>
+</td><td valign="top"><pre lang="vb.net">
+Class ViewModel
+&nbsp;
+  Public Sub DoSomething()
+&nbsp;
+  Console.WriteLine(&quot;DoSomething called&quot;)
+&nbsp;
+  End Sub
+End Class</pre></td></tr></table>
 
 ```xml
 <UserControl x:Class="MyNamespace.View"
@@ -32,15 +44,26 @@ It's that simple.
 
 If your method accepts a single argument, the value of the button's CommandParameter property will be passed. For example:
 
-```csharp
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td valign="top"><pre lang="csharp">
 class ViewModel
 {
    public void DoSomething(string argument)
    {
-      Debug.WriteLine(String.Format("Argument is {0}", argument));
+      Debug.WriteLine(String.Format(&quot;Argument is {0}&quot;, argument));
    }
-}
-```
+}</pre>
+</td><td valign="top"><pre lang="vb.net">
+Class ViewModel
+&nbsp;
+  Public Sub DoSomething(argument As String)
+&nbsp;
+  Debug.WriteLine(String.Format(&quot;Argument is {0}&quot;, argument)
+&nbsp;
+  End Sub
+End Class</pre></td></tr></table>
+
 
 ```xml
 <UserControl x:Class="MyNamespace.View"
@@ -62,7 +85,9 @@ Stylet will check whether a guard property exists, and if so, will disable the b
 
 For example:
 
-```csharp
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td valign="top"><pre lang="csharp">
 class ViewModel
 {
    public bool CanDoSomething
@@ -71,9 +96,22 @@ class ViewModel
    }
    public void DoSomething()
    {
-      Debug.WriteLine("DoSomething called");
-   }
-```
+      Debug.WriteLine(&quot;DoSomething called&quot;);
+   }</pre>
+</td><td valign="top"><pre lang="vb.net">
+Class ViewModel
+&nbsp;
+  Public ReadOnly Property CanDoSomething As Boolean
+        Get
+            Return Me.someOtherConditionIsSatisfied()
+        End Get
+    End Property
+&nbsp;
+    Public Sub DoSomething()
+        Debug.WriteLine(&quot;DoSomething called&quot;)
+    End Sub
+End Class</pre></td></tr></table>
+
 
 Events
 ------
@@ -91,15 +129,28 @@ But what about if you want to call a ViewModel method when an event occurs? Acti
 
 The method which is called must have zero, one, or two parameters. The possible signatures are:
 
-```csharp
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td valign="top"><pre lang="csharp">
 public void HasNoArguments() { }
-
+&nbsp;
 // This can accept EventArgs, or a subclass of EventArgs
 public void HasOneSingleArgument(EventArgs e) { }
-
+&nbsp;
 // Again, a subclass of EventArgs is OK
-public void HasTwoArguments(object sender, EventArgs e) { }
-```
+public void HasTwoArguments(object sender, EventArgs e) { }</pre>
+</td><td valign="top"><pre lang="vb.net">
+Public Sub HasNoArguments()
+End Sub
+&nbsp;
+&#39; This can accept EventArgs, or a subclass of EventArgs
+Public Sub HasOneSingleArgument(ByVal e As EventArgs)
+End Sub
+&nbsp;
+&#39;Again, a subclass of EventArgs is OK
+Public Sub HasTwoArguments(ByVal sender As Object, ByVal e As EventArgs)
+End Sub</pre></td></tr></table>
+
 
 The View.ActionTarget
 ---------------------
@@ -114,7 +165,9 @@ This is a very important point, and one that's worth stressing. The DataContext 
 
 You can of course alter the View.ActionTarget for individual elements, for example:
 
-```csharp
+&nbsp;
+<table><tr><td>C#</td><td>VB.NET</td>
+<tr><td valign="top"><pre lang="csharp">
 class InnerViewModel
 {
    public void DoSomething() { }
@@ -126,8 +179,25 @@ class ViewModel
    {
       this.InnerViewModel = new InnerViewModel();
    }
-}
-```
+}</pre>
+</td><td valign="top"><pre lang="vb.net">
+Class InnerViewModel
+&nbsp;
+    Public Sub DoSomething()
+    End Sub
+&nbsp;
+End Class
+&nbsp;
+Class ViewModel
+&nbsp;
+    Public Property InnerVM As InnerViewModel
+&nbsp;
+    Public Sub New()
+        Me.InnerVM = New InnerViewModel()
+    End Sub
+&nbsp;
+End Class</pre></td></tr></table>
+
 
 ```xml
 <UserControl x:Class="MyNamespace.View"

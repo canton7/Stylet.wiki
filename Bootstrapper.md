@@ -85,6 +85,8 @@ Using a Custom IoC Container
 
 Using another IoC container with Stylet is easy. I've included bootstrappers for a number of popular IoC containers in the [Bootstrappers project](https://github.com/canton7/Stylet/tree/master/Bootstrappers). These are all unit-tested but not battle-tested: feel free to customize them.
 
-Note that the Stylet nuget package / dll don't include these, as it would add unnecessary dependencies. Similarly, I don't publish IoC container-specific packages, as that's a waste of effort. Just copy the bootstrapper you want from the above link into your project.
+Note that the Stylet nuget package / dll don't include these, as it would add unnecessary dependencies. Similarly, I don't publish IoC container-specific packages, as that's a waste of effort.
+
+Copy the bootstrapper you want from the above link into your project somewhere. Then subclass it, as you would normally subclass `Bootstrapper<TRootViewModel>`, documented above. Then add your subclass to your App.xaml.cs, as documented in [Quick Start].
 
 If you want to write your own bootstrapper for another IoC container, that's easy too. Take a look at the bootstrappers above to see what you need to do.

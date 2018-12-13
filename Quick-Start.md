@@ -23,7 +23,7 @@ Manual Option
 If you don't want to use the `Stylet.Start` package and would prefer to create your own skeleton project, follow the instructions in this section.
 
 1. Open Visual Studio, and create a new `WPF Application` project.
-2. Open NuGet (right-click your project -> Manage NuGet Packages), and install the `Stylet.Start` package.
+2. Open NuGet (right-click your project -> Manage NuGet Packages), and install the `Stylet` package.
 
 First off, delete `MainWindow.xaml` and `MainWindow.xaml.cs/vb`. You won't be needing them.
 

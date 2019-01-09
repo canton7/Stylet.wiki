@@ -3,6 +3,8 @@ Want to get up and running as quickly as possible? This is the right place!
 
 _NOTE: If you're looking for example applications, download the source code and look in the Samples folder._
 
+The following instructions will set up a minimal skeleton project.
+
 Automatic Option
 ----------------
 

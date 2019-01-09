@@ -1,6 +1,8 @@
 
 Want to get up and running as quickly as possible? This is the right place!
 
+_NOTE: If you're looking for example applications, download the source code and look in the Samples folder._
+
 Automatic Option
 ----------------
 

@@ -112,3 +112,23 @@ public class Bootstrapper : AutofacBootstrapper<ShellViewModel>
 ```
 
 If you want to write your own bootstrapper for another IoC container, that's easy too. Take a look at the bootstrappers above to see what you need to do.
+
+Adding Resource Dictionaries to App.xaml
+
+s:ApplicationLoader is itself a ResourceDictionary. If you need to add your own resource dictionary to App.xaml, you will have to nest s:ApplicationLoader inside your ResourceDictionary as a MergedDictionary, like this:
+
+```xml
+<Application.Resources>
+    <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <s:ApplicationLoader>
+                <s:ApplicationLoader.Bootstrapper>
+                    <local:Bootstrapper/>
+                </s:ApplicationLoader.Bootstrapper>
+            </s:ApplicationLoader>
+
+            <ResourceDictionary Source="YourDictionary.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+</Application.Resources>
+```

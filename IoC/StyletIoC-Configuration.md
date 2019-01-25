@@ -237,15 +237,15 @@ StyletIoC is capable of creating bindings automatically for you.
 
 ### Autobinding All Concrete Types
 
-To search the current assembly for all concrete types, and self-bind all of them, simple call
+Autobinding means that if you request a concrete type which hasn't been registered with Stylet, Stylet will attempt to construct it as a transient instance for you. It will only do for types in assemblies which you specify: those in `StyletIoCBuilder.Assemblies`, and in any assemblies you pass to the `Autobind` method.
+
+It is a bad idea to pass assemblies such as mscorlib to Autobind, otherwise Stylet will attempt to instantiate types such as System.String.
 
 ```csharp
 builder.Autobind();
 ```
 
-There are overloads for passing in other assemblies to search, as well.
-
-This is useful in an MVVM application, as it allows StyletIoC to resolve any of your ViewModels.
+This is useful in an MVVM application, as it allows StyletIoC to resolve any of your ViewModels. The Stylet bootstrapper calls Autobind().
 
 ### Binding a service to all implementations
 
@@ -263,7 +263,7 @@ var ioc = builder.BuildContainer();
 IEnumerable<IVehicle> vehicles = ioc.GetAll<IVehicle>(); // Returns { new HotHatchback(), new OldBanger() }
 ```
 
-Again, there are also overloads allowing you to specify which assemblies to search.
+There are also overloads allowing you to specify which assemblies to search.
 
 This can be useful on its own (think finding all plugins), but is particularly useful when combined with unbound generics. For example:
 

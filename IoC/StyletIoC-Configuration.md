@@ -245,7 +245,7 @@ It is a bad idea to pass assemblies such as mscorlib to Autobind, otherwise Styl
 builder.Autobind();
 ```
 
-This is useful in an MVVM application, as it allows StyletIoC to resolve any of your ViewModels. The Stylet bootstrapper calls Autobind().
+This is useful in an MVVM application, as it allows StyletIoC to resolve any of your ViewModels. The Stylet bootstrapper calls Autobind(), which means Autobinding is enabled by default.
 
 ### Binding a service to all implementations
 

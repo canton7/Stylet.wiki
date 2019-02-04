@@ -247,6 +247,8 @@ builder.Autobind();
 
 This is useful in an MVVM application, as it allows StyletIoC to resolve any of your ViewModels. The Stylet bootstrapper calls Autobind(), which means Autobinding is enabled by default.
 
+If you bind a class in Singleton scope, your specified Singleton behavior will override the Autobind transient behavior. This means you can assume all classes in Autobinded assemblies will be registered as transients, unless you explicitly register them as Singletons.
+
 ### Binding a service to all implementations
 
 You can also bind a service to all types which implement it, for example:

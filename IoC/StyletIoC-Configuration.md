@@ -239,6 +239,8 @@ StyletIoC is capable of creating bindings automatically for you.
 
 Autobinding means that if you request a concrete type which hasn't been registered with Stylet, Stylet will attempt to construct it as a transient instance for you. It will only do for types in assemblies which you specify: those in `StyletIoCBuilder.Assemblies`, and in any assemblies you pass to the `Autobind` method.
 
+Note that explicit bindings always take precedence over autobindings.
+
 It is a bad idea to pass assemblies such as mscorlib to Autobind, otherwise Stylet will attempt to instantiate types such as System.String.
 
 ```csharp
@@ -246,8 +248,6 @@ builder.Autobind();
 ```
 
 This is useful in an MVVM application, as it allows StyletIoC to resolve any of your ViewModels. The Stylet bootstrapper calls Autobind(), which means Autobinding is enabled by default.
-
-If you bind a class in Singleton scope, your specified Singleton behavior will override the Autobind transient behavior. This means you can assume all classes in Autobinded assemblies will be registered as transients, unless you explicitly register them as Singletons.
 
 ### Binding a service to all implementations
 

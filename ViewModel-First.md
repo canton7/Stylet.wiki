@@ -1,5 +1,5 @@
 
-The ViewModel-first approach is one that's crucial to Stylet's architecture, but unintuitive if you learnt MVVM in the tranditional View-first manner.
+The ViewModel-first approach is one that's crucial to Stylet's architecture, but unintuitive if you learnt MVVM in the traditional View-first manner.
 
 Hopefully this article will make everything clear.
 

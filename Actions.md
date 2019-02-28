@@ -12,7 +12,7 @@ Stylet solves this by introducing Actions. Look at this:
 &nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
-Class ViewModel
+class ViewModel
 {
    public void DoSomething()
    {

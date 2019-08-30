@@ -13,7 +13,7 @@
 13. [[Validation using ValidatingModelBase|ValidatingModelBase]]
 14. StyletIoC
     1. [[Introduction|StyletIoC-Introduction]]
-    2. [[Configuration|StyletIoC-Configuration]]
+    2. [[Configuration|StyletIoC-Configurat ion]]
     3. [[Injection|StyletIoC-Injection]]
     4. [[Keys|StyletIoC-Keys]]
     5. [[Factories|StyletIoC-Factories]]

@@ -8,6 +8,8 @@ The following instructions will set up a minimal skeleton project.
 Automatic Option
 ----------------
 
+### .NET Framework
+
 **Note**: This will **not** work if your project uses **PackageReference** for NuGet packages or if you are using VS2013 or earlier. Follow the "Manual Option" section below instead.
 
 If you're new to Stylet (and you're running VS2015 or later), this is the easiest way to get started.
@@ -20,6 +22,24 @@ This will give you a working skeleton project.
 When it has finished installing, uninstall Stylet.Start. 
 
 Happy coding!
+
+### .NET Core
+
+For .NET Core projects, the quickest way to get started is by using `dotnet new` with Stylet's template.
+
+Open a command window where you want to create your new project, and install the Stylet templates using:
+
+```
+dotnet new -i Stylet.Templates
+```
+
+Then create a new project with:
+
+```
+dotnet new stylet -o MyStyletProject
+```
+
+(changing `MyStyletProject` as appropriate).
 
 Manual Option
 -------------

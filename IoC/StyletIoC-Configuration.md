@@ -3,7 +3,7 @@ Here you'll learn how to create a new StyletIoC container, and register your ser
 Getting Started - The Builder
 -----------------------------
 
-Creating a new container is a two-step process. First you must create a new `StyletIoCBuilder`, and register all of your services on it. When you're done, you call `StyletIoCBuilder.BuildContainer()`, which will create a new `IContainer`. This ensures that a container is completely immutable, which simplifies quite a few things.
+To create a container, you must create a new `StyletIoCBuilder`, and register all of your services on it. `StyletIoCBuilder.BuildContainer()` will already be called so you do not need to call it to build your container.
 
 For example:
 
@@ -14,8 +14,7 @@ var builder = new StyletIoCBuilder();
 // Configure the builder
 builder.Bind<IVehicle>().To<HotHatchback>();
 
-// When you're done, create a new `IContainer` from the builder
-IContainer ioc = builder.BuildContainer();
+// The container is then built for you
 
 // Now you can use this to resolve instances of services
 var vehicle = ioc.Get<IVehicle>();

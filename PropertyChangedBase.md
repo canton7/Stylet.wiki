@@ -18,6 +18,13 @@ class MyClass : PropertyChangedBase
    }
 ```
 
+To connect to the object you have to put in the view:
+```csharp
+<TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+```
+
+
+
 If you want to raise a PropertyChanged notification for a property other than the current one, there are a few ways of achieving that, too (depending on whether you're using C#6, or below).
 The preferred C# 6 way is to use `nameof()`, as that is very cheap and provides compile-time safety.
 If you're using C# 5 or below, you can use an expression: this is slower, but also gives compile-time safety.

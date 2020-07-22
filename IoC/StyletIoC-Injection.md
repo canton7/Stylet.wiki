@@ -22,7 +22,7 @@ The main problem with property injection is that you properties should really be
 
 Because the properties are injected after the type is constructed, everything which happens in the constructor must not rely on these properties being populated. This is another reason to prefer constructor injection. If you *do* need to know when the properties are injected, implement the interface `IInjectionAware`. The interface method `ParametersInjected` will be called when all properties have been injected.
 
-Because property injection requires properties to be decorared with `[Inject]`, your type can't be IoC-container-agnostic, as they can with constructor injection. This will bite you if you want to change IoC container.
+Because property injection requires properties to be decorated with `[Inject]`, your type can't be IoC-container-agnostic, as they can with constructor injection. This will bite you if you want to change IoC container.
 
 As with constructor injection, a property of type `IEnumerable<T>` for some `T` will have a collection of that type injected.
 

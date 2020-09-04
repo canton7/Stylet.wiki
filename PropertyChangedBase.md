@@ -34,21 +34,72 @@ See below:
 ```csharp
 class MyClass : PropertyChangedBase
 {
-   public string Name { get; private set; }
-
-   public void RaiseNameChangedExpression()
+   private string _firstName;
+   public string FirstName
    {
-      // Preferred if you're using C# 6, as it provides compile-time safety
-      this.NotifyOfPropertyChange(nameof(this.Name));
+      get { return _firstName; }
+      private set
+      {
+         SetAndNotify(ref _firstName, value);
 
-      // Preferred for C# 5 and below, as it provides compile-time safety
-      this.NotifyOfPropertyChange(() => this.Name);
+         // Preferred if you're using C# 6, as it provides compile-time safety
+         this.NotifyOfPropertyChange(nameof(this.FullName));         
+      }
+   }
 
-      // Not preferred, but is very occasionally necessary
-      this.NotifyOfPropertyChange("Name");
+   private string _lastName;
+   public string LastName
+   {
+      get { return _lastName; }
+      private set
+      {
+         SetAndNotify(ref _lastName, value);
+
+         // Preferred for C# 5 and below, as it provides compile-time safety
+         this.NotifyOfPropertyChange(() => this.FullName);
+      }
+   }
+
+   public string FullName
+   {
+      get { return FirstName + " " + LastName; }
    }
 }
 ```
+
+You can also wire things together in the constructor, like this:
+
+```csharp
+class MyClass : PropertyChangedBase
+{
+   private string _firstName, _lastName;
+
+   public MyClass()
+   {
+      Bind(s => s.FirstName, (o, e) => NotifyOfPropertyChange(nameof(FullName)));
+      Bind(s => s.LastName, (o, e) => NotifyOfPropertyChange(nameof(FullName)));
+   }
+
+   public string FirstName
+   {
+      get { return _firstName; }
+      private set { SetAndNotify(ref _firstName, value); }
+   }
+
+   public string LastName
+   {
+      get { return _lastName; }
+      private set { SetAndNotify(ref _lastName, value); }
+   }
+
+   public string FullName
+   {
+      get { return FirstName + " " + LastName; }
+   }
+}
+```
+
+
 
 Dispatching Events
 ------------------

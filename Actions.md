@@ -208,7 +208,7 @@ End Class</pre></td></tr></table>
 </UserControl>
 ```
 
-Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Also, because the View.ActionTarget is inherited, any children of the Button will also have their View.ActionTarget set to the InnewViewModel.
+Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Also, because the View.ActionTarget is inherited, any children of the Button will also have their View.ActionTarget set to the InnerViewModel.
 
 Actions and Styles
 ------------------

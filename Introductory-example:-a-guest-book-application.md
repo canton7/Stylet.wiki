@@ -295,7 +295,9 @@ The final solution structure is
 
 ![](https://github.com/ShuhuaGao/WPF-Examples/blob/main/StyletStarter/doc/img/sol-structure-final.png)
 
-
+----
+# 3. Advanced techniques (coming soon)
+Disclaimer 🥇: only _advanced_ for this toy example, but you should get accustomed to them for any serious WPF application.
 
 
 

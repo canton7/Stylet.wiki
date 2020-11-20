@@ -12,3 +12,4 @@ Although Stylet is based on, and inspired by, Caliburn.Micro, it does have quite
  - Stylet introduces `Conductor<T>.Collections.Navigation`.
  - Stylet includes a [[MessageBox]] implementation.
  - Stylet adds [[ValidatingModelBase]], which derives from PropertyChangedBase and is subclassed by Screen. This allows easy validation of ViewModels using the validation library of your choice.
+ - Unfortunately, Caliburn.Micro is no longer actively maintained (see the [announcement](https://caliburnmicro.com/announcements/stepping-away) published on 18 Jun 2020). 

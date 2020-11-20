@@ -44,4 +44,4 @@
 
 [[Tutorial|1. Introduction]] 
 
-[Introductory example: a guest book App](https://github.com/canton7/Stylet/wiki/Introductory-example:-a-guest-book-application)
+[Introductory example](https://github.com/canton7/Stylet/wiki/Introductory-example:-a-guest-book-application)

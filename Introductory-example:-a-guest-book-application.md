@@ -295,6 +295,8 @@ The final solution structure is
 
 ![](https://github.com/ShuhuaGao/WPF-Examples/blob/main/StyletStarter/doc/img/sol-structure-final.png)
 
+The source code for the project up to now can be downloaded from the GitHub repository [here](https://github.com/ShuhuaGao/WPF-Examples/releases/tag/basic-guest-book).
+
 ----
 # 3. Advanced techniques (coming soon)
 Disclaimer 🥇: only _advanced_ for this toy example, but you should get accustomed to them for any serious WPF application.

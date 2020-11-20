@@ -30,7 +30,7 @@
     2. [[DebugConverter]]
     3. [[BoolToVisibilityConverter]]
     4. [[IoC: Static Service Locator]]
-
+20. [Introductory example: guest book APP](https://github.com/canton7/Stylet/wiki/Introductory-example:-a-guest-book-application)
 - - -
 
  - [[Contributing]]
@@ -43,5 +43,3 @@
 - - -
 
 [[Tutorial|1. Introduction]] 
-
-[Introductory example](https://github.com/canton7/Stylet/wiki/Introductory-example:-a-guest-book-application)

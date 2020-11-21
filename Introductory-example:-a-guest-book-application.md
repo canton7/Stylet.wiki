@@ -1,6 +1,6 @@
-In this beginner tutorial, we try to reproduce step-by-step the introductory *GuestBook* example originally given by Tim Corey, a prominent tutor teaching .Net techniques who has published quite a number of inspiring [tutorial videos on YouTube](https://www.youtube.com/channel/UC-ptWR16ITQyYOglXyQmpzw). For this specific example in this tutorial, the video given by Tim Corey is found [here](https://youtu.be/8E000zu8UhQ?list=PLm97Mr_WwOyk4ug4j4sRA4wyQShxGodyr&t=2124) (starting from 35:20). In that video, Tim Corey turns to the *MVVMCross* framework, since *Caliburn Micro* is no longer actively maintained now 😐. Nonetheless, we will use arguably the  more convenient *Stylet* framework here (especially if you only target WPF rather than the mobile stuff with Xamarin🙂), 
+In this beginner tutorial, we try to reproduce step-by-step the introductory *GuestBook* example originally given by Tim Corey, a prominent tutor teaching .Net techniques who has published quite a number of inspiring [tutorial videos on YouTube](https://www.youtube.com/channel/UC-ptWR16ITQyYOglXyQmpzw). For this specific example in this tutorial, the video given by Tim Corey is found [here](https://youtu.be/8E000zu8UhQ?list=PLm97Mr_WwOyk4ug4j4sRA4wyQShxGodyr&t=2124) (starting from 35:20). In that video, Tim Corey turns to the *MVVMCross* framework since *Caliburn Micro* is no longer actively maintained now 😐. Nonetheless, we will use arguably the  more convenient *Stylet* framework here (especially if you only target WPF rather than the mobile stuff with Xamarin🙂), 
 
-Overall, this tutorial is a mirror of the one from Tim Corey except that MVVMCross is replaced with Stylet. Therefore, you are strongly recommended to check Tim Corey's video for many common steps and the rationality behind the code. The environment we work with is Visual Studio (VS) 2019, .Net Core 3.1, and *stylet* 1.3.4. 
+Overall, this tutorial is a mirror of the one from Tim Corey, except that MVVMCross is replaced with Stylet. Therefore, you are strongly recommended to check Tim Corey's video for many common steps and the rationality behind the code. The environment we work with is Visual Studio (VS) 2019, .Net Core 3.1, and *stylet* 1.3.4. 
 
 ----
 
@@ -14,7 +14,7 @@ A user inputs the first name and the last name of a guest. Then click the *Add* 
 - During the typing of the first/last name, the full name shown at the top is updated simultaneously.
 - If nothing is typed for the first/last name yet, then the button is disabled.
 
-In our code, a guest is to be modelled by a class `PersonModel` and a guestbook is just a collection of `PersonModel` instances. Note that, in this **toy** example, no data persistence (e.g., a database or a file) is applied.
+In our code, a guest is to be modeled by a class `PersonModel` and a guestbook is just a collection of `PersonModel` instances. Note that, in this **toy** example, no data persistence (e.g., a database or a file) is applied.
 
 We divide the solution into two projects to be consistent with Tim Corey's tutorial: one containing the models and the viewmodels, and the other including purely views. Ideally, the first project contains platform-independent sharable code and can be reused in multiple platforms (e.g., WPF, UWP, and mobile APPs). Of course, we only focus on WPF here.
 Since *stylet* is a viewmodel-first framework, let's begin with the model and viewmodels.
@@ -287,7 +287,7 @@ which locates views in the namespace `StyletStarter.Wpf.Views` for viewmodels pr
 As a reminder, if your view and viewmodel namespaces satisfy the default rule already, e.g., views and viewmodels in a single project, then no custom transformation is needed.
 
 ## Finally...
-Now start the application again and it should run normally. Get yourself a coffee and play with the App 👍.
+Now start the application again, and it should run normally. Get yourself a coffee and play with the App 👍.
 
 ![](https://github.com/ShuhuaGao/WPF-Examples/blob/main/StyletStarter/doc/img/finished.png)
 

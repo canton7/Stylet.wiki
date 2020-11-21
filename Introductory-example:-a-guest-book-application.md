@@ -297,10 +297,192 @@ The final solution structure is
 
 The source code for the project up to now can be downloaded from the GitHub repository [here](https://github.com/ShuhuaGao/WPF-Examples/releases/tag/basic-guest-book).
 
-----
-# 3. Advanced techniques (coming soon)
-Disclaimer 🥇: only _advanced_ for this toy example, but you should get accustomed to them for any serious WPF application.
+-----------------------
 
+# 3. Advanced techniques in *Stylet* 🌈
+Attention 🥇: only _advanced_ for this toy example, but you should get accustomed to them for any serious WPF application.
+
+## 3.1 Conductor
+What is a conductor? The concept may be a little abstract until you play with it. In short,
+> A Conductor is, simply, a ViewModel which owns another ViewModel, and knows how to manage its lifecycle.
+
+In our guest book application, there is essentially only one viewmodel, and no lifecycle issue is involved. That is, the unique viewmodel `GuestBookViewModel` (and its view `GuestBookview`) is created at the beginning and disposed (closed) at the end of the application. Nevertheless, if you have multiple viewmodels, their creation, activation, and closing must be managed properly. That is why we need a `Conductor`. Detailed documentation is on the [Screens and Conductors](https://github.com/canton7/Stylet/wiki/Screens-and-Conductors) page. 
+
+Now suppose we want to manage the lifecycle of our `GuestBookViewModel` (which is in fact not necessary in this toy example though). Since there is only one viewmodel, we use the built-in conductor [`Conductor<T>`](https://github.com/canton7/Stylet/wiki/Screens-and-Conductors#conductort), where `T` refers to the type of the viewmodel to be managed.
+
+We can make the `ShellViewModel` inherit `Conductor<Screen>` (instead of the original `Screen`), since by convention every viewmodel in a *stylet* application is a subclass of `Screen`. You may however use `Conductor<IScreen>` as an alternative. Now the `ShellViewModel` becomes a `Conductor` now and can manage the internal `GuestBookView`. 
+
+In *ShellViewModel.cs* we have the following code, in which the `ActiveItem` of a conductor is initialized to an instance of `GuestBookViewModel`.
+<a name="activeitem"></a>
+```csharp
+using Stylet;
+using StyletStarter.Core.ViewModels;
+
+namespace StyletStarter.Wpf.Pages
+{
+    public class ShellViewModel : Conductor<Screen>
+    {
+        public ShellViewModel()
+        {
+            ActiveItem = new GuestBookViewModel();
+        }
+    }
+}
+```
+Accordingly, we need to reset the `ContentControl` of `ShellView` to make its Content bind to the `ActiveItem`. That is, change that specific line in *ShellView.xaml* to 
+```XML
+<ContentControl s:View.Model="{Binding ActiveItem}"/>
+```
+
+Now run the program again. As expected, everything works as before. Finally, note that, though not required in this toy example, the `Conductor` is a powerful tool to manage and to coordinate the lifecycle of one or more viewmodels. For instance, you may change its `ActiveItem` (a viewmodel) by calling `ActivateItem(T item)`, which causes the changes of views accordingly. This technique is commonly used in tab-like interfaces. Please check [Conductors in Detail](https://github.com/canton7/Stylet/wiki/Screens-and-Conductors#conductors-in-detail).
+
+
+## 3.2 viewmodel lifecycle management <a name="lifecycle"></a>
+Why do we care about the `Conductor` introduced above? The main reason is to manage the lifecycle of a viewmodel. We know that a **view** can be shown, hidden, and closed, but how can the **viewmodel** know it and perform appropriately?
+>Now, a ViewModel doesn't magically know when it's been shown, hidden, or closed. It has to be told. This is the role of a Conductor.
+A Conductor is, simply, a ViewModel which owns another ViewModel, and knows how to manage its lifecycle.
+
+The `Screen` class implements interface `IScreen`, which provides [a list of virtual methods](https://github.com/canton7/Stylet/wiki/Screens-and-Conductors#iscreen-and-screen) related to lifecycle management that we can override to obtain desired behavior. Let's first play with by outputting some debugging information. 
+
+
+Add two `override` methods in the `GuestBookViewModel` class as follows.
+```csharp
+        // Called when the Screen's activated. Will only be called if the Screen wasn't already active.
+        protected override void OnActivate()
+        {
+            base.OnActivate();
+            Debug.WriteLine("------ OnActivate in GuestBookViewModel");
+        }
+
+        // Called when the Screen's closed. Will only be called once. 
+        protected override void OnClose()
+        {
+            base.OnClose();
+            Debug.WriteLine("------ OnClose in GuestBookViewModel");
+        }
+```
+Of course, the above `Debug` requires `using System.Diagnostics;`. The debug info will be written into the "Output" window of VS by default (Menu: View -> Output). Start our WPF application, and you should see that `OnActivate` is called at the beginning and `OnClose` is called after you close the program.
+
+Feel free to play with other related methods by overriding them. Do note that these methods (like `OnActivate`) is essentially called by the `Conductor` that manages this viewmodel. Thus, to enable lifecycle management, a viewmodel must be *owned* by a conductor, e.g., by setting the `ActiveItem` property or using the `Activate` method of a conductor, etc.
+
+
+## 3.3 IoC and dependency injection
+Another commonly seen companion of an MVVM framework is a IoC (inversion of control) container. IoC is closely related to (or, in a narrower view, equivalent to) dependency injection (DI). There are many articles about IoC and DI on-line, e.g., this stack-overflow [one](https://stackoverflow.com/questions/3058/what-is-inversion-of-control). Frankly speaking, the two concepts are quite abstract and are themselves broad topics. Roughly speaking, IoC means ([source](https://stackoverflow.com/a/31828292))
+> IoC means that objects do not create other objects on which they rely to do their work. Instead, they get the objects that they need from an outside service 
+
+In *Stylet*, the outside service is the built-in IoC container called *StyletIoC*. Refer to [StyletIoC](https://github.com/canton7/Stylet/wiki/StyletIoC-Introduction) for more explanation. Overall, IoC is somewhat like a dictionary. We first register into the IoC a key (a *service*, e.g., an interface, abstract type, or a concrete type) along with a concrete type that provides this service. Later, when we need this service, we ask the IoC for an instance of the associated concrete type (instead of creating it ourselves). 
+
+A even lazier way is to let the IoC give us the needed concrete type instance automatically (instead of asking it explicitly). This is exactly what dependency injection (DI) does. Two common [injection](https://github.com/canton7/Stylet/wiki/StyletIoC-Injection) points are constructor injection and property injection. 
+
+Enough words! Since we are not writing a paper here 😂, a beginner does not need to grasp all these knowledge. Just play with it 🔥!
+
+
+Recall that in our current [ShellViewModel](#activeitem) implementation, the instance of `GuestBookViewModel` is created manually. Now let's turn it into an injected one via constructor injection. Since the `ShellViewModel` is instantiated by *stylet* (we never `new` a `ShellViewModel`, right? 👽), its constructor injection happens [automatically](https://github.com/canton7/Stylet/wiki/StyletIoC-Injection).
+
+ 
+```csharp
+    public class ShellViewModel : Conductor<Screen>
+    {
+        // `vm` will be injected by stylet IoC
+        public ShellViewModel(GuestBookViewModel vm)
+        {
+            ActiveItem = vm;
+        }
+    }
+```
+
+That is, when creating an instance of `ShellViewModel` by *StyletIoC* (the default behavior), the IoC will also create an instance of `GuestBookViewModel` for use and insert it into the constructor. Easy?
+
+
+Now if you start the program, you will encounter the exception 
+> StyletIoC.StyletIoCFindConstructorException: 'Unable to find a constructor for type ShellViewModel which we can call:
+Constructor:
+   GuestBookViewModel: Failure
+
+What happened? The reason is that we have not registered the *service* `GuestBookViewModel` to the IoC even if it is an concrete type already. We shall configure the IoC by overriding the `ConfigureIoC` method of the `Bootstrapper` class. The template has already created an empty override for us in *Bootstrapper.cs*.
+
+Add the `GuestBookViewModel` as follows, which binds the service to itself (since `GuestBookViewModel` is a concrete type rather than an interface or an abstract class).
+```csharp
+    public class Bootstrapper : Bootstrapper<ShellViewModel>
+    {
+        protected override void ConfigureIoC(IStyletIoCBuilder builder)
+        {
+            // Configure the IoC container in here
+            builder.Bind<GuestBookViewModel>().ToSelf();
+        }
+
+        .......
+    }
+```
+
+The above line means, when the service identified by type `GuestBookViewModel` is needed (e.g., in construcotr injection when creating a `ShellViewModel`), an instance of `GuestBookViewModel` is generated and returned by the IoC. 
+Now everything should work again as before. Please check the [Configuration](https://github.com/canton7/Stylet/wiki/StyletIoC-Configuration) page to learn more about IoC configuration.
+
+
+
+## 3.4 Message box 
+
+In Section [3.2](#lifecycle), we demonstrated the lifecycle management of a viewmodel by printing some debug information. In practice, we will of course do something useful. A common scenario is to pop out a messagebox that asks the user whether to save the current file. It is always a pain to get a full MVVM-style message box (you can get a lot of discussion by Googling "MVVM messagebox"). Ideally, a messagebox is also a view, which thus should have its own viewmodel as well. Sadly, this feature is not built-in WPF's messagebox.
+Fortunately, *Stylet* comes with its own MessageBox clone, which looks and behaves almost identically to the WPF one. Check [MessageBox](https://github.com/canton7/Stylet/wiki/MessageBox) for details.
+
+Assume that the boss has assigned a new task: save the guest book to a file or a database. We now need to ask the user whether saving is desired before closing, typically in the form of a message box. According to the [documentation](https://github.com/canton7/Stylet/wiki/MessageBox), we need a `WindowManager` to show the messagebox. Usually in *stylet*, our viewmodel class grabs the window manager instance from the IoC container. Check the [WindowManager](https://github.com/canton7/Stylet/wiki/The-WindowManager) page for an example. 
+
+Recall that, after modifications in Section 3.3, the `GuestBookViewModel` is injected into the `ShellViewModel` by IoC. Since the `GuestBookViewModel` instance is created by IoC, other service can also be injected into `GuestBookViewModel`'s construction. In short, the `GuestBookViewModel` requires an `IWindowManager` service.
+
+Now it is clear that two modifications of `GuestBookViewModel` are required to acquire the window manager:
+- Define a field of type `IWindowManager`
+- Define a constructor that allows injection of `IWindowManager`
+
+```csharp
+    public class GuestBookViewModel : Screen
+    {
+        private IWindowManager windowManager;
+
+        // constructor injection
+        public GuestBookViewModel(IWindowManager windowManager)
+        {
+            this.windowManager = windowManager;
+        }
+        
+        ......
+    }
+```
+
+Note that we do not need to register the `IWindowManager` service into the IoC in `Bootstrapper`.  *Stylet* has done that for us already. 
+
+Once we get the window manager, it can used to show a message box when the application is going to be closed as documented in [MessageBox](https://github.com/canton7/Stylet/wiki/MessageBox). A good place to put it is the `CanClose` method of a `Screen`. However, the `CanClose` method is labeled obsolete in the current version of *stylet*, and `CanCloseAsync` is suggested instead.
+
+Now let's override the `CanCloseAsync` method in `GuestBookViewModel` that has been inherited from `Screen`.
+
+```csharp
+        public override Task<bool> CanCloseAsync()
+        {
+            var result = windowManager.ShowMessageBox(
+                "Save the guest book to file?", // main text
+                "My App", // caption
+                MessageBoxButton.YesNoCancel
+                );
+
+            if (result == MessageBoxResult.Yes)
+                Debug.WriteLine("----- Saved the guest book to file");
+            else if (result == MessageBoxResult.No)
+                Debug.WriteLine("----- Discarded the guest book");
+
+            return Task.FromResult<bool>(result != MessageBoxResult.Cancel);
+        }
+```
+
+Start the program. You should see something like the figure below when you want to close the application.
+
+![](https://github.com/ShuhuaGao/WPF-Examples/blob/main/StyletStarter/doc/img/msgbox.png)
+
+Try the three different buttons and see whether the effect is desired 🎃.
+
+
+## Summary 🏆🏆🏆
+At this point, we have finished this introductory tutorial. Hope that you have got better understanding of *Stylet* now. There are some other interesting topics to be explored, like [EventAggregator](https://github.com/canton7/Stylet/wiki/The-EventAggregator) and [Validation](https://github.com/canton7/Stylet/wiki/ValidatingModelBase). Have fun! ☕☕	🍻	🍻
+
+The source code for this advanced part is available [here](https://github.com/ShuhuaGao/WPF-Examples/releases/tag/advanced-guest-book).
 
 
 

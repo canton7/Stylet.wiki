@@ -76,8 +76,8 @@ class MyClass : PropertyChangedBase
 
    public MyClass()
    {
-      Bind(s => s.FirstName, (o, e) => NotifyOfPropertyChange(nameof(FullName)));
-      Bind(s => s.LastName, (o, e) => NotifyOfPropertyChange(nameof(FullName)));
+      this.Bind(s => s.FirstName, (o, e) => NotifyOfPropertyChange(nameof(FullName)));
+      this.Bind(s => s.LastName, (o, e) => NotifyOfPropertyChange(nameof(FullName)));
    }
 
    public string FirstName

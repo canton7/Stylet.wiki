@@ -92,14 +92,17 @@ For example:
 <tr><td valign="top"><pre lang="csharp">
 class ViewModel : Screen
 {
+   private bool _canDoSomething;
    public bool CanDoSomething
    {
-      get { return this.someOtherConditionIsSatisfied(); }
+      get { return this._canDoSomething; }
+      set { this.SetAndNotify(ref this._canDoSomething, value); }
    }
    public void DoSomething()
    {
       Debug.WriteLine(&quot;DoSomething called&quot;);
-   }</pre>
+   }
+}</pre>
 </td><td valign="top"><pre lang="vb.net">
 Class ViewModel
   Inherits Screen

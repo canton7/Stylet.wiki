@@ -12,7 +12,7 @@ Stylet solves this by introducing Actions. Look at this:
 &nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
-class ViewModel
+class ViewModel : Screen
 {
    public void DoSomething()
    {
@@ -21,6 +21,7 @@ class ViewModel
 }</pre>
 </td><td valign="top"><pre lang="vb.net">
 Class ViewModel
+  Inherits Screen
 &nbsp;
   Public Sub DoSomething()
 &nbsp;
@@ -47,7 +48,7 @@ If your method accepts a single argument, the value of the button's CommandParam
 &nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
-class ViewModel
+class ViewModel : Screen
 {
    public void DoSomething(string argument)
    {
@@ -56,6 +57,7 @@ class ViewModel
 }</pre>
 </td><td valign="top"><pre lang="vb.net">
 Class ViewModel
+  Inherits Screen
 &nbsp;
   Public Sub DoSomething(argument As String)
 &nbsp;
@@ -88,7 +90,7 @@ For example:
 &nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
-class ViewModel
+class ViewModel : Screen
 {
    public bool CanDoSomething
    {
@@ -100,6 +102,7 @@ class ViewModel
    }</pre>
 </td><td valign="top"><pre lang="vb.net">
 Class ViewModel
+  Inherits Screen
 &nbsp;
   Public ReadOnly Property CanDoSomething As Boolean
         Get
@@ -168,11 +171,11 @@ You can of course alter the View.ActionTarget for individual elements, for examp
 &nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
-class InnerViewModel
+class InnerViewModel : Screen
 {
    public void DoSomething() { }
 }
-class ViewModel
+class ViewModel : Screen
 {
    public InnerViewModel InnerViewModel { get; private set; }
    public ViewModel()
@@ -182,6 +185,7 @@ class ViewModel
 }</pre>
 </td><td valign="top"><pre lang="vb.net">
 Class InnerViewModel
+    Inherits Screen
 &nbsp;
     Public Sub DoSomething()
     End Sub
@@ -189,6 +193,7 @@ Class InnerViewModel
 End Class
 &nbsp;
 Class ViewModel
+    inherits Screen
 &nbsp;
     Public Property InnerVM As InnerViewModel
 &nbsp;

@@ -8,8 +8,6 @@ In 'traditional' WPF, you'd create a property on your ViewModel which implements
 
 Stylet solves this by introducing Actions. Look at this:
 
-
-&nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
 class ViewModel : Screen
@@ -45,7 +43,6 @@ It's that simple.
 
 If your method accepts a single argument, the value of the button's CommandParameter property will be passed. For example:
 
-&nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
 class ViewModel : Screen
@@ -87,7 +84,6 @@ Stylet will check whether a guard property exists, and if so, will disable the b
 
 For example:
 
-&nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
 class ViewModel : Screen
@@ -135,7 +131,6 @@ But what about if you want to call a ViewModel method when an event occurs? Acti
 
 The method which is called must have zero, one, or two parameters. The possible signatures are:
 
-&nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
 public void HasNoArguments() { }
@@ -158,8 +153,18 @@ Public Sub HasTwoArguments(ByVal sender As Object, ByVal e As EventArgs)
 End Sub</pre></td></tr></table>
 
 
-The View.ActionTarget
----------------------
+Method Return Types
+-------------------
+
+Actions don't care about the return type of the method, and the returned value is discarded.
+
+The exception to this is if a `Task` is returned (e.g. if the method being invoked is `async`).
+In this case, the `Task` will be awaited in an `async void` method. This means that if the method returns a `Task` which ends up containing an exception, this exception is rethrown and will bubble up to the Dispatcher, where it will terminate your application (unless you handle it, with e.g. `BootstrapperBase.OnUnhandledException`).
+The effect is the same as if the method being invoked was `async void`, but means it's easier to unit-test `async` ViewModel methods.
+
+
+The Action Target
+-----------------
 
 So far I've been telling a little white lie. I've been saying that the Action is invoked on the ViewModel, but that isn't strictly true. Let's go into a bit more detail.
 
@@ -171,7 +176,6 @@ This is a very important point, and one that's worth stressing. The DataContext 
 
 You can of course alter the View.ActionTarget for individual elements, for example:
 
-&nbsp;
 <table><tr><td>C#</td><td>VB.NET</td>
 <tr><td valign="top"><pre lang="csharp">
 class InnerViewModel : Screen
@@ -217,6 +221,30 @@ End Class</pre></td></tr></table>
 ```
 
 Here, InnerViewModel.DoSomething will be invoked when the button is clicked. Also, because the View.ActionTarget is inherited, any children of the Button will also have their View.ActionTarget set to the InnerViewModel.
+
+You can also override the action's target using its `Target` property.
+However, due to WPF limitations you cannot bind to this, you must use `StaticResource`, `x:Static`, `x:Type`, etc.
+
+```xaml
+<Button Command="{s:Action DoSomething, Target={x:Static my:Globals.ButtonTarget}}">Click me</Button>
+```
+
+Static Methods
+--------------
+
+Actions can also invoke static methods, if the target is a `Type` object (use `{x:Type ...}` in XAML for this).
+You can set this using both `View.ActionTarget` and Action's `Target` property.
+
+```cs
+public static class CommonButtonTarget
+{
+    public static void DoSomething() { }
+}
+```
+
+```xaml
+<Button Command="{s:Action DoSomething, Target={x:Type my:CommonButtonTarget}}">Click me</Button>
+```
 
 Actions and Styles
 ------------------

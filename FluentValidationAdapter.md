@@ -18,7 +18,7 @@ public class FluentModelValidator<T> : IModelValidator<T>
     {
         // If someone's calling us synchronously, and ValidationAsync does not complete synchronously,
         // we'll deadlock unless we continue on another thread.
-        return (await _validator.ValidateAsync(_subject, x => x.IncludeProperties(propertyName)).ConfigureAwait(false))
+        return (await this.validator.ValidateAsync(this.subject, strategy => strategy.IncludeProperties(propertyName)).ConfigureAwait(false))
             .Errors.Select(x => x.ErrorMessage);
     }
 
